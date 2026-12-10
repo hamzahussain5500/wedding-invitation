@@ -29,7 +29,7 @@ export const site = {
   // The final web address, without a trailing slash, e.g. "https://ahmedwedding.com"
   // or "https://ahmed-wedding.vercel.app". Used in generated links and previews.
   // While "TBD", the address of whatever deployment you are on is used instead.
-  url: "TBD",
+  url: "https://wedding-invitation-lemon-kappa-30.vercel.app",
 
   // Language the invitation opens in when the link has no &lang=… ("en" or "ur").
   defaultLanguage: "en",

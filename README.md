@@ -6,6 +6,18 @@ A bilingual (English / اردو) animated invitation for sharing on WhatsApp. Ca
 
 ---
 
+## Live site & accounts
+
+| What | Where |
+|---|---|
+| Live invitation site | https://wedding-invitation-lemon-kappa-30.vercel.app |
+| Send invites page | https://wedding-invitation-lemon-kappa-30.vercel.app/send |
+| Code (private) | https://github.com/hamzahussain5500/wedding-invitation |
+| Hosting | Vercel project `wedding-invitation` (account hamzahussain5500) |
+
+Every push to the `main` branch on GitHub redeploys the live site automatically (about one minute).
+The sender password is the `SENDER_PASSWORD` environment variable in Vercel → Project → Settings → Environment Variables.
+
 ## 1. The one file you edit: `content.js`
 
 Every name, date, time, venue, wording, contact number, link and on-screen label lives in [`content.js`](content.js). Nothing else needs touching for a content change.
