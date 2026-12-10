@@ -1,0 +1,251 @@
+# Wedding invitation website
+
+**Stack: Next.js (App Router).** It gives the password check, `.ics` calendar files and per-guest WhatsApp previews their own small server routes on Vercel's free plan, with no separate backend or database.
+
+A bilingual (English / اردو) animated invitation for sharing on WhatsApp. Carved doors in a Mughal arch open onto the invitation. Each guest sees only the events their link allows. There is no RSVP, no database and no photos. All artwork is original SVG.
+
+---
+
+## 1. The one file you edit: `content.js`
+
+Every name, date, time, venue, wording, contact number, link and on-screen label lives in [`content.js`](content.js). Nothing else needs touching for a content change.
+
+| To change… | Edit in `content.js` |
+|---|---|
+| Couple names / monogram letters | `couple` |
+| Opening doors, backdrop, header band, section backgrounds | `art` (files in `public/art/`) |
+| Picture on each event card | `events.*.image` |
+| Event time, venue, map link, dress code, colours | `events.nikkah / baraat / walima` |
+| "Baraat arrival", "Dinner" lines | `events.*.extraTimes` |
+| Dress-code colour swatches | `events.*.dressColours` |
+| Invitation wording (groom side / bride side) | `hosts.groom.wording` / `hosts.bride.wording` |
+| Contact numbers (WhatsApp + Call) | `hosts.*.contacts` |
+| WhatsApp message family members send | `hosts.*.shareMessage` |
+| Turn the bride side on | `hosts.bride.enabled = true` |
+| "Gentle request" notes (e.g. camera-free) | `notes` |
+| Footer dua / thanks | `footer` |
+| Every button and label, both languages | `ui`, `calendarWords` |
+| Website address, music file | `site` |
+
+Rules (also written at the top of the file):
+
+- **`"TBD"`** means not decided yet. Guests see "Time to be confirmed" / "Venue to be confirmed", and the Map and Add-to-calendar buttons stay hidden until a real value replaces `"TBD"`.
+- **Times** are 24-hour `"HH:MM"` in Pakistan time, e.g. `"19:30"`. **Dates** are `"YYYY-MM-DD"`.
+- **Phone numbers** are international, digits only: `"923001234567"`.
+- After every edit run **`npm run check`**. It explains any mistake in plain English and lists every remaining placeholder. A build with an error stops, so a typo can never go live.
+
+> ⚠ **Urdu review:** every Urdu line in `content.js` is marked `⚠ UR-REVIEW`. None of it has been checked by a native speaker yet. Before launch, a native Urdu speaker in the family should read every marked line (search the file for `UR-REVIEW`).
+
+---
+
+## 2. Install and run locally
+
+You need [Node.js 20.9+](https://nodejs.org/) (LTS).
+
+```bash
+npm install
+cp .env.example .env.local      # then change SENDER_PASSWORD in .env.local
+npm run dev                     # http://localhost:3000
+```
+
+Useful commands:
+
+| Command | What it does |
+|---|---|
+| `npm run check` | Validate `content.js` (including that every picture and music file exists), list placeholders |
+| `npm run smoke -- <address>` | Automatic check of a running or deployed site: levels, wrong links, calendar files, preview image, noindex. Example: `npm run smoke -- https://ahmed-wedding.vercel.app` |
+| `npm test` | Unit tests (times, calendars, links, levels, name safety) |
+| `npm run build` | Production build + leak check (see §8) |
+| `npm run new-code` | Print fresh random invite codes |
+
+Try these after `npm run dev` (codes are the ones currently in `content.js`):
+
+- Level A: `http://localhost:3000/i/wq44ak?to=Khan+Family`
+- Level B in Urdu: `http://localhost:3000/i/eygjpm?to=Khan+Family&lang=ur`
+- Level C: `http://localhost:3000/i/uhw43j`
+- Wrong link: `http://localhost:3000/i/walima` shows a generic page with no event details
+- Sender page: `http://localhost:3000/send`
+
+---
+
+## 3. Links: one per family
+
+```
+https://<your-site>/i/<level code>?to=<Family+Name>[&from=bride][&lang=ur]
+```
+
+| Part | Meaning |
+|---|---|
+| `/i/wq44ak` | **Level A**: Nikkah + Baraat + Walima |
+| `/i/eygjpm` | **Level B**: Baraat + Walima |
+| `/i/uhw43j` | **Level C**: Walima only |
+| `?to=Khan+Family` | Opens with "Dear Khan Family". English or Urdu (`?to=جناب+بلال+صاحب`). Leave it out for a general greeting. |
+| `&from=bride` | Bride-side wording and contacts (only once `hosts.bride.enabled` is `true`; otherwise groom side). |
+| `&lang=ur` | Opens in Urdu. Guests can switch language at any time. |
+
+The codes are random so nobody can guess another level's link. Changing a code in `content.js` breaks every link already sent with it. Forwarded links work for whoever opens them, which is acceptable for this site.
+
+### The easy way: the "Send invites" page
+
+Family members open **`https://<your-site>/send`**, enter the shared password, then:
+
+1. choose **Groom's side / Bride's side**,
+2. choose the **invitation level** (A / B / C),
+3. type the **family name** (English or Urdu; honorifics such as جناب … صاحب are fine),
+4. choose the language the invitation opens in,
+5. tap **Send on WhatsApp**. WhatsApp opens with the message and personal link ready, and they pick the contact. **Copy link** and **Copy message** also work.
+
+The message can be edited in the box before sending. Its default wording comes from `hosts.*.shareMessage` in `content.js`.
+
+**Many families at once:** switch to **Many families**, paste the names (one per line, up to 150; duplicates are merged), and each family gets its own row with **WhatsApp** and **Copy** buttons. Rows tapped on WhatsApp are ticked ✓ and counted ("12 of 40 sent"), and the phone remembers them so a sender can stop and resume later. **Copy all links as a list** gives "Name: link" lines for a spreadsheet or a family group.
+
+---
+
+## 4. Deploy to Vercel (free Hobby plan)
+
+1. Put the project on GitHub (a **private** repo):
+   ```bash
+   git init && git add . && git commit -m "Wedding invitation"
+   gh repo create wedding-invitation --private --source=. --push
+   ```
+2. At [vercel.com/new](https://vercel.com/new), import the repo. The defaults are correct (Framework: Next.js, Build: `npm run build`).
+3. **Set the sender password** before the first deploy, or redeploy after setting it: Project → **Settings → Environment Variables** → add `SENDER_PASSWORD` (at least 6 characters, something long) for Production and Preview. Share it with family privately. To change it later, update the variable and redeploy; everyone is logged out.
+4. Deploy. Every `git push` redeploys automatically, so a content change is: edit `content.js` → `npm run check` → commit → push.
+
+`vercel.json` runs the server code in Mumbai (`bom1`), the closest Vercel region to Lahore. Static files are served from Vercel's global CDN.
+
+---
+
+## 5. Domain (in the family's own account)
+
+**Option A: a custom domain (about USD 10–15 a year).**
+
+1. Create the Vercel account under a **family email**, not a developer's personal one, so the family keeps control.
+2. Check names such as `ahmedwedding.com` or `bilalweds.com` under Project → **Settings → Domains**. You can buy one there directly, or buy it at any registrar in the family's name (Cloudflare Registrar sells at cost; Namecheap is another option) and add it in Vercel. Vercel shows the exact DNS records to create, and HTTPS is automatic.
+3. Put the final address in `content.js` → `site.url` (e.g. `"https://ahmedwedding.com"`), then commit and push.
+
+**Option B: free.** If no good `.com` is available, use Vercel's free address. Rename the project (Settings → General → Project Name) to something like `ahmed-wedding`, which gives `https://ahmed-wedding.vercel.app`. Put that in `site.url`.
+
+Set `site.url` **before** sending invitations: links, previews and calendar entries use it.
+
+---
+
+## 6. WhatsApp preview
+
+Every link shows a card with the title "Dear Khan Family · You're invited", a description, and a 1200×630 image (monogram in a Mughal arch, couple names, "Lahore · January 2027"). The image is **generated automatically at build time** from `content.js` (`src/app/og-image.png/route.tsx`). It is about 96 KB, well under WhatsApp's practical ~300 KB limit.
+
+- **WhatsApp caches previews per URL.** After changing names or the image, test with a URL you haven't shared before (e.g. add `&t=2`), or use the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) → "Scrape Again".
+- `robots.txt` blocks search engines but allows WhatsApp, Facebook, X and Telegram preview fetchers, so previews keep working while the site stays out of search.
+
+---
+
+## 7. Music
+
+Music is **off by default** and starts only when a guest taps **Play music**. The file isn't even downloaded until then.
+
+`public/music/placeholder.mp3` is an original tone generated with ffmpeg, a placeholder only. To use real music:
+
+- Use **only music you are licensed to use**: a track with a licence you have read (e.g. [Pixabay Music](https://pixabay.com/music/), [Free Music Archive](https://freemusicarchive.org/), or a commissioned piece). **No commercial film or pop songs.**
+- Keep it small: mono MP3 at 64–96 kbps, 1–2 minutes, looped (under about 1 MB).
+- Put it in `public/music/` and set `site.music.src` (and `site.music.credit` if the licence asks for attribution). Set `site.music` to `null` to remove the button.
+
+---
+
+## 8. Privacy and safety
+
+- **No search engines:** `noindex` in a meta tag, in an `X-Robots-Tag` header on every response, and in `robots.txt`.
+- **Venue addresses only.** Never put a home address in `content.js`.
+- **Levels are protected.** Only server code reads `content.js`. Each page receives only its own events, the wrong-level `.ics` download is refused, and after each build `scripts/check-leaks.mjs` scans the public JavaScript and **fails the build** if any invite code or the password appears in it.
+- **Names from links are safe:** they are shown as plain text (no HTML injection), with invisible direction-override characters removed and length capped at 60 characters. Urdu and other scripts are kept intact.
+- **No referrer:** guests' personal links (with their names) are not passed to Google Maps or WhatsApp.
+- **Sender password** lives only in the `SENDER_PASSWORD` environment variable. The page receives only an HttpOnly cookie after a correct entry.
+
+---
+
+## 9. Artwork, animation and performance (measured)
+
+**Artwork.** The pictures in `public/art/` are crops of the family's mood-board images (`images/`) and of tile art from Wikimedia Commons, compressed to WebP (50–115 KB each). ⚠ This is fine for a private test site. Before sharing publicly, replace any picture whose owner is unknown (Pinterest finds) with licensed or commissioned art: just swap the file or point `art` / `events.*.image` in `content.js` to a new one.
+
+**Look ("Mughal Maroon Nights").** Burgundy night, parchment cards, antique gold, olive and rust. Fonts: Cinzel (engraved headings), Pinyon Script (names, greeting, dua), Lora (body), Gulzar Nastaliq (Urdu headings and names), Noto Nastaliq (Urdu body) and Amiri (Bismillah). All are open-licence and self-hosted.
+
+**Animation.**
+- **Opening (three.js):** painted door leaves with gold trim and brass rings, in front of the painted corridor, framed by swaying damask curtains. Petals and gold dust drift, and a tap swings the doors open, parts the curtains and glides the camera through the doorway (under 2 seconds).
+- **Event cards (three.js, one shared renderer):** gold embossed-glass doors in a Mughal arch, with a moving glint, open as each card scrolls into view. The painting sharpens from a soft blur amid gold dust and petals, then ripples under the finger, with a slow golden light sweeping across it.
+- **Page (GSAP ScrollTrigger + CSS):** sections rise in from a soft blur. The moon and cut-outs drift at different speeds, gota medallions turn as you scroll, bougainvillea and stickers sway, diyas flicker, and the moon glows. Petals and gold dust float behind everything.
+- **Fallback:** everyone first sees an instant CSS version of the same doors. The 3D scene loads in the background and takes over only on capable phones (WebGL2, enough memory, no data-saver). With "reduce motion" on, or `&lite` added to a link, the CSS version stays.
+
+**Download sizes.** Pictures are exported at full quality (WebP at quality 84–92, keeping transparency), about 3.5 MB in total. Most load only as you scroll to them, and the first screen needs only the doors, backdrop and curtains. The music track (about 2.8 MB) loads only after tapping Play. The image size limit was relaxed on purpose for this version: sharpness first.
+
+Body text uses the phone's own system font (fast and very legible); body text is 18px (never below 16px).
+
+---
+
+## 10. Project structure
+
+```
+content.js                     ← THE file to edit
+public/music/placeholder.mp3   ← replace with licensed music
+public/art/*.webp              ← door, backdrop, header, card and background pictures
+images/                        ← mood board; images/research/ has sources and shortlists
+scripts/
+  prepare.mjs                  validates content + builds subsetted fonts (runs before dev/build)
+  check-content.mjs            `npm run check`
+  check-leaks.mjs              post-build: no codes/password in public JS
+  new-code.mjs                 `npm run new-code`
+src/app/
+  i/[code]/page.tsx            a guest's invitation
+  send/                        password-protected link generator
+  api/calendar/[code]/[event]  .ics download
+  og-image.png/route.tsx       1200×630 preview image (built at deploy)
+  robots.ts, layout.tsx, page.tsx, not-found.tsx, globals.css, fonts.ts
+src/components/
+  Invitation.tsx, OpeningScreen.tsx, EventCard.tsx, …
+  art/Art.tsx, art/paths.ts    SVG ornaments: arches, jharoka, monogram, dividers
+  three/                       three.js opening scene, page petals layer, device check
+  send/SendTool.tsx            sender page UI
+src/lib/
+  content.server.ts            the only reader of content.js (server-only)
+  format.ts                    dates, times, Google Calendar + .ics (PKT → UTC)
+  share.ts, name.ts, text.ts   links, WhatsApp messages, safe names
+tests/core.test.ts             unit tests
+```
+
+Free and open-source parts used: Next.js and React (MIT), fonts Noto Nastaliq Urdu, Amiri and Cormorant Garamond (SIL Open Font License, self-hosted and subsetted with `subset-font`), Vitest (MIT). There are no paid services or tracking.
+
+---
+
+## 11. Pre-launch test checklist
+
+Run `npm run check` and `npm test` first, deploy, then run `npm run smoke -- https://<your-site>`. It checks levels, wrong links, calendar files and noindex automatically. Then test by hand on the **live** site:
+
+**Levels and links**
+- [ ] Level A link shows **Nikkah, Baraat and Walima**. Level B shows **Baraat and Walima** only. Level C shows **Walima** only.
+- [ ] A mistyped link (e.g. `/i/walima`) shows the generic page with **no** event details.
+- [ ] `?to=Khan+Family` opens with "Dear Khan Family". An Urdu name (`?to=خان+فیملی`) renders correctly. No `to` shows "Dear Family & Friends".
+- [ ] `&from=bride` shows the bride-side wording and contacts (once enabled). Without it, the groom side.
+
+**Send-invites page**
+- [ ] `/send` asks for the password. A wrong password is refused. The right one unlocks.
+- [ ] For each side × level, **Send on WhatsApp** opens WhatsApp with the correct message and link. Send one to yourself and open it.
+- [ ] **Copy link** / **Copy message** work, including on an older Android phone.
+
+**WhatsApp preview**
+- [ ] A freshly sent link shows the image, the title "Dear … · You're invited" and the couple's names. (Use a new URL if testing again: WhatsApp caches previews.)
+
+**Event details**
+- [ ] Every **Open in Google Maps** button opens the right venue.
+- [ ] TBD items show "to be confirmed", with Map / Calendar hidden.
+- [ ] **Add to calendar → Google Calendar** and **→ iPhone / Outlook (.ics)** both create the event at the **right Pakistan time**.
+- [ ] Repeat the calendar test on a phone set to **another time zone** (e.g. UK or Canada): the event must show at the correct local equivalent (7:00 pm PKT = 2:00 pm UK in January).
+
+**Language, devices, accessibility**
+- [ ] The English ↔ اردو toggle works everywhere. Urdu is right-to-left, with no clipped or overlapping Nastaliq letters.
+- [ ] Test on an **older Android**, an **iPhone**, and **inside WhatsApp's in-app browser** (tap the link in a chat). The doors open, Skip works, buttons are big enough, and nothing scrolls sideways.
+- [ ] With "Reduce motion" on (iPhone: Settings → Accessibility → Motion), the doors fade instead of swinging.
+- [ ] The 3D opening runs smoothly on a mid-range Android. Adding `&lite` to a link shows the lightweight version, which also works.
+- [ ] Music **never** starts by itself. It plays only after tapping **Play music** and stops with **Pause music**.
+
+**Final family check**
+- [ ] A native Urdu speaker has reviewed every `⚠ UR-REVIEW` line.
+- [ ] Two family members independently check **every name, date, time, venue and phone number** on the live site against the family's own list.
+- [ ] `npm run check` shows no remaining `[placeholders]` or unintended `TBD`s, and `site.url` is the final address.
