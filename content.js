@@ -63,7 +63,7 @@ export const art = {
   openingBackdrop: "/art/opening.webp", // painted corridor behind the doors
   doors: "/art/doors.webp", // painted panel split into the two door leaves
   curtain: "/art/curtain.webp", // damask drape on each side of the opening screen
-  heroBackground: "/art/hero-damask.webp", // maroon damask behind the names
+  heroBackground: "/art/bg-hero.webp", // painted miniature collage behind the names
   archFrame: "/art/arch-frame.webp", // carved arch around the moon and monogram (left half, mirrored)
   moon: "/art/moon.webp",
   bougainvillea: "/art/bougainvillea.webp", // flowers hanging into the corners
@@ -75,9 +75,9 @@ export const art = {
   medallion: "/art/gota-medallion.webp", // gota medallion used as a divider
   ribbon: "/art/gota-ribbon.webp", // gota ribbon used as a border strip
   peacock: "/art/peacock.webp", // peacock in a jharoka, beside the contacts
-  cardDoors: "/art/card-doors.webp", // default card doors (an event can choose its own with `door`)
-  eventsBackground: "/art/carpet.webp", // carpet behind the event cards
-  footerBackground: "/art/tiles.webp", // tile arches behind the closing dua
+  cardDoors: "/art/door-walima.webp", // default painted card doors (an event can choose its own with `door`)
+  eventsBackground: "/art/bg-events.webp", // painted collage behind the event cards
+  footerBackground: "/art/bg-paisley.webp", // painted paisley pattern behind the closing dua (tiled)
   diyas: "/art/diyas.webp", // lit diyas in the footer
 };
 
@@ -117,7 +117,7 @@ export const events = {
     dressCode: "TBD",
     dressColours: [],
     image: "/art/nikkah.webp",
-    door: "/art/door-nikkah.webp", // marble with pietra-dura inlay; opens to reveal the picture
+    door: "/art/door-nikkah.webp", // painted niches with birds; opens to reveal the picture
     sticker: "/art/sticker-jasmine.webp", // little cut-out that floats on the card corner (or null)
     colour: { accent: "#4E5B24", tint: "#ECEBD3" }, // olive
   },
@@ -136,7 +136,7 @@ export const events = {
     dressCode: "TBD", // e.g. { en: "Formal · shades of red welcome", ur: "…" }
     dressColours: [],
     image: "/art/baraat.webp",
-    door: "/art/door-baraat.webp", // carved red Lahori sandstone
+    door: "/art/door-baraat.webp", // painted floral niches
     sticker: "/art/sticker-dholak.webp",
     colour: { accent: "#7A1F2B", tint: "#F3DED6" }, // burgundy
   },
@@ -157,7 +157,7 @@ export const events = {
     //  { name: { en: "Dusty rose", ur: "گلابی" }, hex: "#D8A7A7" }]
     dressColours: [],
     image: "/art/walima.webp",
-    door: "/art/card-doors.webp", // gold embossed glass
+    door: "/art/door-walima.webp", // painted Persian panel with a bird
     sticker: "/art/sticker-mithai.webp",
     colour: { accent: "#8F4318", tint: "#F6E2CC" }, // rust & marigold
   },

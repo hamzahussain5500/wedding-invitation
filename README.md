@@ -182,7 +182,7 @@ Music starts **when the guest taps “Tap to open” (or Skip)**. Phones never a
 
 **Animation.**
 - **Opening (three.js):** painted door leaves with gold trim and brass rings, in front of the painted corridor, framed by swaying damask curtains. Petals and gold dust drift, and a tap swings the doors open, parts the curtains and glides the camera through the doorway (under 2 seconds).
-- **Event cards (three.js, one shared renderer):** gold embossed-glass doors in a Mughal arch, with a moving glint, open as each card scrolls into view. The painting sharpens from a soft blur amid gold dust and petals, then ripples under the finger, with a slow golden light sweeping across it.
+- **Event cards (three.js, one shared renderer):** each card has its own pair of painted wooden doors (with thickness, a satin varnish, brass rings and a brass meeting edge) in a Mughal arch. When the card scrolls into view they knock softly, then swing open on their hinges. A warm lamp behind them lights their inner faces, and the painting, set back in its niche with soft inner and hinge shadows, sharpens from a soft blur. Afterwards the view tilts slightly toward the finger, and the painting ripples gently under it.
 - **Page (GSAP ScrollTrigger + CSS):** sections rise in from a soft blur. The moon and cut-outs drift at different speeds, gota medallions turn as you scroll, bougainvillea and stickers sway, diyas flicker, and the moon glows. Petals and gold dust float behind everything.
 - **Fallback:** everyone first sees an instant CSS version of the same doors. The 3D scene loads in the background and takes over only on capable phones (WebGL2, enough memory, no data-saver). With "reduce motion" on, or `&lite` added to a link, the CSS version stays.
 

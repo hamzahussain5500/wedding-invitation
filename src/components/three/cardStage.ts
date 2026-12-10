@@ -1,7 +1,9 @@
-// One shared three.js renderer that draws every event card's little scene: gold glass doors
-// in a cusped Mughal arch that swing open when the card scrolls into view, revealing the
-// painting (which sharpens from a soft blur), with gold dust, a few petals, a moving glint on
-// the glass, a slow light sweep across the painting and a gentle ripple under the finger.
+// One shared three.js renderer that draws every event card's little 3D scene: a pair of
+// painted wooden doors in a cusped Mughal arch that knock, then swing open on their hinges when
+// the card scrolls into view, revealing the painting set back in its niche.
+// Realism over effects: the doors have thickness and a satin varnish, a warm lamp behind them
+// lights their inner faces as they open, the painting has a soft inner shadow at the arch edge
+// and soft shadows by the hinges, and the view tilts slightly toward the finger.
 // Each card has its own 2D <canvas>; the shared WebGL canvas renders a card and is copied in,
 // so the page uses a single WebGL context however many cards there are.
 import * as THREE from "three";
@@ -13,7 +15,8 @@ const ASPECT = 4 / 5; // card art is 4:5 portrait
 const PLANE_H = 1;
 const PLANE_W = PLANE_H * ASPECT;
 const FOV = 30;
-const OPEN_ANGLE = 1.9;
+const OPEN_ANGLE = 1.85;
+const THICK = 0.018; // door thickness
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const easeInOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
@@ -36,33 +39,6 @@ function archMask(): THREE.CanvasTexture {
   return t;
 }
 
-/** Soft radial light rays (for the burst of light as the doors open). */
-function raysTexture(): THREE.CanvasTexture {
-  const s = 512;
-  const c = document.createElement("canvas");
-  c.width = c.height = s;
-  const g = c.getContext("2d")!;
-  g.translate(s / 2, s / 2);
-  const n = 18;
-  for (let i = 0; i < n; i++) {
-    g.rotate((Math.PI * 2) / n);
-    const w = i % 2 ? 0.05 : 0.09;
-    const grad = g.createLinearGradient(0, 0, 0, -s / 2);
-    grad.addColorStop(0, "rgba(255,244,210,0.9)");
-    grad.addColorStop(1, "rgba(255,210,130,0)");
-    g.fillStyle = grad;
-    g.beginPath();
-    g.moveTo(0, 0);
-    g.lineTo(Math.tan(w) * (s / 2), -s / 2);
-    g.lineTo(-Math.tan(w) * (s / 2), -s / 2);
-    g.closePath();
-    g.fill();
-  }
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
-}
-
 const paintingVertex = /* glsl */ `
   varying vec2 vUv;
   void main() {
@@ -79,6 +55,7 @@ const paintingFragment = /* glsl */ `
   uniform float uRipple;
   uniform float uReveal;
   uniform float uBlur;
+  uniform float uOpen;
   varying vec2 vUv;
 
   vec4 blurred(vec2 uv, float r) {
@@ -91,20 +68,40 @@ const paintingFragment = /* glsl */ `
     return s / 25.0;
   }
 
+  // how far inside the arch we are (1 deep inside, lower near the edge): a soft inner shadow
+  float depth(vec2 uv) {
+    float r = 0.035;
+    float s = 0.0;
+    s += texture2D(mask, uv + vec2( r, 0.0)).g;
+    s += texture2D(mask, uv + vec2(-r, 0.0)).g;
+    s += texture2D(mask, uv + vec2(0.0,  r)).g;
+    s += texture2D(mask, uv + vec2(0.0, -r)).g;
+    s += texture2D(mask, uv + vec2( r,  r) * 0.7).g;
+    s += texture2D(mask, uv + vec2(-r,  r) * 0.7).g;
+    s += texture2D(mask, uv + vec2( r, -r) * 0.7).g;
+    s += texture2D(mask, uv + vec2(-r, -r) * 0.7).g;
+    return s / 8.0;
+  }
+
   void main() {
     vec2 c = vUv - 0.5;
-    // slow "breathing" zoom once revealed
-    vec2 uv = 0.5 + c * (1.0 - 0.045 * uReveal - 0.012 * sin(uTime * 0.45));
-    // water-like ripple around the finger
+    // the painting sits slightly back in its niche; a very slow breathing zoom
+    vec2 uv = 0.5 + c * (0.97 - 0.008 * sin(uTime * 0.4));
+    // gentle ripple under the finger
     vec2 dir = vUv - uPointer;
     float d = length(dir);
-    uv += (dir / max(d, 1e-4)) * sin(d * 42.0 - uTime * 5.5) * 0.007 * uRipple * exp(-d * 5.0);
-    vec4 col = uBlur > 0.01 ? mix(texture2D(map, uv), blurred(uv, 0.006), uBlur) : texture2D(map, uv);
-    // a soft band of golden light sweeping across every few seconds
-    float pos = mod(uTime * 0.22, 2.6) - 0.5;
-    float band = 1.0 - smoothstep(0.0, 0.11, abs((vUv.x + (1.0 - vUv.y) * 0.55) - pos));
-    col.rgb += vec3(1.0, 0.86, 0.55) * band * 0.16 * uReveal;
-    col.rgb *= mix(0.3, 1.0, uReveal);
+    uv += (dir / max(d, 1e-4)) * sin(d * 40.0 - uTime * 5.0) * 0.005 * uRipple * exp(-d * 6.0);
+    vec4 col = uBlur > 0.01 ? mix(texture2D(map, uv), blurred(uv, 0.005), uBlur) : texture2D(map, uv);
+
+    // light: a little brighter towards the top, soft inner shadow at the arch edge,
+    // and soft shadows beside the hinges that lift as the doors swing wide
+    float light = mix(0.9, 1.05, vUv.y);
+    float inner = mix(0.55, 1.0, smoothstep(0.45, 1.0, depth(vUv)));
+    float side = min(vUv.x, 1.0 - vUv.x);
+    float hinge = 1.0 - 0.4 * (1.0 - smoothstep(0.0, 0.16, side)) * (1.0 - 0.5 * uOpen);
+    col.rgb *= light * inner * hinge;
+    col.rgb *= mix(0.25, 1.0, uReveal);
+
     gl_FragColor = vec4(col.rgb, texture2D(mask, vUv).g);
     #include <colorspace_fragment>
   }
@@ -118,10 +115,8 @@ type Card = {
   left: THREE.Group;
   right: THREE.Group;
   uniforms: Record<string, THREE.IUniform>;
-  glowMat: THREE.MeshBasicMaterial;
-  raysMat: THREE.MeshBasicMaterial;
-  raysMesh: THREE.Mesh;
-  glint: THREE.PointLight;
+  lamp: THREE.PointLight;
+  sheen: THREE.PointLight;
   petals: Petals;
   dust: GoldDust;
   visible: boolean;
@@ -139,7 +134,6 @@ export class CardStage {
   private loader = new THREE.TextureLoader();
   private mask = archMask();
   private doorTex = new Map<string, Promise<THREE.Texture>>();
-  private rays = raysTexture();
   private raf = 0;
   private last = performance.now();
   private size = { w: 0, h: 0 };
@@ -148,6 +142,8 @@ export class CardStage {
     const canvas = document.createElement("canvas");
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.05;
     this.renderer.setClearColor(0x000000, 0);
     this.raf = requestAnimationFrame(this.frame);
     document.addEventListener("visibilitychange", this.onVisibility);
@@ -178,15 +174,20 @@ export class CardStage {
     const camera = new THREE.PerspectiveCamera(FOV, ASPECT, 0.05, 20);
     camera.position.set(0, 0, PLANE_H / 2 / Math.tan(THREE.MathUtils.degToRad(FOV / 2)));
 
-    scene.add(new THREE.AmbientLight(0xfff1dc, 1.1));
-    const key = new THREE.DirectionalLight(0xffe2b0, 1.4);
-    key.position.set(0.6, 1, 2);
+    // daylight from the upper left, a soft fill, a slow-moving sheen on the varnish,
+    // and a warm lamp behind the doors that lights their inner faces as they open
+    scene.add(new THREE.HemisphereLight(0xfff4e2, 0x3a2416, 1.1));
+    const key = new THREE.DirectionalLight(0xfff0d6, 1.5);
+    key.position.set(-0.8, 1.2, 1.6);
     scene.add(key);
-    const glint = new THREE.PointLight(0xfff0c8, 6, 3, 1.4);
-    glint.position.set(-0.6, 0.3, 0.6);
-    scene.add(glint);
+    const sheen = new THREE.PointLight(0xfff6e4, 1.6, 2.5, 1.6);
+    sheen.position.set(-0.4, 0.4, 0.7);
+    scene.add(sheen);
+    const lamp = new THREE.PointLight(0xffc98a, 0, 1.6, 1.4);
+    lamp.position.set(0, -0.05, -0.04);
+    scene.add(lamp);
 
-    // painting
+    // the painting, set back in its niche
     const uniforms = {
       map: { value: painting },
       mask: { value: this.mask },
@@ -195,26 +196,15 @@ export class CardStage {
       uRipple: { value: 0 },
       uReveal: { value: 0 },
       uBlur: { value: 1 },
+      uOpen: { value: 0 },
     };
-    const paintingMat = new THREE.ShaderMaterial({ uniforms, vertexShader: paintingVertex, fragmentShader: paintingFragment, transparent: true });
+    const paintingMat = new THREE.ShaderMaterial({ uniforms, vertexShader: paintingVertex, fragmentShader: paintingFragment, transparent: true, toneMapped: false });
     const plane = new THREE.Mesh(new THREE.PlaneGeometry(PLANE_W, PLANE_H), paintingMat);
-    plane.position.z = -0.08;
+    plane.position.z = -0.09;
     scene.add(plane);
 
-    // light pouring out as the doors part
-    const glowMat = new THREE.MeshBasicMaterial({ color: 0xfff0c8, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, alphaMap: this.mask });
-    const glow = new THREE.Mesh(new THREE.PlaneGeometry(PLANE_W, PLANE_H), glowMat);
-    glow.position.z = -0.04;
-    scene.add(glow);
-
-    // fan of light rays from the gap between the doors
-    const raysMat = new THREE.MeshBasicMaterial({ map: this.rays, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
-    const raysMesh = new THREE.Mesh(new THREE.PlaneGeometry(PLANE_H * 1.6, PLANE_H * 1.6), raysMat);
-    raysMesh.position.set(0, 0.04, -0.03);
-    scene.add(raysMesh);
-    const brass = new THREE.MeshStandardMaterial({ color: 0xd8b25a, metalness: 0.75, roughness: 0.28, emissive: 0x3a2606 });
-
-    // gold glass doors, each showing its half of the texture and of the arch
+    // painted wooden doors with thickness, varnish, brass rings and a brass meeting edge
+    const brass = new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 0.85, roughness: 0.3 });
     const makeLeaf = (side: -1 | 1) => {
       const half = (t: THREE.Texture) => {
         const c = t.clone();
@@ -223,30 +213,42 @@ export class CardStage {
         c.needsUpdate = true;
         return c;
       };
-      const mat = new THREE.MeshStandardMaterial({
+      const alpha = half(this.mask);
+      const front = new THREE.MeshPhysicalMaterial({
         map: half(doorTex),
-        alphaMap: half(this.mask),
-        transparent: true,
-        metalness: 0.35,
-        roughness: 0.32,
-        emissive: new THREE.Color(opts.accent).multiplyScalar(0.12),
-        side: THREE.DoubleSide,
+        alphaMap: alpha,
+        alphaTest: 0.5,
+        roughness: 0.55,
+        metalness: 0.02,
+        clearcoat: 0.55,
+        clearcoatRoughness: 0.35,
+        side: THREE.FrontSide,
       });
+      const backMat = new THREE.MeshStandardMaterial({ color: 0x5a3622, roughness: 0.8, alphaMap: alpha, alphaTest: 0.5, side: THREE.DoubleSide });
       const geo = new THREE.PlaneGeometry(PLANE_W / 2, PLANE_H);
       geo.translate((-side * PLANE_W) / 4, 0, 0);
-      const leaf = new THREE.Mesh(geo, mat);
       const pivot = new THREE.Group();
       pivot.position.set((side * PLANE_W) / 2, 0, 0);
-      pivot.add(leaf);
-      // gold trim down the meeting edge, a brass ring and its boss
-      const trim = new THREE.Mesh(new THREE.BoxGeometry(0.008, PLANE_H * 0.62, 0.006), brass);
-      trim.position.set(-side * (PLANE_W / 2 - 0.004), -0.12, 0.004);
-      pivot.add(trim);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.0055, 10, 28), brass);
-      ring.position.set(-side * (PLANE_W / 2 - 0.05), -0.06, 0.012);
+      const faceFront = new THREE.Mesh(geo, front);
+      faceFront.position.z = THICK / 2;
+      const faceBack = new THREE.Mesh(geo, backMat);
+      faceBack.position.z = -THICK / 2;
+      // a few slices between the faces read as the solid edge of the door when it turns
+      for (let i = 1; i < 4; i++) {
+        const slice = new THREE.Mesh(geo, backMat);
+        slice.position.z = -THICK / 2 + (THICK * i) / 4;
+        pivot.add(slice);
+      }
+      pivot.add(faceFront, faceBack);
+      const edge = new THREE.Mesh(new THREE.BoxGeometry(0.008, PLANE_H * 0.6, THICK + 0.004), brass);
+      edge.position.set(-side * (PLANE_W / 2 - 0.004), -0.16, 0);
+      pivot.add(edge);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.005, 12, 32), brass);
+      ring.position.set(-side * (PLANE_W / 2 - 0.05), -0.07, THICK / 2 + 0.012);
+      ring.rotation.x = -0.25;
       pivot.add(ring);
-      const boss = new THREE.Mesh(new THREE.SphereGeometry(0.01, 12, 10), brass);
-      boss.position.set(-side * (PLANE_W / 2 - 0.05), -0.035, 0.01);
+      const boss = new THREE.Mesh(new THREE.SphereGeometry(0.009, 14, 10), brass);
+      boss.position.set(-side * (PLANE_W / 2 - 0.05), -0.046, THICK / 2 + 0.006);
       pivot.add(boss);
       scene.add(pivot);
       return pivot;
@@ -254,12 +256,13 @@ export class CardStage {
     const left = makeLeaf(-1);
     const right = makeLeaf(1);
 
-    const bounds = { x: PLANE_W / 2 + 0.05, yTop: 0.6, yBottom: -0.6, zNear: 0.3, zFar: -0.05 };
-    const petals = new Petals(10, bounds, 0.045);
-    petals.speed = 0.5;
+    // a few drifting motes and petals in the doorway (subtle)
+    const bounds = { x: PLANE_W / 2, yTop: 0.55, yBottom: -0.55, zNear: 0.2, zFar: -0.06 };
+    const petals = new Petals(6, bounds, 0.04);
+    petals.speed = 0.4;
     scene.add(petals.mesh);
-    const dust = new GoldDust(46, bounds, 0.035);
-    dust.opacity = 0.5;
+    const dust = new GoldDust(26, bounds, 0.022);
+    dust.opacity = 0.35;
     scene.add(dust.points);
 
     const ctx = canvas.getContext("2d")!;
@@ -271,10 +274,8 @@ export class CardStage {
       left,
       right,
       uniforms,
-      glowMat,
-      raysMat,
-      raysMesh,
-      glint,
+      lamp,
+      sheen,
       petals,
       dust,
       visible: false,
@@ -348,34 +349,33 @@ export class CardStage {
     // a soft double knock: the doors rattle just before they open
     const until = card.openedAt > 0 ? (card.openedAt - now) / 1000 : -1;
     if (until > 0 && until < 0.6) {
-      const k = Math.abs(Math.sin((0.6 - until) * 22)) * 0.05 * (until / 0.6);
+      const k = Math.abs(Math.sin((0.6 - until) * 22)) * 0.045 * (until / 0.6);
       card.left.rotation.y = -k;
       card.right.rotation.y = k;
     }
 
     if (card.openedAt > 0 && now > card.openedAt) {
       const t = (now - card.openedAt) / 1000;
-      const p = easeInOut(clamp01(t / 1.5));
+      const p = easeInOut(clamp01(t / 1.6));
       card.left.rotation.y = -OPEN_ANGLE * p;
       card.right.rotation.y = OPEN_ANGLE * p;
-      u.uReveal.value = clamp01(t / 1.1);
-      u.uBlur.value = 1 - clamp01((t - 0.2) / 1.4);
-      card.glowMat.opacity = Math.sin(clamp01(t / 1.8) * Math.PI) * 0.38;
-      const r = clamp01(t / 1.9);
-      card.raysMat.opacity = Math.sin(r * Math.PI) * 0.38;
-      card.raysMesh.rotation.z += dt * 0.25;
-      card.raysMesh.scale.setScalar(0.6 + r * 0.7);
-      card.petals.speed = 0.5 + (1 - clamp01(t / 3)) * 1.2;
-      card.dust.opacity = 0.5 + Math.sin(clamp01(t / 2) * Math.PI) * 0.4;
+      u.uOpen.value = p;
+      u.uReveal.value = clamp01(t / 1.2);
+      u.uBlur.value = 1 - clamp01((t - 0.2) / 1.3);
+      card.lamp.intensity = 2.2 * Math.sin(clamp01(t / 2.4) * Math.PI) + 0.4 * p;
+      card.petals.speed = 0.4 + (1 - clamp01(t / 3)) * 0.8;
     }
 
-    // the glint wanders across the glass; the view tilts a little toward the finger
-    card.glint.position.x = Math.sin(u.uTime.value * 0.7) * 0.7;
-    card.glint.position.y = Math.cos(u.uTime.value * 0.5) * 0.4;
-    card.camera.position.x += (card.tilt.x * 0.08 - card.camera.position.x) * 0.06;
-    card.camera.position.y += (card.tilt.y * 0.08 - card.camera.position.y) * 0.06;
-    card.camera.lookAt(0, 0, 0);
-    card.ripple *= 0.96;
+    // a slow sheen across the varnish; the view tilts slightly toward the finger and sways a hair
+    const time = u.uTime.value;
+    card.sheen.position.x = -0.5 + Math.sin(time * 0.35) * 0.45;
+    card.sheen.position.y = 0.35 + Math.cos(time * 0.28) * 0.2;
+    const tx = card.tilt.x * 0.09 + Math.sin(time * 0.5) * 0.012;
+    const ty = card.tilt.y * 0.09 + Math.cos(time * 0.4) * 0.01;
+    card.camera.position.x += (tx - card.camera.position.x) * 0.06;
+    card.camera.position.y += (ty - card.camera.position.y) * 0.06;
+    card.camera.lookAt(0, 0, -0.04);
+    card.ripple *= 0.95;
     u.uRipple.value = card.ripple;
     u.uPointer.value.copy(card.pointer);
 
@@ -399,7 +399,6 @@ export class CardStage {
     for (const c of [...this.cards]) c.dispose();
     this.mask.dispose();
     for (const p of this.doorTex.values()) p.then((t) => t.dispose());
-    this.rays.dispose();
     this.renderer.dispose();
     this.renderer.forceContextLoss();
   }

@@ -22,21 +22,6 @@ const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const easeInOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const easeIn = (x: number) => x * x * x;
 
-function glowTexture(): THREE.CanvasTexture {
-  const c = document.createElement("canvas");
-  c.width = c.height = 256;
-  const g = c.getContext("2d")!;
-  const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-  grad.addColorStop(0, "rgba(255,246,214,1)");
-  grad.addColorStop(0.3, "rgba(255,214,140,0.7)");
-  grad.addColorStop(1, "rgba(255,170,80,0)");
-  g.fillStyle = grad;
-  g.fillRect(0, 0, 256, 256);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
-}
-
 export async function createOpeningScene({ canvas, doorsEl, backdropUrl, doorsUrl }: Options): Promise<OpeningScene> {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -71,10 +56,10 @@ export async function createOpeningScene({ canvas, doorsEl, backdropUrl, doorsUr
   scene.add(backdrop);
 
   /* ---- light pouring through the doorway ---- */
-  const glowMat = new THREE.MeshBasicMaterial({ map: glowTexture(), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(DOOR_W * 2.2, DOOR_H * 1.6), glowMat);
-  glow.position.set(0, 0.05, -0.25);
-  scene.add(glow);
+  // a warm lamp behind the doors: as they swing, it lights their inner faces and edges
+  const lamp = new THREE.PointLight(0xffc98a, 0, 4, 1.3);
+  lamp.position.set(0, 0, -0.5);
+  scene.add(lamp);
 
   /* ---- the doors ---- */
   const gold = new THREE.MeshStandardMaterial({ color: 0xd9ad52, metalness: 0.45, roughness: 0.35, emissive: 0x3a2606 });
@@ -197,8 +182,7 @@ export async function createOpeningScene({ canvas, doorsEl, backdropUrl, doorsUr
       left.rotation.y = -OPEN_ANGLE * p;
       right.rotation.y = OPEN_ANGLE * p;
       const g = clamp01((t - 0.05) / 0.8);
-      glowMat.opacity = 0.95 * g;
-      glow.scale.setScalar(1 + g * 0.6);
+      lamp.intensity = 6 * g;
       backMat.color.copy(dimColour).lerp(brightColour, g);
       dust.opacity = 0.45 + 0.5 * g;
       petals.speed = 1 + g * 1.4;

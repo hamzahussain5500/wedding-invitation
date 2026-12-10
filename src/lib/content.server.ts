@@ -137,6 +137,11 @@ export function getUi(): Ui {
   return Object.fromEntries(Object.entries(C.ui).map(([k, v]) => [k, toBi(v)])) as Ui;
 }
 
+/** Artwork paths (decorative only; safe for the generic home page). */
+export function getArt(): Art {
+  return C.art;
+}
+
 export function getCouple(): CoupleView {
   return {
     groom: toBi(C.couple.groom),
