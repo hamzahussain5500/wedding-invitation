@@ -13,3 +13,6 @@ npm-debug.log*
 # raw mood-board downloads (large, third-party); the site uses the optimised copies in public/art
 /images/*
 !/images/research/
+
+.vercel
+.env*
