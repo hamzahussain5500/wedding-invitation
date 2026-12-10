@@ -1,14 +1,30 @@
 "use client";
 
-// Music is OFF by default and only starts when the guest taps this button.
-// The file isn't downloaded until then (preload="none"), which saves mobile data.
+// Background music. With site.music.autoplay (content.js) it starts when the guest taps
+// "Tap to open" / Skip, the first moment phones allow sound; otherwise only this button
+// starts it. The file isn't downloaded before that (preload="none"), which saves mobile data.
 import { useEffect, useRef, useState } from "react";
 
 import { PauseIcon, PlayIcon } from "./icons";
 
+export const MUSIC_START_EVENT = "invite:music-start";
+
 export function MusicButton({ src, playLabel, pauseLabel }: { src: string; playLabel: string; pauseLabel: string }) {
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
+
+  // "Autoplay": the opening screen fires this event inside the guest's tap, which is the
+  // only moment phones allow sound to start. Runs synchronously so iOS accepts it.
+  useEffect(() => {
+    const start = () => {
+      const el = audio.current;
+      if (!el || !el.paused) return;
+      el.volume = 0.6;
+      el.play().catch(() => setPlaying(false));
+    };
+    window.addEventListener(MUSIC_START_EVENT, start);
+    return () => window.removeEventListener(MUSIC_START_EVENT, start);
+  }, []);
 
   // Pause when the guest switches app / locks the phone.
   useEffect(() => {

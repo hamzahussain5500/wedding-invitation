@@ -48,6 +48,9 @@ export const site = {
   // Use only music you are licensed to use. NO commercial film or pop songs.
   music: {
     src: "/music/raga.mp3",
+    // true: the music starts by itself the moment the guest taps "Tap to open" (or Skip).
+    // Phones never allow sound before that first tap. false: only the Play button starts it.
+    autoplay: true,
     credit: "", // e.g. "Music: 'Track name' by Artist (licence)". Leave "" if no credit is needed.
   },
 };
@@ -66,7 +69,7 @@ export const art = {
   bougainvillea: "/art/bougainvillea.webp", // flowers hanging into the corners
   goldLeaf: "/art/gold-leaf.webp", // texture for gold-foil lettering
   crown: "/art/crown-zardozi.webp", // zardozi flower above the invitation wording
-  star: "/art/star-lapis.webp", // pietra-dura star used as a turning divider
+  star: "/art/gota-medallion-green.webp", // second gota medallion, turns as you scroll (keep it round & centred)
   chhatri: "/art/chhatri.webp", // Mughal chhatri minaret beside the "Celebrations" title
   gajra: "/art/gajra.webp", // jasmine & rose garland
   medallion: "/art/gota-medallion.webp", // gota medallion used as a divider

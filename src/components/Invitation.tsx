@@ -123,6 +123,7 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
           backdropUrl={art.openingBackdrop}
           doorsUrl={art.doors}
           curtainUrl={art.curtain}
+          autoplayMusic={Boolean(view.music?.autoplay)}
           onStart={() => setStage("opening")}
           onDone={handleOpened}
         />

@@ -10,6 +10,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Lang } from "@/lib/text";
 
 import { Monogram } from "./art/Art";
+import { MUSIC_START_EVENT } from "./MusicButton";
 import type { OpeningScene } from "./three/openingScene";
 import { canUse3D } from "./three/support";
 
@@ -28,12 +29,13 @@ type Props = {
   backdropUrl: string;
   doorsUrl: string;
   curtainUrl: string;
+  autoplayMusic: boolean;
   onStart: () => void;
   onDone: () => void;
 };
 
 export function OpeningScreen(props: Props) {
-  const { lang, greeting, initials, invitedText, tapText, openLabel, skipText, backdropUrl, doorsUrl, curtainUrl, onStart, onDone } = props;
+  const { lang, greeting, initials, invitedText, tapText, openLabel, skipText, backdropUrl, doorsUrl, curtainUrl, autoplayMusic, onStart, onDone } = props;
   const [mode, setMode] = useState<"idle" | "opening" | "skipping">("idle");
   const [has3d, setHas3d] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -80,6 +82,7 @@ export function OpeningScreen(props: Props) {
     if (mode !== "idle") return;
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     setMode("opening");
+    if (autoplayMusic) window.dispatchEvent(new Event(MUSIC_START_EVENT));
     sceneRef.current?.open();
     onStart();
     finishAfter(reduced ? REDUCED_MS : OPEN_MS);
@@ -88,6 +91,7 @@ export function OpeningScreen(props: Props) {
   const skip = () => {
     if (mode === "skipping") return;
     setMode("skipping");
+    if (autoplayMusic) window.dispatchEvent(new Event(MUSIC_START_EVENT));
     onStart();
     finishAfter(SKIP_MS);
   };

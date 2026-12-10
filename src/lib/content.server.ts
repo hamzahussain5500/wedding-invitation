@@ -45,7 +45,7 @@ type Content = {
     utcOffset: string;
     city: BiInput;
     dateLine: BiInput;
-    music: { src: string; credit?: string } | null;
+    music: { src: string; credit?: string; autoplay?: boolean } | null;
   };
   couple: { groom: BiInput; bride: BiInput; monogram: { groom: string; bride: string } };
   bismillah: string;
@@ -122,7 +122,7 @@ export type InviteView = {
   notes: { title: Bi; body: Bi }[];
   contacts: ContactView[];
   footer: { dua: Bi; thanks: Bi };
-  music: { src: string; credit: string } | null;
+  music: { src: string; credit: string; autoplay: boolean } | null;
   art: Art;
   ui: Ui;
 };
@@ -255,7 +255,7 @@ export function getInvite(code: string, query: Record<string, string | string[] 
     notes: (C.notes ?? []).filter((n) => !isTbd(n.body)).map((n) => ({ title: toBi(n.title), body: toBi(n.body) })),
     contacts,
     footer: { dua: toBi(C.footer.dua), thanks: toBi(C.footer.thanks) },
-    music: C.site.music && ok(C.site.music.src) ? { src: C.site.music.src, credit: C.site.music.credit ?? "" } : null,
+    music: C.site.music && ok(C.site.music.src) ? { src: C.site.music.src, credit: C.site.music.credit ?? "", autoplay: C.site.music.autoplay !== false } : null,
     art: C.art,
     ui: getUi(),
   };

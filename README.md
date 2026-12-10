@@ -153,7 +153,7 @@ Every link shows a card with the title "Dear Khan Family · You're invited", a d
 
 ## 7. Music
 
-Music is **off by default** and starts only when a guest taps **Play music**. The file isn't even downloaded until then.
+Music starts **when the guest taps “Tap to open” (or Skip)**. Phones never allow sound before a first tap, so this is as close to autoplay as browsers permit. A **Pause music** button is always visible. To make music start only from the Play button, set `site.music.autoplay` to `false` in `content.js`. The file isn't downloaded until then.
 
 `public/music/placeholder.mp3` is an original tone generated with ffmpeg, a placeholder only. To use real music:
 
