@@ -155,9 +155,8 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
           <div className="ribbon" style={bg(art.ribbon)} aria-hidden="true" />
         </header>
 
-        {/* ---------- Wording on parchment, crowned by mehndi hands ---------- */}
+        {/* ---------- Wording on parchment ---------- */}
         <section className="wording parchment" aria-label={t(ui.youAreInvited)} data-reveal>
-          <img className="wording__crown" src={art.crown} alt="" aria-hidden="true" loading="lazy" />
           <p className="greeting script">{greeting}</p>
           {view.wording[lang].map((line, i) => (
             <p key={i} className={line.isName ? "wname script" : undefined}>
@@ -246,7 +245,7 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
         </footer>
       </div>
 
-      {view.music && <MusicButton src={view.music.src} playLabel={t(ui.playMusic)} pauseLabel={t(ui.pauseMusic)} />}
+      {view.music && <MusicButton src={view.music.src} playLabel={t(ui.playMusic)} pauseLabel={t(ui.pauseMusic)} autoplay={view.music.autoplay} />}
     </div>
   );
 }

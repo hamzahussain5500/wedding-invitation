@@ -1,30 +1,62 @@
 "use client";
 
-// Background music. With site.music.autoplay (content.js) it starts when the guest taps
-// "Tap to open" / Skip, the first moment phones allow sound; otherwise only this button
-// starts it. The file isn't downloaded before that (preload="none"), which saves mobile data.
+// Background music.
+// With site.music.autoplay (content.js) it tries to start as soon as the invitation loads.
+// Browsers (all phones, most desktops) block sound until the visitor has touched the page,
+// so if that first attempt is refused it starts at the visitor's first tap or key press
+// anywhere ("Tap to open", Skip, the language switch…). Taps on this button itself are left
+// to the button, so Play / Pause always do what they say, and once the guest pauses, the
+// music never restarts by itself.
 import { useEffect, useRef, useState } from "react";
 
 import { PauseIcon, PlayIcon } from "./icons";
 
 export const MUSIC_START_EVENT = "invite:music-start";
+const FIRST_TOUCH_EVENTS = ["pointerdown", "pointerup", "touchend", "click", "keydown"] as const;
 
-export function MusicButton({ src, playLabel, pauseLabel }: { src: string; playLabel: string; pauseLabel: string }) {
+type Props = { src: string; playLabel: string; pauseLabel: string; autoplay?: boolean };
+
+export function MusicButton({ src, playLabel, pauseLabel, autoplay = false }: Props) {
   const audio = useRef<HTMLAudioElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
   const [playing, setPlaying] = useState(false);
+  const userPaused = useRef(false);
 
-  // "Autoplay": the opening screen fires this event inside the guest's tap, which is the
-  // only moment phones allow sound to start. Runs synchronously so iOS accepts it.
   useEffect(() => {
+    if (!autoplay) return;
+    const el = audio.current;
+    if (!el) return;
+
     const start = () => {
-      const el = audio.current;
-      if (!el || !el.paused) return;
+      if (!el.paused || userPaused.current) return Promise.resolve();
       el.volume = 0.6;
-      el.play().catch(() => setPlaying(false));
+      return el.play();
     };
-    window.addEventListener(MUSIC_START_EVENT, start);
-    return () => window.removeEventListener(MUSIC_START_EVENT, start);
-  }, []);
+    const stopListening = () => {
+      for (const type of FIRST_TOUCH_EVENTS) document.removeEventListener(type, onFirstTouch, true);
+      window.removeEventListener(MUSIC_START_EVENT, onFirstTouch);
+    };
+    // Called synchronously inside the guest's gesture, which is what iOS requires.
+    function onFirstTouch(e: Event) {
+      if (e.target instanceof Node && button.current?.contains(e.target)) return;
+      start()
+        .then(() => stopListening())
+        .catch(() => setPlaying(false));
+    }
+
+    // 1) try right away (works where the browser already allows sound)
+    start()
+      .then(() => {
+        if (!el.paused) stopListening();
+      })
+      .catch(() => {
+        /* blocked until the first touch: handled below */
+      });
+    // 2) otherwise start at the first tap / key press anywhere
+    for (const type of FIRST_TOUCH_EVENTS) document.addEventListener(type, onFirstTouch, true);
+    window.addEventListener(MUSIC_START_EVENT, onFirstTouch);
+    return stopListening;
+  }, [autoplay]);
 
   // Pause when the guest switches app / locks the phone.
   useEffect(() => {
@@ -39,6 +71,7 @@ export function MusicButton({ src, playLabel, pauseLabel }: { src: string; playL
     const el = audio.current;
     if (!el) return;
     if (el.paused) {
+      userPaused.current = false;
       el.volume = 0.6;
       try {
         await el.play();
@@ -46,6 +79,7 @@ export function MusicButton({ src, playLabel, pauseLabel }: { src: string; playL
         setPlaying(false);
       }
     } else {
+      userPaused.current = true;
       el.pause();
     }
   };
@@ -55,13 +89,13 @@ export function MusicButton({ src, playLabel, pauseLabel }: { src: string; playL
       <audio
         ref={audio}
         src={src}
-        preload="none"
+        preload={autoplay ? "auto" : "none"}
         loop
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}
       />
-      <button type="button" className="music-btn" onClick={toggle} aria-pressed={playing}>
+      <button ref={button} type="button" className="music-btn" onClick={toggle} aria-pressed={playing}>
         {playing ? <PauseIcon /> : <PlayIcon />}
         <span>{playing ? pauseLabel : playLabel}</span>
       </button>

@@ -153,7 +153,7 @@ Every link shows a card with the title "Dear Khan Family · You're invited", a d
 
 ## 7. Music
 
-Music starts **when the guest taps “Tap to open” (or Skip)**. Phones never allow sound before a first tap, so this is as close to autoplay as browsers permit. A **Pause music** button is always visible. To make music start only from the Play button, set `site.music.autoplay` to `false` in `content.js`. The file isn't downloaded until then.
+Music **autoplays**: it tries to start as soon as the invitation loads. Phones (and most browsers) block sound until the visitor touches the page, so it then starts at their **first tap anywhere**. A **Pause music** button is always visible, and once paused the music stays paused. Set `site.music.autoplay` to `false` in `content.js` to start music only from the Play button.
 
 `public/music/placeholder.mp3` is an original tone generated with ffmpeg, a placeholder only. To use real music:
 
@@ -182,7 +182,7 @@ Music starts **when the guest taps “Tap to open” (or Skip)**. Phones never a
 
 **Animation.**
 - **Opening (three.js):** painted door leaves with gold trim and brass rings, in front of the painted corridor, framed by swaying damask curtains. Petals and gold dust drift, and a tap swings the doors open, parts the curtains and glides the camera through the doorway (under 2 seconds).
-- **Event cards (three.js, one shared renderer):** each card has its own pair of painted wooden doors (with thickness, a satin varnish, brass rings and a brass meeting edge) in a Mughal arch. When the card scrolls into view they knock softly, then swing open on their hinges. A warm lamp behind them lights their inner faces, and the painting, set back in its niche with soft inner and hinge shadows, sharpens from a soft blur. Afterwards the view tilts slightly toward the finger, and the painting ripples gently under it.
+- **Event cards (three.js, one shared renderer):** each card has its own pair of textured doors (marble with inlay, carved red sandstone, gold glass) (with thickness, a satin varnish, brass rings and a brass meeting edge) in a Mughal arch. When the card scrolls into view they knock softly, then swing open on their hinges. A warm lamp behind them lights their inner faces, and the painting, set back in its niche with soft inner and hinge shadows, sharpens from a soft blur. Afterwards the view tilts slightly toward the finger, and the painting ripples gently under it.
 - **Page (GSAP ScrollTrigger + CSS):** sections rise in from a soft blur. The moon and cut-outs drift at different speeds, gota medallions turn as you scroll, bougainvillea and stickers sway, diyas flicker, and the moon glows. Petals and gold dust float behind everything.
 - **Fallback:** everyone first sees an instant CSS version of the same doors. The 3D scene loads in the background and takes over only on capable phones (WebGL2, enough memory, no data-saver). With "reduce motion" on, or `&lite` added to a link, the CSS version stays.
 

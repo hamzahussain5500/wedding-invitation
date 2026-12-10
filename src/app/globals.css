@@ -288,8 +288,7 @@ section {
   overflow: hidden;
   text-align: center;
   background:
-    radial-gradient(70% 45% at 50% 30%, rgb(42 10 14 / 0.25), rgb(42 10 14 / 0.7) 100%),
-    linear-gradient(180deg, rgb(42 10 14 / 0.35) 0%, rgb(42 10 14 / 0.55) 60%, var(--night) 100%),
+    linear-gradient(180deg, rgb(42 10 14 / 0.1) 0%, rgb(42 10 14 / 0.35) 55%, var(--night) 100%),
     var(--bg) center top / cover no-repeat;
   color: var(--cream);
 }
@@ -425,33 +424,12 @@ section {
 
 /* ---------- Wording on parchment ---------- */
 .wording {
-  margin-top: 84px;
-  padding: 108px 22px 40px;
+  margin-top: 64px;
+  padding: 44px 22px 40px;
   text-align: center;
   border-radius: 999px 999px var(--radius) var(--radius) / 150px 150px var(--radius) var(--radius);
 }
-.wording__crown {
-  position: absolute;
-  top: -64px;
-  left: 50%;
-  width: min(30%, 112px);
-  translate: -50% 0;
-  transform-origin: 50% 90%;
-  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.45)) drop-shadow(0 0 18px rgb(255 200 120 / 0.25));
-  animation: crown-bob 6s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes crown-bob {
-  0%,
-  100% {
-    rotate: -2deg;
-    translate: -50% 0;
-  }
-  50% {
-    rotate: 2deg;
-    translate: -50% -6px;
-  }
-}
+
 .wording__gajra {
   position: absolute;
   right: -22px;
@@ -511,7 +489,7 @@ section {
   padding: 54px 0 72px;
   background:
     linear-gradient(180deg, var(--night) 0%, rgb(42 10 14 / 0.62) 8%, rgb(42 10 14 / 0.5) 50%, rgb(42 10 14 / 0.66) 92%, var(--night) 100%),
-    var(--bg) center top / min(100%, 675px) auto repeat;
+    var(--bg) center / 600px auto repeat;
 }
 .section-title {
   margin: 0 0 26px;
@@ -877,8 +855,8 @@ section {
   margin-top: 40px;
   padding: 100px 16px 0;
   background:
-    linear-gradient(180deg, var(--night) 0%, rgb(42 10 14 / 0.4) 14%, rgb(42 10 14 / 0.5) 100%),
-    var(--bg) center top / 200px auto repeat;
+    linear-gradient(180deg, var(--night) 0%, rgb(42 10 14 / 0.35) 14%, rgb(42 10 14 / 0.45) 100%),
+    var(--bg) center / 520px auto repeat;
 }
 .footer-card {
   max-width: 30rem;

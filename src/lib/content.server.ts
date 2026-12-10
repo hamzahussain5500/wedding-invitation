@@ -68,7 +68,6 @@ export type Art = {
   moon: string;
   bougainvillea: string;
   goldLeaf: string;
-  crown: string;
   star: string;
   chhatri: string;
   gajra: string;

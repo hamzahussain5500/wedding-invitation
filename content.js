@@ -48,8 +48,9 @@ export const site = {
   // Use only music you are licensed to use. NO commercial film or pop songs.
   music: {
     src: "/music/raga.mp3",
-    // true: the music starts by itself the moment the guest taps "Tap to open" (or Skip).
-    // Phones never allow sound before that first tap. false: only the Play button starts it.
+    // true: the music tries to start as soon as the invitation loads; where the browser
+    // blocks sound until the guest touches the screen (most phones), it starts at their first
+    // tap anywhere ("Tap to open", Skip, the language switch…). false: only the Play button.
     autoplay: true,
     credit: "", // e.g. "Music: 'Track name' by Artist (licence)". Leave "" if no credit is needed.
   },
@@ -63,21 +64,20 @@ export const art = {
   openingBackdrop: "/art/opening.webp", // painted corridor behind the doors
   doors: "/art/doors.webp", // painted panel split into the two door leaves
   curtain: "/art/curtain.webp", // damask drape on each side of the opening screen
-  heroBackground: "/art/bg-hero.webp", // painted miniature collage behind the names
+  heroBackground: "/art/hero-damask.webp", // maroon damask behind the names
   archFrame: "/art/arch-frame.webp", // carved arch around the moon and monogram (left half, mirrored)
   moon: "/art/moon.webp",
   bougainvillea: "/art/bougainvillea.webp", // flowers hanging into the corners
   goldLeaf: "/art/gold-leaf.webp", // texture for gold-foil lettering
-  crown: "/art/crown-zardozi.webp", // zardozi flower above the invitation wording
   star: "/art/gota-medallion-green.webp", // second gota medallion, turns as you scroll (keep it round & centred)
   chhatri: "/art/chhatri.webp", // Mughal chhatri minaret beside the "Celebrations" title
   gajra: "/art/gajra.webp", // jasmine & rose garland
   medallion: "/art/gota-medallion.webp", // gota medallion used as a divider
   ribbon: "/art/gota-ribbon.webp", // gota ribbon used as a border strip
   peacock: "/art/peacock.webp", // peacock in a jharoka, beside the contacts
-  cardDoors: "/art/door-walima.webp", // default painted card doors (an event can choose its own with `door`)
-  eventsBackground: "/art/bg-events.webp", // painted collage behind the event cards
-  footerBackground: "/art/bg-paisley.webp", // painted paisley pattern behind the closing dua (tiled)
+  cardDoors: "/art/door-walima.webp", // default card doors (an event can choose its own with `door`)
+  eventsBackground: "/art/carpet.webp", // carpet behind the event cards
+  footerBackground: "/art/tiles.webp", // painted tile arches behind the closing dua
   diyas: "/art/diyas.webp", // lit diyas in the footer
 };
 
@@ -117,7 +117,7 @@ export const events = {
     dressCode: "TBD",
     dressColours: [],
     image: "/art/nikkah.webp",
-    door: "/art/door-nikkah.webp", // painted niches with birds; opens to reveal the picture
+    door: "/art/door-nikkah.webp", // white marble with pietra-dura inlay; opens to reveal the picture
     sticker: "/art/sticker-jasmine.webp", // little cut-out that floats on the card corner (or null)
     colour: { accent: "#4E5B24", tint: "#ECEBD3" }, // olive
   },
@@ -136,7 +136,7 @@ export const events = {
     dressCode: "TBD", // e.g. { en: "Formal · shades of red welcome", ur: "…" }
     dressColours: [],
     image: "/art/baraat.webp",
-    door: "/art/door-baraat.webp", // painted floral niches
+    door: "/art/door-baraat.webp", // carved red Lahori sandstone
     sticker: "/art/sticker-dholak.webp",
     colour: { accent: "#7A1F2B", tint: "#F3DED6" }, // burgundy
   },
@@ -157,7 +157,7 @@ export const events = {
     //  { name: { en: "Dusty rose", ur: "گلابی" }, hex: "#D8A7A7" }]
     dressColours: [],
     image: "/art/walima.webp",
-    door: "/art/door-walima.webp", // painted Persian panel with a bird
+    door: "/art/door-walima.webp", // gold embossed glass
     sticker: "/art/sticker-mithai.webp",
     colour: { accent: "#8F4318", tint: "#F6E2CC" }, // rust & marigold
   },
