@@ -136,7 +136,7 @@ button {
   color: transparent;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.55));
-  animation: foil 9s ease-in-out infinite alternate;
+  animation: foil 9s ease-in-out 2 alternate;
 }
 .gold-text:lang(ur) {
   padding-block: 0.35em; /* the text clip only paints inside the box: room for tall Nastaliq */
@@ -411,9 +411,9 @@ section {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 38px;
+  height: 42px;
   background: var(--bg) center / auto 100% repeat-x;
-  filter: drop-shadow(0 -4px 10px rgb(0 0 0 / 0.4));
+  filter: saturate(0.85) drop-shadow(0 -4px 10px rgb(0 0 0 / 0.35));
 }
 
 /* ---------- Wording on parchment ---------- */
@@ -545,57 +545,6 @@ section {
     translate: 0 -8px;
     rotate: 3deg;
   }
-}
-
-/* painting in a cusped Mughal arch (3D gold glass doors on capable phones) */
-.event-art {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  margin: 0 0 18px;
-}
-.event-art img,
-.event-art__canvas {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.event-art img {
-  object-fit: cover;
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
-.event-art__canvas {
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  touch-action: pan-y;
-}
-.event-art.is-live .event-art__canvas {
-  opacity: 1;
-}
-.event-art.is-live img {
-  visibility: hidden;
-}
-.event-art__frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: #c9a24a;
-  stroke-width: 4px;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 1px #6b4a10) drop-shadow(0 6px 10px rgb(60 20 5 / 0.35));
-  pointer-events: none;
-}
-.event-art__frame .inner {
-  stroke: #f3dc9a;
-  stroke-width: 1.2px;
-  opacity: 0.8;
 }
 
 .event-name {
@@ -1711,4 +1660,449 @@ section {
   font-size: 1.5rem;
   line-height: 2.2;
   color: var(--burgundy);
+}
+
+/* ---------- Event cards: old paper behind 3D doors, a palette per event ---------- */
+/* Each card sets --accent, --paper, --tint, --wash, --glow and --strip (its painted border) from content.js. */
+.event-card {
+  --paper-2: color-mix(in srgb, var(--paper) 88%, #a8864a);
+  --edge: color-mix(in srgb, var(--paper) 72%, #a8864a);
+  padding: 0;
+  background: var(--edge);
+  border: 0;
+  box-shadow: 0 0 0 1px rgb(201 162 74 / 0.6), 0 18px 40px rgb(0 0 0 / 0.45);
+}
+.event-scene {
+  position: relative;
+  padding: 0 28px;
+  border-radius: inherit;
+  overflow: hidden;
+  transform-origin: 50% 35%;
+  background:
+    var(--strip) left top / 22px auto repeat-y,
+    var(--strip) right top / 22px auto repeat-y,
+    var(--noise),
+    radial-gradient(100% 30% at 50% 58%, color-mix(in srgb, var(--tint) 50%, transparent) 0%, transparent 100%),
+    radial-gradient(110% 32% at 50% 94%, color-mix(in srgb, var(--wash) 50%, transparent) 0%, transparent 100%),
+    radial-gradient(110% 80% at 50% 45%, var(--paper) 0%, var(--paper-2) 70%, var(--edge) 100%);
+}
+.event-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.8;
+  margin: 0;
+}
+.event-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* printed into the paper: slightly faded, warm, and dissolving into the paper below */
+  mix-blend-mode: multiply;
+  filter: saturate(0.86) sepia(0.12) contrast(0.95) brightness(1.05);
+  -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+}
+.event-panel {
+  position: relative;
+  margin: -14% 0 0;
+  padding: 0 8px 34px;
+  text-align: center;
+  color: var(--ink);
+}
+.event-content {
+  position: relative;
+}
+
+/* one consistent text scheme on every card: the event colour for the name and buttons,
+   a shared antique gold for small labels, the same dark ink for the details */
+.event-panel .event-name {
+  color: var(--accent);
+}
+.event-panel .event-date,
+.event-panel .details dd {
+  color: var(--ink);
+}
+.event-panel .details {
+  border-top-color: rgb(138 106 42 / 0.3);
+}
+.event-panel .details dt {
+  color: #8a6a2a;
+}
+
+/* faint fairy lights behind the event name (the Walima) */
+.event-card--lights .event-panel::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  top: -38%;
+  height: 78%;
+  background:
+    radial-gradient(circle, rgb(255 206 120 / 0.75) 0 1.3px, rgb(255 206 120 / 0.26) 2.2px, transparent 4px) 0 0 / 19px 23px,
+    radial-gradient(circle, rgb(255 206 120 / 0.6) 0 1px, rgb(255 206 120 / 0.22) 1.8px, transparent 3.4px) 9px 11px / 19px 23px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.55) 45%, transparent 85%);
+  mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.55) 45%, transparent 85%);
+  pointer-events: none;
+  animation: fairy-twinkle 5s ease-in-out infinite alternate;
+}
+.event-card--lights .event-panel .event-name {
+  text-shadow: 0 0 18px rgb(255 236 190 / 0.9), 0 0 4px rgb(255 248 230 / 0.9);
+}
+@keyframes fairy-twinkle {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* buttons: the original pills, with a mild sparkle in the event's colours */
+@property --spark {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.event-card .actions .btn {
+  position: relative;
+  isolation: isolate;
+  transition: scale 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.event-card .btn--solid {
+  box-shadow: 0 0 14px 1px color-mix(in srgb, var(--glow) 30%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.18), inset 0 -2px 0 rgb(0 0 0 / 0.14);
+}
+.event-card .cal summary.btn {
+  border-color: var(--accent);
+}
+/* a thin spark of light that runs slowly round the edge */
+.event-card .actions .btn::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  background: conic-gradient(from var(--spark), transparent 0 240deg, rgb(255 236 190 / 0.5) 320deg, rgb(255 250 232) 352deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: spark-run 4s linear infinite;
+}
+.event-card .cal summary.btn::before {
+  background: conic-gradient(from var(--spark), transparent 0 240deg, rgb(214 176 92 / 0.5) 320deg, rgb(236 198 110) 352deg, transparent 360deg);
+  animation: spark-run 5s linear -2.5s infinite;
+}
+@keyframes spark-run {
+  to {
+    --spark: 360deg;
+  }
+}
+/* two tiny twinkles */
+.event-card .actions .btn::after {
+  content: "\2726";
+  position: absolute;
+  inset-inline-start: 13%;
+  top: 3px;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  line-height: 1;
+  color: rgb(255 240 200);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--glow) 90%, transparent);
+  pointer-events: none;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.event-card .cal summary.btn::after {
+  inset-inline-start: auto;
+  inset-inline-end: 13%;
+  top: auto;
+  bottom: 4px;
+  color: #c9a24a;
+  text-shadow: 0 0 5px rgb(246 210 140 / 0.9);
+  animation-delay: -1.2s;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    scale: 0.6;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.2;
+  }
+}
+/* tapped: the glow blooms from below and the button lifts a touch */
+.event-card .actions .btn:active {
+  scale: 1.03;
+}
+.event-card .btn--solid:active {
+  background:
+    radial-gradient(60% 100% at 50% 130%, color-mix(in srgb, var(--glow) 60%, transparent), transparent),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, white), var(--accent));
+  box-shadow: 0 0 26px 4px color-mix(in srgb, var(--glow) 45%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+.event-card .cal summary.btn:active {
+  box-shadow: 0 0 20px 3px rgb(246 210 140 / 0.45);
+}
+
+/* the invitation wording on the same old paper, framed by painted strips */
+.wording.parchment {
+  padding-inline: 44px;
+  border: 0;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.45);
+  background:
+    var(--strip) left top / 22px auto repeat-y,
+    var(--strip) right top / 22px auto repeat-y,
+    var(--noise),
+    radial-gradient(110% 80% at 50% 40%, #f4e6c8 0%, #e8d3a8 70%, #d6b986 100%);
+}
+
+/* the doors cover the whole card */
+.event-doors {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  overflow: hidden;
+  perspective: 1100px;
+  pointer-events: none;
+}
+.event-doors__light {
+  /* daylight through the gap between the doors, widening as they part */
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 40%, rgb(255 240 205 / 0.9) 50%, transparent 60%);
+  opacity: 0;
+  transform: scaleX(0.15);
+}
+.event-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+  transition: transform 1.55s cubic-bezier(0.62, 0.04, 0.24, 1);
+  will-change: transform;
+}
+.event-door--left {
+  left: 0;
+  transform-origin: left center;
+}
+.event-door--right {
+  right: 0;
+  transform-origin: right center;
+}
+.event-door__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.event-door__face::before {
+  /* one door picture spread across both leaves */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 200%;
+  /* natural size, stacked like carved panels down the door: stays sharp on tall cards */
+  background: var(--door) top center / 100% auto repeat-y;
+}
+.event-door--left .event-door__face::before {
+  left: 0;
+}
+.event-door--right .event-door__face::before {
+  right: 0;
+}
+.event-door__face::after {
+  /* carved frame, bevel and edge shading */
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 7px rgb(90 55 15 / 0.35), inset 0 0 0 9px rgb(236 205 130 / 0.6), inset 0 0 34px rgb(0 0 0 / 0.38);
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.2), transparent 16%, transparent 84%, rgb(0 0 0 / 0.28));
+}
+.event-door--left .event-door__face::after {
+  border-right: 3px solid #d9ad52;
+}
+.event-door--right .event-door__face::after {
+  border-left: 3px solid #d9ad52;
+}
+.event-door::before {
+  /* thickness of the door, seen as it swings */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background: linear-gradient(90deg, #2e1a0e, #6d4527 50%, #2e1a0e);
+}
+.event-door--left::before {
+  right: 0;
+  transform-origin: right center;
+  transform: rotateY(90deg);
+}
+.event-door--right::before {
+  left: 0;
+  transform-origin: left center;
+  transform: rotateY(-90deg);
+}
+.event-door__shade {
+  position: absolute;
+  inset: 0;
+  background: rgb(20 8 4 / 0.6);
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.event-door__ring {
+  position: absolute;
+  top: 54%;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid #d8b25a;
+  box-shadow: 0 3px 4px rgb(0 0 0 / 0.5), inset 0 1px 1px rgb(255 255 255 / 0.45);
+}
+.event-door--left .event-door__ring {
+  right: 16px;
+}
+.event-door--right .event-door__ring {
+  left: 16px;
+}
+
+/* before: the scene waits, set back; the panel waits below */
+.event-card.doors-closed .event-scene,
+.event-card.doors-knock .event-scene {
+  transform: scale(0.86);
+}
+.event-card.doors-closed .event-panel,
+.event-card.doors-knock .event-panel {
+  opacity: 0;
+  transform: translateY(46px);
+}
+/* knock knock */
+.event-card.doors-knock .event-door--left {
+  animation: knock-left 0.6s ease-in-out;
+}
+.event-card.doors-knock .event-door--right {
+  animation: knock-right 0.6s ease-in-out;
+}
+@keyframes knock-left {
+  20%,
+  60% {
+    transform: rotateY(-4deg);
+  }
+  40%,
+  80% {
+    transform: rotateY(0deg);
+  }
+}
+@keyframes knock-right {
+  20%,
+  60% {
+    transform: rotateY(4deg);
+  }
+  40%,
+  80% {
+    transform: rotateY(0deg);
+  }
+}
+/* open: doors swing past, light spills through, the scene rushes forward and the text rises */
+.event-card.doors-open .event-door--left {
+  transform: rotateY(-114deg);
+}
+.event-card.doors-open .event-door--right {
+  transform: rotateY(114deg);
+}
+.event-card.doors-open .event-door__shade {
+  opacity: 1;
+}
+.event-card.doors-open .event-doors__light {
+  animation: seam-light 1.7s ease-out forwards;
+}
+.event-card.doors-open .event-doors {
+  animation: doors-away 0.6s ease 1.7s forwards;
+}
+.event-card.doors-open .event-scene {
+  transform: scale(1);
+  transition: transform 1.9s cubic-bezier(0.16, 0.84, 0.24, 1) 0.1s;
+}
+.event-card.doors-open .event-panel {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.9s ease 0.75s, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.75s;
+}
+@keyframes seam-light {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.12);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(4);
+  }
+}
+@keyframes doors-away {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-doors {
+    display: none;
+  }
+  .event-card .actions .btn::before,
+  .event-card .actions .btn::after,
+  .event-card--lights .event-panel::before {
+    animation: none !important;
+  }
+  .event-card .actions .btn::before {
+    display: none;
+  }
+  .event-card .event-scene,
+  .event-card .event-panel {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* readability: slightly larger small print */
+.details dt {
+  font-size: 0.92rem;
+}
+.details .tz {
+  font-size: 0.95rem;
+}
+.hint {
+  font-size: 1rem;
+}
+.invited-line,
+.opening__invited {
+  font-size: 0.95rem;
+}
+.dateline {
+  font-size: 1.02rem;
+}
+
+/* swaying cut-outs animate on their own layer (no page repaints) */
+.hero__bougain,
+.home__bougain,
+.home__curtain,
+.opening > .curtain,
+.sticker {
+  will-change: transform;
+}
+
+/* very narrow phones (iPhone SE and similar): keep "You are cordially invited" on one line */
+@media (max-width: 360px) {
+  .invited-line {
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+  }
 }

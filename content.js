@@ -72,7 +72,8 @@ export const art = {
   star: "/art/gota-medallion-green.webp", // second gota medallion, turns as you scroll (keep it round & centred)
   gajra: "/art/gajra.webp", // jasmine & rose garland
   medallion: "/art/gota-medallion.webp", // gota medallion used as a divider
-  ribbon: "/art/gota-ribbon.webp", // gota ribbon used as a border strip
+  ribbon: "/art/ribbon-floral.webp", // painted border strip under the couple's names (repeats sideways)
+  paperBorder: "/art/ribbon-floral-v.webp", // painted strip down both sides of the invitation wording
   peacock: "/art/peacock.webp", // peacock in a jharoka, beside the contacts
   cardDoors: "/art/door-walima.webp", // default card doors (an event can choose its own with `door`)
   eventsBackground: "/art/carpet.webp", // carpet behind the event cards
@@ -100,9 +101,15 @@ export const bismillah = "بِسْمِ اللّٰهِ الرَّحْمٰنِ ا�
  *  - extraTimes: optional extra lines such as "Baraat arrival" or "Dinner".
  *    A line whose time is "TBD" is simply not shown.
  *  - dressCode: optional. "TBD" or "" hides it.
- *  - image: the picture at the top of the card (a file in public/art), or null.
- *  - colour: accent (text, buttons) must stay dark enough to read on ivory;
- *    tint is the soft background of the card.
+ *  - image: the painting revealed when the card's doors open (a file in public/art), or null.
+ *  - border: painted strip running down both sides of the card (a file in public/art).
+ *  - colour: each event's own palette on the old-paper card:
+ *      accent – the event name and buttons (must stay dark enough to read on ivory)
+ *      paper  – the card's paper colour
+ *      tint   – soft wash just under the painting
+ *      wash   – soft wash at the bottom of the card
+ *      glow   – the gentle glow around the buttons
+ *  - lights: true adds faint twinkling fairy lights behind the event name.
  * ------------------------------------------------------------------------- */
 export const events = {
   nikkah: {
@@ -118,7 +125,10 @@ export const events = {
     image: "/art/nikkah.webp",
     door: "/art/door-nikkah.webp", // white marble with pietra-dura inlay; opens to reveal the picture
     sticker: "/art/sticker-jasmine.webp", // little cut-out that floats on the card corner (or null)
-    colour: { accent: "#4E5B24", tint: "#ECEBD3" }, // olive
+    border: "/art/ribbon-floral-v.webp",
+    // cosy & close family: ivory, mint, tea pink, sea green
+    colour: { accent: "#2F6B5A", paper: "#F6EEDB", tint: "#C4E2D2", wash: "#F0C8C4", glow: "#6EC4A8" },
+    lights: false,
   },
 
   baraat: {
@@ -137,7 +147,10 @@ export const events = {
     image: "/art/baraat.webp",
     door: "/art/door-baraat.webp", // carved red Lahori sandstone
     sticker: "/art/sticker-dholak.webp",
-    colour: { accent: "#7A1F2B", tint: "#F3DED6" }, // burgundy
+    border: "/art/ribbon-paisley-v.webp",
+    // the main celebration, laal-o-sona: cream, henna rose, maroon, antique gold
+    colour: { accent: "#7A1F2B", paper: "#F3E2C4", tint: "#E0B193", wash: "#D9A28A", glow: "#EC8468" },
+    lights: false,
   },
 
   walima: {
@@ -158,7 +171,10 @@ export const events = {
     image: "/art/walima.webp",
     door: "/art/door-walima.webp", // gold embossed glass
     sticker: "/art/sticker-mithai.webp",
-    colour: { accent: "#8F4318", tint: "#F6E2CC" }, // rust & marigold
+    border: "/art/ribbon-arch-v-gold.webp",
+    // the formal dinner, candle-light champagne: ivory, amber glow, champagne, bronze gold
+    colour: { accent: "#85642A", paper: "#FCF5E6", tint: "#FAD38E", wash: "#F5DEB1", glow: "#F6C876" },
+    lights: true,
   },
 };
 

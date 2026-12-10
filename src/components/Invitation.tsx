@@ -156,7 +156,7 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
         </header>
 
         {/* ---------- Wording on parchment ---------- */}
-        <section className="wording parchment" aria-label={t(ui.youAreInvited)} data-reveal>
+        <section className="wording parchment" style={{ "--strip": `url(${art.paperBorder})` } as CSSProperties} aria-label={t(ui.youAreInvited)} data-reveal>
           <p className="greeting script">{greeting}</p>
           {view.wording[lang].map((line, i) => (
             <p key={i} className={line.isName ? "wname script" : undefined}>

@@ -28,7 +28,9 @@ type EventInput = {
   image?: string | null;
   sticker?: string | null;
   door?: string | null;
-  colour?: { accent?: string; tint?: string };
+  border?: string | null;
+  colour?: { accent?: string; paper?: string; tint?: string; wash?: string; glow?: string };
+  lights?: boolean;
 };
 type HostInput = {
   enabled?: boolean;
@@ -72,6 +74,7 @@ export type Art = {
   gajra: string;
   medallion: string;
   ribbon: string;
+  paperBorder: string;
   peacock: string;
   cardDoors: string;
   eventsBackground: string;
@@ -98,8 +101,13 @@ export type EventView = {
   image: string | null;
   sticker: string | null;
   door: string | null;
+  border: string | null;
   accent: string;
+  paper: string;
   tint: string;
+  wash: string;
+  glow: string;
+  lights: boolean;
   calendar: { google: string; ics: string } | null;
 };
 
@@ -217,8 +225,13 @@ function buildEvent(id: string, code: string): EventView | null {
     image: typeof e.image === "string" && e.image.startsWith("/") ? e.image : null,
     sticker: typeof e.sticker === "string" && e.sticker.startsWith("/") ? e.sticker : null,
     door: typeof e.door === "string" && e.door.startsWith("/") ? e.door : null,
+    border: typeof e.border === "string" && e.border.startsWith("/") ? e.border : null,
     accent: e.colour?.accent ?? "#7C5A17",
+    paper: e.colour?.paper ?? "#F4E6C8",
     tint: e.colour?.tint ?? "#F4ECDC",
+    wash: e.colour?.wash ?? "#EAD8B4",
+    glow: e.colour?.glow ?? "#E8C27A",
+    lights: e.lights === true,
     calendar,
   };
 }

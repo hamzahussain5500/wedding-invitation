@@ -19,3 +19,4 @@ npm-debug.log*
 
 # original music files (the site uses the encoded copy in public/music)
 /music/
+mockups/

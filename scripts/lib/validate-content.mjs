@@ -65,7 +65,7 @@ export function validateContent(c, opts = {}) {
     (e.dressColours ?? []).forEach((sw, i) => {
       if (!sw || !HEX_RE.test(sw.hex ?? "")) err(`${where}.dressColours[${i}].hex must be a colour like "#9CAF88".`);
     });
-    for (const f of ["accent", "tint"]) {
+    for (const f of ["accent", "paper", "tint", "wash", "glow"]) {
       if (e.colour?.[f] && !HEX_RE.test(e.colour[f])) err(`${where}.colour.${f} must be a colour like "#8E1B2A".`);
     }
   }
@@ -118,6 +118,7 @@ export function validateContent(c, opts = {}) {
       if (e.image) refs.push([`events.${id}.image`, e.image]);
       if (e.sticker) refs.push([`events.${id}.sticker`, e.sticker]);
       if (e.door) refs.push([`events.${id}.door`, e.door]);
+      if (e.border) refs.push([`events.${id}.border`, e.border]);
     }
     if (c.site?.music && !isTbd(c.site.music.src)) refs.push(["site.music.src", c.site.music.src]);
     for (const [where, p] of refs) {
