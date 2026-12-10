@@ -175,13 +175,9 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
         {/* ---------- Events on the carpet ---------- */}
         <section className="bleed events-band" style={bg(art.eventsBackground)} aria-labelledby="events-title">
           <div className="bleed__inner">
-            <div className="events-title">
-              <img className="events-title__chhatri" src={art.chhatri} alt="" aria-hidden="true" loading="lazy" data-parallax="0.35" />
-              <h2 id="events-title" className="section-title display gold-text" data-reveal>
-                {t(ui.celebrations)}
-              </h2>
-              <img className="events-title__chhatri events-title__chhatri--end" src={art.chhatri} alt="" aria-hidden="true" loading="lazy" data-parallax="0.35" />
-            </div>
+            <h2 id="events-title" className="section-title display gold-text" data-reveal>
+              {t(ui.celebrations)}
+            </h2>
             <div className="events">
               {view.events.map((ev) => (
                 <EventCard key={ev.id} event={ev} lang={lang} ui={ui} active={isOpen} cardDoors={ev.door ?? art.cardDoors} />

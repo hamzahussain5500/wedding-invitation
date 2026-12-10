@@ -70,7 +70,6 @@ export const art = {
   bougainvillea: "/art/bougainvillea.webp", // flowers hanging into the corners
   goldLeaf: "/art/gold-leaf.webp", // texture for gold-foil lettering
   star: "/art/gota-medallion-green.webp", // second gota medallion, turns as you scroll (keep it round & centred)
-  chhatri: "/art/chhatri.webp", // Mughal chhatri minaret beside the "Celebrations" title
   gajra: "/art/gajra.webp", // jasmine & rose garland
   medallion: "/art/gota-medallion.webp", // gota medallion used as a divider
   ribbon: "/art/gota-ribbon.webp", // gota ribbon used as a border strip
