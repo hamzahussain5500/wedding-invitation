@@ -5,6 +5,7 @@
 import * as THREE from "three";
 
 import { GoldDust, Petals, type Bounds } from "./particles";
+import { glPixelRatio } from "./support";
 
 export type OpeningScene = { open: () => void; dispose: () => void };
 
@@ -23,8 +24,10 @@ const easeInOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x 
 const easeIn = (x: number) => x * x * x;
 
 export async function createOpeningScene({ canvas, doorsEl, backdropUrl, doorsUrl }: Options): Promise<OpeningScene> {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const ratio = glPixelRatio();
+  // multisampling isn't needed on dense phone screens and costs a lot of memory there
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: ratio < 1.5, alpha: false, powerPreference: "default" });
+  renderer.setPixelRatio(ratio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.setClearColor(0x1b0f0a, 1);
 

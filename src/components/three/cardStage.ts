@@ -10,6 +10,7 @@ import * as THREE from "three";
 
 import { cuspedArchPath } from "../art/paths";
 import { GoldDust, Petals } from "./particles";
+import { glPixelRatio } from "./support";
 
 const ASPECT = 4 / 5; // card art is 4:5 portrait
 const PLANE_H = 1;
@@ -140,7 +141,7 @@ export class CardStage {
 
   constructor() {
     const canvas = document.createElement("canvas");
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: glPixelRatio() < 1.5, alpha: true, powerPreference: "default" });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.05;
@@ -328,7 +329,7 @@ export class CardStage {
   }
 
   private ensureSize(canvas: HTMLCanvasElement) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = glPixelRatio();
     const w = Math.max(2, Math.round(canvas.clientWidth * dpr));
     const h = Math.max(2, Math.round(canvas.clientHeight * dpr));
     if (canvas.width !== w || canvas.height !== h) {

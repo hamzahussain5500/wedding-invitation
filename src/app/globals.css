@@ -181,9 +181,7 @@ button {
   gap: 2px;
   border: 1px solid rgb(236 208 138 / 0.7);
   border-radius: 999px;
-  background: rgb(42 10 14 / 0.82);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgb(42 10 14 / 0.94);
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
   direction: ltr;
 }
@@ -221,9 +219,7 @@ button {
   padding: 4px 18px 4px 14px;
   border: 1px solid rgb(236 208 138 / 0.7);
   border-radius: 999px;
-  background: rgb(42 10 14 / 0.85);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgb(42 10 14 / 0.94);
   color: var(--cream);
   font-size: 16px;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
@@ -307,7 +303,6 @@ section {
   pointer-events: none;
   transform-origin: top center;
   animation: sway 7s ease-in-out infinite;
-  filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.35));
 }
 .hero__bougain--start {
   left: -4%;
@@ -363,7 +358,6 @@ section {
   width: 60%;
   translate: -50% 0;
   filter: drop-shadow(0 0 30px rgb(255 226 160 / 0.55)) drop-shadow(0 0 70px rgb(255 210 140 / 0.3));
-  animation: moonglow 6s ease-in-out infinite;
 }
 @keyframes moonglow {
   0%,
@@ -871,7 +865,7 @@ section {
   left: 50%;
   width: min(64%, 224px);
   translate: -50% 0;
-  animation: flicker 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgb(255 170 60 / 0.6)) drop-shadow(0 12px 14px rgb(0 0 0 / 0.45));
   pointer-events: none;
 }
 @keyframes flicker {
@@ -995,7 +989,6 @@ section {
   transform-origin: top center;
   animation: curtain-sway 6s ease-in-out infinite;
   transition: translate 1.5s cubic-bezier(0.6, 0.05, 0.3, 1) 0.1s, opacity 1.2s ease 0.4s;
-  filter: drop-shadow(0 0 24px rgb(0 0 0 / 0.6));
 }
 .opening > .curtain--start {
   left: -6%;
@@ -1667,7 +1660,6 @@ section {
   object-position: 100% 0;
   transform-origin: top center;
   animation: curtain-sway 6s ease-in-out infinite;
-  filter: drop-shadow(0 0 24px rgb(0 0 0 / 0.6));
   pointer-events: none;
 }
 .home__curtain--start {
@@ -1685,7 +1677,6 @@ section {
   width: clamp(110px, 22vw, 230px);
   transform-origin: top center;
   animation: sway 7s ease-in-out infinite;
-  filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.35));
   pointer-events: none;
 }
 .home__inner {

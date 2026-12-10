@@ -1,5 +1,5 @@
 // Scroll-linked motion with GSAP + ScrollTrigger:
-//  - [data-reveal]      rises in with a soft blur-to-sharp, staggered in batches
+//  - [data-reveal]      fades and rises in, staggered in batches (no blur: Safari memory)
 //  - [data-parallax=n]  drifts at a different speed while scrolling (n = strength)
 //  - [data-spin]        turns slowly as you scroll past (gota medallions)
 // Everything is skipped for "reduce motion"; content is fully visible without it.
@@ -12,12 +12,12 @@ export function initMotion(root: HTMLElement): () => void {
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
     const reveals = gsap.utils.toArray<HTMLElement>("[data-reveal]", root);
-    gsap.set(reveals, { autoAlpha: 0, y: 34, filter: "blur(8px)" });
+    gsap.set(reveals, { autoAlpha: 0, y: 34 });
     ScrollTrigger.batch(reveals, {
       start: "top 88%",
       once: true,
       onEnter: (batch) =>
-        gsap.to(batch, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1.1, ease: "power3.out", stagger: 0.12, clearProps: "filter" }),
+        gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1.1, ease: "power3.out", stagger: 0.12, clearProps: "transform" }),
     });
 
     gsap.utils.toArray<HTMLElement>("[data-parallax]", root).forEach((el) => {
@@ -43,7 +43,7 @@ export function initMotion(root: HTMLElement): () => void {
       gsap
         .timeline({ defaults: { ease: "power3.out" } })
         .from(hero.querySelectorAll(".hero-arch, .bismillah"), { autoAlpha: 0, scale: 0.92, duration: 1.4, stagger: 0.15 })
-        .from(hero.querySelectorAll(".invited-line, .names, .dateline"), { autoAlpha: 0, y: 24, filter: "blur(6px)", duration: 1.1, stagger: 0.14, clearProps: "filter" }, "-=0.9")
+        .from(hero.querySelectorAll(".invited-line, .names, .dateline"), { autoAlpha: 0, y: 24, duration: 1.1, stagger: 0.14 }, "-=0.9")
         .from(hero.querySelectorAll(".hero__bougain"), { autoAlpha: 0, y: -40, duration: 1.6, stagger: 0.1 }, 0);
     }
     return () => {};

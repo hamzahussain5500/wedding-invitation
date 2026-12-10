@@ -14,7 +14,7 @@ import { LanguageToggle } from "./LanguageToggle";
 import { MusicButton } from "./MusicButton";
 import { OpeningScreen } from "./OpeningScreen";
 import type { PetalsLayer } from "./three/petalsLayer";
-import { canUse3D } from "./three/support";
+import { canUse3D, isIOS } from "./three/support";
 
 type Stage = "closed" | "opening" | "open";
 
@@ -80,7 +80,7 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
 
   // Drifting petals and gold dust behind the page (three.js, capable devices only).
   useEffect(() => {
-    if (!isOpen || !canUse3D()) return;
+    if (!isOpen || !canUse3D() || isIOS()) return;
     let layer: PetalsLayer | null = null;
     let cancelled = false;
     import("./three/petalsLayer")
