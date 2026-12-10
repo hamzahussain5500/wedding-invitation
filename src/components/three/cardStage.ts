@@ -36,6 +36,33 @@ function archMask(): THREE.CanvasTexture {
   return t;
 }
 
+/** Soft radial light rays (for the burst of light as the doors open). */
+function raysTexture(): THREE.CanvasTexture {
+  const s = 512;
+  const c = document.createElement("canvas");
+  c.width = c.height = s;
+  const g = c.getContext("2d")!;
+  g.translate(s / 2, s / 2);
+  const n = 18;
+  for (let i = 0; i < n; i++) {
+    g.rotate((Math.PI * 2) / n);
+    const w = i % 2 ? 0.05 : 0.09;
+    const grad = g.createLinearGradient(0, 0, 0, -s / 2);
+    grad.addColorStop(0, "rgba(255,244,210,0.9)");
+    grad.addColorStop(1, "rgba(255,210,130,0)");
+    g.fillStyle = grad;
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.lineTo(Math.tan(w) * (s / 2), -s / 2);
+    g.lineTo(-Math.tan(w) * (s / 2), -s / 2);
+    g.closePath();
+    g.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 const paintingVertex = /* glsl */ `
   varying vec2 vUv;
   void main() {
@@ -92,6 +119,8 @@ type Card = {
   right: THREE.Group;
   uniforms: Record<string, THREE.IUniform>;
   glowMat: THREE.MeshBasicMaterial;
+  raysMat: THREE.MeshBasicMaterial;
+  raysMesh: THREE.Mesh;
   glint: THREE.PointLight;
   petals: Petals;
   dust: GoldDust;
@@ -109,7 +138,8 @@ export class CardStage {
   private cards = new Set<Card>();
   private loader = new THREE.TextureLoader();
   private mask = archMask();
-  private doorTex: Promise<THREE.Texture> | null = null;
+  private doorTex = new Map<string, Promise<THREE.Texture>>();
+  private rays = raysTexture();
   private raf = 0;
   private last = performance.now();
   private size = { w: 0, h: 0 };
@@ -141,7 +171,8 @@ export class CardStage {
 
   /** Attach a card. Resolves once its first frame is drawn. */
   async add(canvas: HTMLCanvasElement, opts: { painting: string; doors: string; accent: string }): Promise<() => void> {
-    const [painting, doorTex] = await Promise.all([this.loadTex(opts.painting), (this.doorTex ??= this.loadTex(opts.doors))]);
+    if (!this.doorTex.has(opts.doors)) this.doorTex.set(opts.doors, this.loadTex(opts.doors));
+    const [painting, doorTex] = await Promise.all([this.loadTex(opts.painting), this.doorTex.get(opts.doors)!]);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(FOV, ASPECT, 0.05, 20);
@@ -176,6 +207,13 @@ export class CardStage {
     glow.position.z = -0.04;
     scene.add(glow);
 
+    // fan of light rays from the gap between the doors
+    const raysMat = new THREE.MeshBasicMaterial({ map: this.rays, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+    const raysMesh = new THREE.Mesh(new THREE.PlaneGeometry(PLANE_H * 1.6, PLANE_H * 1.6), raysMat);
+    raysMesh.position.set(0, 0.04, -0.03);
+    scene.add(raysMesh);
+    const brass = new THREE.MeshStandardMaterial({ color: 0xd8b25a, metalness: 0.75, roughness: 0.28, emissive: 0x3a2606 });
+
     // gold glass doors, each showing its half of the texture and of the arch
     const makeLeaf = (side: -1 | 1) => {
       const half = (t: THREE.Texture) => {
@@ -200,6 +238,16 @@ export class CardStage {
       const pivot = new THREE.Group();
       pivot.position.set((side * PLANE_W) / 2, 0, 0);
       pivot.add(leaf);
+      // gold trim down the meeting edge, a brass ring and its boss
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(0.008, PLANE_H * 0.62, 0.006), brass);
+      trim.position.set(-side * (PLANE_W / 2 - 0.004), -0.12, 0.004);
+      pivot.add(trim);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.0055, 10, 28), brass);
+      ring.position.set(-side * (PLANE_W / 2 - 0.05), -0.06, 0.012);
+      pivot.add(ring);
+      const boss = new THREE.Mesh(new THREE.SphereGeometry(0.01, 12, 10), brass);
+      boss.position.set(-side * (PLANE_W / 2 - 0.05), -0.035, 0.01);
+      pivot.add(boss);
       scene.add(pivot);
       return pivot;
     };
@@ -224,6 +272,8 @@ export class CardStage {
       right,
       uniforms,
       glowMat,
+      raysMat,
+      raysMesh,
       glint,
       petals,
       dust,
@@ -239,7 +289,7 @@ export class CardStage {
     card.io = new IntersectionObserver(
       ([entry]) => {
         card.visible = entry.isIntersecting;
-        if (entry.intersectionRatio >= 0.45 && card.openedAt < 0) card.openedAt = performance.now() + 250;
+        if (entry.intersectionRatio >= 0.45 && card.openedAt < 0) card.openedAt = performance.now() + 750;
       },
       { threshold: [0, 0.45] },
     );
@@ -295,6 +345,14 @@ export class CardStage {
     const u = card.uniforms;
     u.uTime.value += dt;
 
+    // a soft double knock: the doors rattle just before they open
+    const until = card.openedAt > 0 ? (card.openedAt - now) / 1000 : -1;
+    if (until > 0 && until < 0.6) {
+      const k = Math.abs(Math.sin((0.6 - until) * 22)) * 0.05 * (until / 0.6);
+      card.left.rotation.y = -k;
+      card.right.rotation.y = k;
+    }
+
     if (card.openedAt > 0 && now > card.openedAt) {
       const t = (now - card.openedAt) / 1000;
       const p = easeInOut(clamp01(t / 1.5));
@@ -303,6 +361,10 @@ export class CardStage {
       u.uReveal.value = clamp01(t / 1.1);
       u.uBlur.value = 1 - clamp01((t - 0.2) / 1.4);
       card.glowMat.opacity = Math.sin(clamp01(t / 1.8) * Math.PI) * 0.38;
+      const r = clamp01(t / 1.9);
+      card.raysMat.opacity = Math.sin(r * Math.PI) * 0.38;
+      card.raysMesh.rotation.z += dt * 0.25;
+      card.raysMesh.scale.setScalar(0.6 + r * 0.7);
       card.petals.speed = 0.5 + (1 - clamp01(t / 3)) * 1.2;
       card.dust.opacity = 0.5 + Math.sin(clamp01(t / 2) * Math.PI) * 0.4;
     }
@@ -336,7 +398,8 @@ export class CardStage {
     document.removeEventListener("visibilitychange", this.onVisibility);
     for (const c of [...this.cards]) c.dispose();
     this.mask.dispose();
-    this.doorTex?.then((t) => t.dispose());
+    for (const p of this.doorTex.values()) p.then((t) => t.dispose());
+    this.rays.dispose();
     this.renderer.dispose();
     this.renderer.forceContextLoss();
   }

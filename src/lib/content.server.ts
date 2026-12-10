@@ -27,6 +27,7 @@ type EventInput = {
   dressColours?: { name: BiInput; hex: string }[];
   image?: string | null;
   sticker?: string | null;
+  door?: string | null;
   colour?: { accent?: string; tint?: string };
 };
 type HostInput = {
@@ -67,7 +68,9 @@ export type Art = {
   moon: string;
   bougainvillea: string;
   goldLeaf: string;
-  hands: string;
+  crown: string;
+  star: string;
+  chhatri: string;
   gajra: string;
   medallion: string;
   ribbon: string;
@@ -96,6 +99,7 @@ export type EventView = {
   swatches: { name: Bi; hex: string }[];
   image: string | null;
   sticker: string | null;
+  door: string | null;
   accent: string;
   tint: string;
   calendar: { google: string; ics: string } | null;
@@ -209,6 +213,7 @@ function buildEvent(id: string, code: string): EventView | null {
       .map((c) => ({ name: toBi(c.name), hex: c.hex })),
     image: typeof e.image === "string" && e.image.startsWith("/") ? e.image : null,
     sticker: typeof e.sticker === "string" && e.sticker.startsWith("/") ? e.sticker : null,
+    door: typeof e.door === "string" && e.door.startsWith("/") ? e.door : null,
     accent: e.colour?.accent ?? "#7C5A17",
     tint: e.colour?.tint ?? "#F4ECDC",
     calendar,

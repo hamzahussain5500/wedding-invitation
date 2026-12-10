@@ -16,3 +16,6 @@ npm-debug.log*
 
 .vercel
 .env*
+
+# original music files (the site uses the encoded copy in public/music)
+/music/

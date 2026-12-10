@@ -156,7 +156,7 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
 
         {/* ---------- Wording on parchment, crowned by mehndi hands ---------- */}
         <section className="wording parchment" aria-label={t(ui.youAreInvited)} data-reveal>
-          <img className="wording__hands" src={art.hands} alt="" aria-hidden="true" loading="lazy" />
+          <img className="wording__crown" src={art.crown} alt="" aria-hidden="true" loading="lazy" />
           <p className="greeting script">{greeting}</p>
           {view.wording[lang].map((line, i) => (
             <p key={i} className={line.isName ? "wname script" : undefined}>
@@ -175,16 +175,26 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
         {/* ---------- Events on the carpet ---------- */}
         <section className="bleed events-band" style={bg(art.eventsBackground)} aria-labelledby="events-title">
           <div className="bleed__inner">
-            <h2 id="events-title" className="section-title display gold-text" data-reveal>
-              {t(ui.celebrations)}
-            </h2>
+            <div className="events-title">
+              <img className="events-title__chhatri" src={art.chhatri} alt="" aria-hidden="true" loading="lazy" data-parallax="0.35" />
+              <h2 id="events-title" className="section-title display gold-text" data-reveal>
+                {t(ui.celebrations)}
+              </h2>
+              <img className="events-title__chhatri events-title__chhatri--end" src={art.chhatri} alt="" aria-hidden="true" loading="lazy" data-parallax="0.35" />
+            </div>
             <div className="events">
               {view.events.map((ev) => (
-                <EventCard key={ev.id} event={ev} lang={lang} ui={ui} active={isOpen} cardDoors={art.cardDoors} />
+                <EventCard key={ev.id} event={ev} lang={lang} ui={ui} active={isOpen} cardDoors={ev.door ?? art.cardDoors} />
               ))}
             </div>
           </div>
         </section>
+
+        <div className="medallion-divider medallion-divider--star" aria-hidden="true">
+          <span className="medallion-divider__line" />
+          <img src={art.star} alt="" loading="lazy" data-spin />
+          <span className="medallion-divider__line" />
+        </div>
 
         {view.notes.length > 0 && (
           <section className="notes" data-reveal>

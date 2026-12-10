@@ -117,6 +117,7 @@ export function validateContent(c, opts = {}) {
     for (const [id, e] of Object.entries(c.events ?? {})) {
       if (e.image) refs.push([`events.${id}.image`, e.image]);
       if (e.sticker) refs.push([`events.${id}.sticker`, e.sticker]);
+      if (e.door) refs.push([`events.${id}.door`, e.door]);
     }
     if (c.site?.music && !isTbd(c.site.music.src)) refs.push(["site.music.src", c.site.music.src]);
     for (const [where, p] of refs) {

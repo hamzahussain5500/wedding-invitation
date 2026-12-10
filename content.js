@@ -44,10 +44,10 @@ export const site = {
 
   // Background music. Starts ONLY when a guest taps Play. Set to null to remove
   // the music button entirely.
-  // Current track: Raga Kiravani by L. Ramakrishnan (Wikimedia Commons, CC0 public domain),
-  // a 3-minute excerpt. Use only music you are licensed to use. NO commercial film or pop songs.
+  // Current track: "Indian Classical Raga" by Alex Morgan (supplied by the family).
+  // Use only music you are licensed to use. NO commercial film or pop songs.
   music: {
-    src: "/music/kiravani.mp3",
+    src: "/music/raga.mp3",
     credit: "", // e.g. "Music: 'Track name' by Artist (licence)". Leave "" if no credit is needed.
   },
 };
@@ -65,12 +65,14 @@ export const art = {
   moon: "/art/moon.webp",
   bougainvillea: "/art/bougainvillea.webp", // flowers hanging into the corners
   goldLeaf: "/art/gold-leaf.webp", // texture for gold-foil lettering
-  hands: "/art/hands.webp", // mehndi hands above the invitation wording
+  crown: "/art/crown-zardozi.webp", // zardozi flower above the invitation wording
+  star: "/art/star-lapis.webp", // pietra-dura star used as a turning divider
+  chhatri: "/art/chhatri.webp", // Mughal chhatri minaret beside the "Celebrations" title
   gajra: "/art/gajra.webp", // jasmine & rose garland
   medallion: "/art/gota-medallion.webp", // gota medallion used as a divider
   ribbon: "/art/gota-ribbon.webp", // gota ribbon used as a border strip
   peacock: "/art/peacock.webp", // peacock in a jharoka, beside the contacts
-  cardDoors: "/art/card-doors.webp", // gold glass doors that open on each event card
+  cardDoors: "/art/card-doors.webp", // default card doors (an event can choose its own with `door`)
   eventsBackground: "/art/carpet.webp", // carpet behind the event cards
   footerBackground: "/art/tiles.webp", // tile arches behind the closing dua
   diyas: "/art/diyas.webp", // lit diyas in the footer
@@ -112,6 +114,7 @@ export const events = {
     dressCode: "TBD",
     dressColours: [],
     image: "/art/nikkah.webp",
+    door: "/art/door-nikkah.webp", // marble with pietra-dura inlay; opens to reveal the picture
     sticker: "/art/sticker-jasmine.webp", // little cut-out that floats on the card corner (or null)
     colour: { accent: "#4E5B24", tint: "#ECEBD3" }, // olive
   },
@@ -130,6 +133,7 @@ export const events = {
     dressCode: "TBD", // e.g. { en: "Formal · shades of red welcome", ur: "…" }
     dressColours: [],
     image: "/art/baraat.webp",
+    door: "/art/door-baraat.webp", // carved red Lahori sandstone
     sticker: "/art/sticker-dholak.webp",
     colour: { accent: "#7A1F2B", tint: "#F3DED6" }, // burgundy
   },
@@ -150,6 +154,7 @@ export const events = {
     //  { name: { en: "Dusty rose", ur: "گلابی" }, hex: "#D8A7A7" }]
     dressColours: [],
     image: "/art/walima.webp",
+    door: "/art/card-doors.webp", // gold embossed glass
     sticker: "/art/sticker-mithai.webp",
     colour: { accent: "#8F4318", tint: "#F6E2CC" }, // rust & marigold
   },
