@@ -143,7 +143,7 @@ Set `site.url` **before** sending invitations: links, previews and calendar entr
 
 ## 6. WhatsApp preview
 
-Every link shows a card with the title "Dear Khan Family · You are cordially invited", the description "The wedding of … & … · 3, 8 & 9 January 2027 · Lahore" (each guest's own dates), and a 1200×630 image in the invitation's own look: deep emerald inside a fine double champagne frame, "THE WEDDING OF", the couple's names stacked in Bodoni Moda, the diamond hairline and "JANUARY 2027 · LAHORE". Every guest shares the same image, so it shows no event details. Everything important sits in the centre, so it still reads if WhatsApp crops it to a square. The image is **generated automatically at build time** from `content.js` (`src/app/og-image.png/route.tsx`). It is about 80 KB, well under WhatsApp's practical ~300 KB limit.
+Every link shows a card with the title "Dear Khan Family · You are cordially invited", the description "The wedding of … & … · 3, 8 & 9 January 2027 · Lahore" (each guest's own dates), and a 1200×630 image in the invitation's own look: deep emerald inside one fine champagne frame, the large faint eight-point star, "THE WEDDING OF", the couple's names stacked in Bodoni Moda, the star hairline and "JANUARY 2027 · LAHORE". Every guest shares the same image, so it shows no event details. Everything important sits in the centre, so it still reads if WhatsApp crops it to a square. The image is **generated automatically at build time** from `content.js` (`src/app/og-image.png/route.tsx`). It is about 120 KB, well under WhatsApp's practical ~300 KB limit.
 
 - **WhatsApp caches previews per URL.** After changing names or the image, test with a URL you haven't shared before (e.g. add `&t=2`), or use the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) → "Scrape Again".
 - `robots.txt` blocks search engines but allows WhatsApp, Facebook, X and Telegram preview fetchers, so previews keep working while the site stays out of search.
@@ -175,15 +175,15 @@ Music **autoplays**: it tries to start as soon as the invitation loads. Phones (
 
 ## 9. Design, animation and performance
 
-**Look ("Emerald & Ivory").** Modern stationery: deep emerald for the cover and the closing, warm ivory paper for the celebrations, fine champagne hairlines, and type doing the work. There are no pictures and no period ornament. The only motif is a small diamond on a hairline, used as a divider, in the favicon and in the preview image. Fonts (all open-licence and self-hosted): **Bodoni Moda** for names, event names, the large date numerals and the dua; **Jost** for reading text, small spaced capitals and buttons; Gulzar Nastaliq and Noto Nastaliq for Urdu; Amiri for the Bismillah.
+**Look ("Emerald & Ivory").** A modern digital invitation: deep emerald for the cover and the closing, clean ivory for the celebrations, and type doing the work. There are no pictures. Champagne and gold appear only on the emerald; on ivory the accents are emerald. One recurring device, a hairline **eight-point star**, appears in the dividers, the favicon and the preview image, and on round "seam" badges where the sections meet. It also appears once, large and faint, behind the couple's names, where it draws itself in as the cover opens. Fonts (all open-licence and self-hosted, never italic, no thin weights): **Bodoni Moda 500** for names, event names, the large date numerals and the dua; **Jost 400/500** for reading text, small spaced capitals and buttons; Gulzar Nastaliq and Noto Nastaliq for Urdu; Amiri for the Bismillah.
 
 **The scroll, top to bottom.**
 1. **Cover** (fits one phone screen, including inside WhatsApp): Bismillah, "Dear {family}", the invitation sentence, the couple's names with "son of / daughter of" their parents, the guest's own dates and the city, and a "View the celebrations" button that starts the music and glides down. Guests can equally just scroll.
-2. **Celebrations**: one ivory card per event with a fine double rule: the event name (and its name in the other language), a date block (weekday | month, day, year | time), extra timings such as Sehra Bandi, the venue, and Map / Add-to-calendar buttons.
+2. **Celebrations**: a small "18 days to go" under the title (counted to the guest's next event; it disappears afterwards), then one card per event, numbered 01, 02, 03 on a badge on its top edge, with a hairline joining each card to the one before, so they read as one programme. Each card has the event name (and its name in the other language), a date block (weekday | month, day, year | time), extra timings such as Sehra Bandi, the venue, and Map / Add-to-calendar buttons.
 3. **Contacts and notes** (shown once filled in), then the **closing** on emerald: the dua, thanks, the family's sign-off, the couple and the dates.
 
 **Animation.** Everything is calm and nothing blocks the guest: no doors, no overlays, no "skip".
-- The cover fades in over about 1.5 seconds, line by line.
+- The cover fades in over about 1.5 seconds, line by line, while the faint star behind the names draws itself in and the rule under the names opens outwards. The arrow on "View the celebrations" nudges three times, then rests. Nothing loops.
 - Each section rises gently into place the first time it scrolls into view.
 - With "Reduce motion" turned on, everything is simply in place. Without JavaScript, all content is still visible.
 
@@ -211,7 +211,7 @@ src/app/
 src/components/
   Invitation.tsx               the whole scroll: cover, events, contacts, closing
   EventCard.tsx, MusicButton.tsx, LanguageToggle.tsx, GenericNotice.tsx
-  Rule.tsx                     the hairline-and-diamond divider
+  Rule.tsx                     the eight-point star motif: divider, seam badges, the cover's large star
   send/SendTool.tsx            sender page UI
 src/lib/
   content.server.ts            the only reader of content.js (server-only)

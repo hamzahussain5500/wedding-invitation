@@ -15,7 +15,7 @@ import { EventCard } from "./EventCard";
 import { ChatIcon, ChevronIcon, PhoneIcon } from "./icons";
 import { LanguageToggle } from "./LanguageToggle";
 import { MUSIC_START_EVENT, MusicButton } from "./MusicButton";
-import { Rule } from "./Rule";
+import { CoverMotif, Rule, Seam } from "./Rule";
 
 export function Invitation({ view, defaultLang }: { view: InviteView; defaultLang: Lang }) {
   const [lang, setLang] = useState<Lang>(view.initialLang);
@@ -79,6 +79,15 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
     return () => io.disconnect();
   }, []);
 
+  // "18 days to go": counted to this guest's next event, in Pakistan time. Worked out in the
+  // browser after the page loads (so the cached page never shows a stale number).
+  const [daysToGo, setDaysToGo] = useState<number | null>(null);
+  useEffect(() => {
+    setDaysToGo(nextEventInDays(view.events.map((e) => e.isoDate)));
+  }, [view.events]);
+  const countdown =
+    daysToGo === null ? null : daysToGo === 0 ? t(ui.today) : daysToGo === 1 ? t(ui.dayToGo) : t(ui.daysToGo).replace("{n}", String(daysToGo));
+
   const viewCelebrations = () => {
     if (view.music?.autoplay) window.dispatchEvent(new Event(MUSIC_START_EVENT));
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -94,6 +103,7 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
       {/* ---------- Cover: the complete invitation on one screen ---------- */}
       <header className="cover">
         <div className="cover__frame" aria-hidden="true" />
+        <CoverMotif />
         <div className="cover__inner">
           <p className="bismillah" lang="ar" dir="rtl">
             {view.bismillah}
@@ -109,7 +119,7 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
               <span className="couple__name">{t(couple.groom)}</span>
               {couple.groomParents && (
                 <span className="couple__parents">
-                  {t(ui.sonOf)} {t(couple.groomParents)}
+                  <span className="couple__rel">{t(ui.sonOf)}</span> {t(couple.groomParents)}
                 </span>
               )}
             </span>
@@ -118,7 +128,7 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
               <span className="couple__name">{t(couple.bride)}</span>
               {couple.brideParents && (
                 <span className="couple__parents">
-                  {t(ui.daughterOf)} {t(couple.brideParents)}
+                  <span className="couple__rel">{t(ui.daughterOf)}</span> {t(couple.brideParents)}
                 </span>
               )}
             </span>
@@ -143,17 +153,23 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
       </header>
 
       <main className="page">
-        {/* ---------- The celebrations ---------- */}
+        {/* where the cover meets the page: the star on the seam, a hairline leading down */}
+        <Seam className="seam--top" />
+
+        {/* ---------- The celebrations: one programme, the cards joined by a hairline ---------- */}
         <section id="celebrations" className="events" aria-labelledby="events-title">
           <header className="section-head" data-reveal>
             <h2 id="events-title" className="section-title">
               {t(ui.celebrations)}
             </h2>
             <Rule />
+            <p className="countdown" aria-live="polite">
+              {countdown}
+            </p>
           </header>
           <div className="events__list">
-            {view.events.map((ev) => (
-              <EventCard key={ev.id} event={ev} lang={lang} ui={ui} />
+            {view.events.map((ev, i) => (
+              <EventCard key={ev.id} event={ev} lang={lang} ui={ui} index={view.events.length > 1 ? i + 1 : null} />
             ))}
           </div>
         </section>
@@ -201,6 +217,7 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
 
       {/* ---------- Closing ---------- */}
       <footer className="closing">
+        <Seam className="seam--closing" />
         <div className="closing__inner" data-reveal>
           <p className="dua">{t(view.footer.dua)}</p>
           <Rule className="closing__rule" />
@@ -224,6 +241,31 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
       {view.music && <MusicButton src={view.music.src} playLabel={t(ui.playMusic)} pauseLabel={t(ui.pauseMusic)} autoplay={view.music.autoplay} />}
     </div>
   );
+}
+
+/**
+ * Whole days from today (in Pakistan) to the first of these dates that is today or later;
+ * null once they have all passed (or if the browser can't tell the date).
+ */
+function nextEventInDays(isoDates: string[]): number | null {
+  let today: string;
+  try {
+    today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  } catch {
+    const d = new Date();
+    today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  const toDay = (iso: string) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86_400_000 : NaN;
+  };
+  const now = toDay(today);
+  if (Number.isNaN(now)) return null;
+  const ahead = isoDates
+    .map(toDay)
+    .filter((d) => !Number.isNaN(d) && d >= now)
+    .sort((a, b) => a - b);
+  return ahead.length ? Math.round(ahead[0] - now) : null;
 }
 
 /** "Dear {name}" with the name isolated (bidi-safe) and in the right script's font. */

@@ -64,6 +64,8 @@ export type EventView = {
   name: Bi;
   /** "Friday, 8 January 2027" */
   date: Bi;
+  /** "2027-01-08" (Pakistan date), for the "days to go" line. */
+  isoDate: string;
   /** The same date in pieces, for the date block (null only if the date is malformed). */
   parts: { weekday: Bi; day: string; month: Bi; year: string } | null;
   time: Bi | null;
@@ -171,6 +173,7 @@ function buildEvent(id: string, code: string): EventView | null {
     id,
     name,
     date: formatDate(e.date, C.calendarWords),
+    isoDate: e.date,
     parts: dateParts(e.date, C.calendarWords),
     time,
     extraTimes: (e.extraTimes ?? [])

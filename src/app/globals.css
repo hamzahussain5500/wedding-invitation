@@ -1,11 +1,15 @@
 /* ==========================================================================
-   "Emerald & Ivory": modern stationery. Deep emerald for the cover and the closing,
-   warm ivory paper for the celebrations, fine champagne hairlines, and type doing the work.
-   No pictures, no period ornament: one small diamond on a hairline is the only motif.
+   "Emerald & Ivory": a modern digital invitation. Deep emerald for the cover and the
+   closing, clean ivory for the celebrations, and type doing the work. No pictures.
+   One recurring device: a hairline eight-point star. It sits in the rules, on round
+   "seam" badges where sections meet (joined by hairlines, so the cards read as one
+   programme), and once, large and faint, drawing itself in behind the couple's names.
+   Colour: champagne/gold only on emerald; on ivory the accents are emerald.
    Mobile-first (designed at 360–430px wide, checked up to desktop).
-   Type: Bodoni Moda (names, headings, numerals), Jost (reading text, labels, buttons),
-         Gulzar (Urdu display), Noto Nastaliq (Urdu body), Amiri (Bismillah).
-   Motion: one calm scroll. Sections rise into view; nothing blocks the guest.
+   Type: Bodoni Moda 500 (names, headings, numerals; never italic), Jost 400/500
+         (everything people read), Gulzar (Urdu display), Noto Nastaliq (Urdu body),
+         Amiri (Bismillah).
+   Motion: one calm scroll. Sections rise into view; nothing blocks the guest; nothing loops.
    ========================================================================== */
 
 :root {
@@ -13,16 +17,19 @@
   --emerald-night: #14302a;
   --emerald: #1d4038;
   --emerald-soft: #2a5449;
-  --paper: #f3eee5;
-  --card: #fcfaf6;
+  --accent: #3a6658; /* emerald labels and motifs on ivory */
+  --paper: #f2efe9;
+  --card: #fdfcf9;
   --ivory: #f5f0e6;
   --champagne: #dcc79f;
   --gold: #b39260;
   --gold-ink: #85653a;
   --ink: #1d2b27;
-  --ink-soft: #57625e;
-  --line: rgb(179 146 96 / 0.42);
+  --ink-soft: #55615c;
+  --line: rgb(29 64 56 / 0.2);
+  --line-strong: rgb(29 64 56 / 0.34);
   --line-dark: rgb(220 199 159 / 0.34);
+  --event-gap: 52px;
   /* used by the sender page */
   --burgundy: #1d4038;
   --cream: #f3eee5;
@@ -116,18 +123,17 @@ button {
 }
 :lang(ur) .name-latin {
   font-family: var(--serif);
-  font-style: italic !important;
 }
 
-/* ---------- The ornament: a hairline with a small diamond ---------- */
+/* ---------- The motif in a rule: hairline · star · hairline ---------- */
 .rule {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  width: 128px;
+  gap: 12px;
+  width: 150px;
   margin: 0 auto;
-  color: var(--gold);
+  color: var(--accent);
 }
 .rule::before,
 .rule::after {
@@ -135,16 +141,81 @@ button {
   flex: 1;
   height: 1px;
   background: linear-gradient(to left, currentColor, transparent);
+  opacity: 0.75;
 }
 .rule::after {
   background: linear-gradient(to right, currentColor, transparent);
 }
-.rule i {
-  width: 5px;
-  height: 5px;
+.rule svg {
+  width: 17px;
+  height: 17px;
   flex: none;
-  border: 1px solid currentColor;
-  transform: rotate(45deg);
+}
+
+/* ---------- Seam badges: the star in a small circle, set on the line where sections meet ---------- */
+.seam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--accent);
+  transform: translate(-50%, -50%);
+}
+.seam svg {
+  width: 19px;
+  height: 19px;
+}
+/* cover → celebrations: the badge on the seam, a hairline leading down to the title */
+.seam--top::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(var(--line-strong), transparent);
+}
+/* each card wears a smaller badge on its top edge; from the second card on, a hairline
+   runs up from it to the card before, so the three events read as one programme */
+.seam--event {
+  width: 36px;
+  height: 36px;
+  background: var(--card);
+}
+.seam--event svg {
+  width: 18px;
+  height: 18px;
+}
+.event + .event .seam--event::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 1px);
+  left: 50%;
+  width: 1px;
+  height: calc(var(--event-gap) - 18px);
+  background: var(--line-strong);
+}
+/* celebrations → closing: a hairline coming down into the badge on the emerald */
+.seam--closing {
+  border-color: var(--line-dark);
+  background: var(--emerald-night);
+  color: var(--champagne);
+}
+.seam--closing::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 1px);
+  left: 50%;
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(transparent, var(--line-strong));
 }
 
 /* ---------- Floating controls: small, quiet, out of the way ---------- */
@@ -267,18 +338,41 @@ button {
   padding: 76px 30px max(40px, calc(env(safe-area-inset-bottom) + 28px));
   text-align: center;
 }
-/* a fine double hairline frame, like the edge of a printed card */
+/* one fine hairline holding the composition on the screen */
 .cover__frame {
   position: absolute;
   inset: 12px;
-  border: 1px solid var(--line-dark);
+  border: 1px solid rgb(220 199 159 / 0.22);
   pointer-events: none;
 }
-.cover__frame::after {
-  content: "";
+/* the large, faint star behind the names; its lines draw themselves in once */
+.cover__motif {
   position: absolute;
-  inset: 4px;
-  border: 1px solid rgb(220 199 159 / 0.14);
+  top: 50%;
+  left: 50%;
+  width: min(122vw, 600px);
+  height: auto;
+  max-width: none;
+  color: var(--champagne);
+  opacity: 0.09;
+  transform: translate(-50%, -52%);
+  pointer-events: none;
+}
+.cover__motif * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.8s cubic-bezier(0.45, 0, 0.2, 1) 0.3s forwards;
+}
+.cover__motif :nth-child(2) {
+  animation-delay: 0.5s;
+}
+.cover__motif :nth-child(n + 3) {
+  animation-delay: 0.75s;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 .cover__inner {
   position: relative;
@@ -293,27 +387,34 @@ button {
   line-height: 1.8;
   color: var(--champagne);
 }
+/* "Dear" quietly in the sans; the guest's own name set in the display face */
 .cover__greeting {
-  margin: 0 0 8px;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.32rem;
-  line-height: 1.4;
-  color: var(--ivory);
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: rgb(245 240 230 / 0.8);
   text-wrap: balance;
+}
+.cover__greeting .name-latin {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.38rem;
+  color: var(--ivory);
 }
 .cover__greeting:lang(ur) {
   font-family: var(--font-ur);
   font-size: 1.2rem;
   line-height: 2.1;
 }
+.cover__greeting .name-ur {
+  color: var(--ivory);
+}
 .cover__lead {
   max-width: 21rem;
   margin: 0 auto 30px;
-  font-weight: 300;
   font-size: 0.98rem;
   line-height: 1.7;
-  color: rgb(245 240 230 / 0.78);
+  color: rgb(245 240 230 / 0.74);
   text-wrap: balance;
 }
 .cover__lead:lang(ur) {
@@ -342,8 +443,9 @@ button {
 .couple__name {
   font-family: var(--serif);
   font-size: clamp(2.3rem, 11vw, 3.3rem);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.08;
+  letter-spacing: -0.005em;
   color: var(--ivory);
   text-wrap: balance;
 }
@@ -352,25 +454,55 @@ button {
   font-size: clamp(2.2rem, 10vw, 3rem);
   line-height: 1.9;
 }
+/* "SON OF  Mr. & Mrs. …": a small spaced label, then the parents' names, upright and clear */
 .couple__parents {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.02rem;
-  line-height: 1.45;
-  color: var(--champagne);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: rgb(245 240 230 / 0.82);
   text-wrap: balance;
+}
+.couple__rel {
+  margin-inline-end: 0.45em;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  vertical-align: 0.12em;
+  color: var(--champagne);
 }
 .couple__parents:lang(ur) {
   font-family: var(--font-ur);
   font-size: 1rem;
   line-height: 2;
 }
+.couple__rel:lang(ur) {
+  margin-inline-end: 0.2em;
+  font-size: inherit;
+  vertical-align: baseline;
+}
 .couple__and {
   font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.9rem;
+  font-weight: 500;
+  font-size: 1.7rem;
   line-height: 1;
   color: var(--gold);
+}
+/* on the cover the "&" sits between two short hairlines */
+.couple > .couple__and {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-block: 2px;
+}
+.couple > .couple__and::before,
+.couple > .couple__and::after {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(to left, rgb(179 146 96 / 0.7), transparent);
+}
+.couple > .couple__and::after {
+  background: linear-gradient(to right, rgb(179 146 96 / 0.7), transparent);
 }
 .couple__and:lang(ur) {
   font-family: var(--font-ur-display);
@@ -435,7 +567,8 @@ button {
 .cover__next svg {
   width: 15px;
   height: 15px;
-  animation: nudge 2.6s ease-in-out infinite;
+  /* a few gentle nudges after the cover arrives, then still */
+  animation: nudge 2.6s ease-in-out 2s 3;
 }
 @keyframes nudge {
   0%,
@@ -470,6 +603,20 @@ button {
 }
 .cover__next {
   animation-delay: 0.95s;
+}
+/* the rule under the names opens outwards from its star */
+.cover__rule::before,
+.cover__rule::after {
+  animation: open-line 1.1s var(--ease) 1s both;
+  transform-origin: right;
+}
+.cover__rule::after {
+  transform-origin: left;
+}
+@keyframes open-line {
+  from {
+    transform: scaleX(0);
+  }
 }
 @keyframes arrive {
   from {
@@ -507,7 +654,7 @@ button {
 .section-title {
   margin: 0 0 16px;
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 500;
   font-size: clamp(2rem, 9vw, 2.4rem);
   line-height: 1.15;
   color: var(--ink);
@@ -520,13 +667,31 @@ button {
 .section-title--small {
   font-size: 1.7rem;
 }
+/* "18 days to go" (filled in by the browser; the line keeps its height so nothing jumps) */
+.countdown {
+  min-height: 1.5em;
+  margin: 14px 0 0;
+  padding-inline-start: 0.26em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.countdown:lang(ur) {
+  min-height: 2em;
+  font-size: 1rem;
+  line-height: 2;
+}
 
 .events__list {
   display: grid;
-  gap: 22px;
+  gap: var(--event-gap);
+  padding-top: 18px; /* room for the first card's badge */
 }
 
-/* One event: an ivory insert card with a fine double rule */
+/* One event: a clean ivory card with a single fine edge */
 .event,
 .note,
 .contact {
@@ -535,16 +700,30 @@ button {
   border: 1px solid var(--line);
   background: var(--card);
   text-align: center;
-  box-shadow:
-    inset 0 0 0 6px var(--card),
-    inset 0 0 0 7px rgb(179 146 96 / 0.2),
-    0 26px 50px -34px rgb(20 48 42 / 0.5);
+  box-shadow: 0 24px 48px -36px rgb(20 48 42 / 0.45);
+}
+.event {
+  padding-top: 46px;
+}
+/* 01 / 02 / 03 in the card's badge */
+.seam--num {
+  width: 36px;
+  height: 36px;
+  padding-inline-start: 0.12em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.seam--num:lang(ur) {
+  font-family: var(--sans);
 }
 
 .event__name {
   margin: 0;
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 500;
   font-size: clamp(2.3rem, 10.5vw, 2.7rem);
   line-height: 1.1;
   color: var(--ink);
@@ -559,7 +738,7 @@ button {
   font-family: var(--font-ur-display);
   font-size: 1.2rem;
   line-height: 1.9;
-  color: var(--gold-ink);
+  color: var(--accent);
 }
 .event__alt:lang(en) {
   margin-top: 8px;
@@ -608,7 +787,7 @@ button {
   letter-spacing: 0.24em;
   line-height: 1;
   text-transform: uppercase;
-  color: var(--gold-ink);
+  color: var(--accent);
 }
 .when__month:lang(ur) {
   font-size: 0.95rem;
@@ -617,6 +796,7 @@ button {
 .when__day {
   margin: 6px 0 5px;
   font-family: var(--serif);
+  font-weight: 500;
   font-size: 3.5rem;
   line-height: 1;
   color: var(--ink);
@@ -639,9 +819,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.08rem;
+  font-size: 1rem;
   color: var(--ink-soft);
 }
 .event__extra li:lang(ur) {
@@ -651,7 +829,7 @@ button {
 .event__extra-dot {
   width: 4px;
   height: 4px;
-  background: var(--gold);
+  background: var(--accent);
   transform: rotate(45deg);
 }
 
@@ -661,6 +839,7 @@ button {
 .venue__name {
   margin: 0;
   font-family: var(--serif);
+  font-weight: 500;
   font-size: 1.32rem;
   line-height: 1.3;
   color: var(--ink);
@@ -678,13 +857,12 @@ button {
   font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--gold-ink);
+  color: var(--accent);
 }
 .venue__city:lang(ur) {
   font-size: 0.95rem;
 }
 .tbc {
-  font-style: italic;
   color: var(--ink-soft);
 }
 
@@ -697,7 +875,7 @@ button {
   font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--gold-ink);
+  color: var(--accent);
 }
 .dress__text {
   margin: 0;
@@ -787,7 +965,7 @@ button {
 .btn--ghost {
   background: transparent;
   color: var(--emerald);
-  border-color: rgb(29 64 56 / 0.4);
+  border-color: rgb(29 64 56 / 0.36);
 }
 .btn--ghost:hover,
 .cal[open] summary {
@@ -814,7 +992,6 @@ button {
 .hint {
   margin: 4px 0 0;
   font-size: 0.95rem;
-  font-style: italic;
   color: var(--ink-soft);
 }
 
@@ -827,8 +1004,7 @@ button {
 .note__title {
   margin: 0 0 8px;
   font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   font-size: 1.5rem;
   line-height: 1.3;
   color: var(--ink);
@@ -855,6 +1031,7 @@ button {
 .contact__name {
   margin: 0;
   font-family: var(--serif);
+  font-weight: 500;
   font-size: 1.6rem;
   line-height: 1.2;
   color: var(--ink);
@@ -877,7 +1054,8 @@ button {
 
 /* ---------- Closing: back to emerald ---------- */
 .closing {
-  margin-top: 72px;
+  position: relative;
+  margin-top: 80px;
   padding: 88px 28px max(120px, calc(env(safe-area-inset-bottom) + 96px));
   text-align: center;
 }
@@ -888,7 +1066,7 @@ button {
 .dua {
   margin: 0;
   font-family: var(--serif);
-  font-style: italic;
+  font-weight: 500;
   font-size: clamp(1.55rem, 6.6vw, 1.9rem);
   line-height: 1.35;
   color: var(--ivory);
@@ -905,7 +1083,6 @@ button {
 }
 .thanks {
   margin: 0;
-  font-weight: 300;
   font-size: 1.02rem;
   color: rgb(245 240 230 / 0.82);
   text-wrap: balance;
@@ -928,7 +1105,7 @@ button {
 .signoff__name {
   margin: 0;
   font-family: var(--serif);
-  font-style: italic;
+  font-weight: 500;
   font-size: 1.15rem;
   line-height: 1.4;
   color: var(--ivory);
@@ -942,6 +1119,7 @@ button {
 .closing__couple {
   margin: 56px 0 0;
   font-family: var(--serif);
+  font-weight: 500;
   font-size: 1.4rem;
   line-height: 1.3;
   color: var(--champagne);
@@ -990,7 +1168,7 @@ button {
 .home__title {
   margin: 0;
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 500;
   font-size: clamp(2rem, 9vw, 2.6rem);
   line-height: 1.2;
   color: var(--ivory);
@@ -1001,7 +1179,6 @@ button {
 }
 .home__body {
   margin: 0;
-  font-weight: 300;
   color: rgb(245 240 230 / 0.82);
 }
 .home__ur {

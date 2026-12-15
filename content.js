@@ -227,6 +227,10 @@ export const ui = {
   viewCelebrations: { en: "View the celebrations", ur: "تقریبات دیکھیں" }, // ⚠ UR-REVIEW  (button at the bottom of the first screen)
   youAreInvited: { en: "You are cordially invited", ur: "آپ کو دلی طور پر مدعو کیا جاتا ہے" }, // ⚠ UR-REVIEW
   celebrations: { en: "The Celebrations", ur: "تقریبات" }, // ⚠ UR-REVIEW
+  // The small countdown under "The Celebrations" (to this guest's next event; hidden afterwards).
+  daysToGo: { en: "{n} days to go", ur: "{n} دن باقی" }, // ⚠ UR-REVIEW
+  dayToGo: { en: "1 day to go", ur: "1 دن باقی" }, // ⚠ UR-REVIEW
+  today: { en: "Today", ur: "آج" }, // ⚠ UR-REVIEW
   dressCode: { en: "Dress code", ur: "لباس" }, // ⚠ UR-REVIEW
   timeTbc: { en: "Time to be confirmed", ur: "وقت کا اعلان جلد کیا جائے گا" }, // ⚠ UR-REVIEW
   venueTbc: { en: "Venue to be confirmed", ur: "مقام کا اعلان جلد کیا جائے گا" }, // ⚠ UR-REVIEW

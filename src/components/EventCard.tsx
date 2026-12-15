@@ -1,14 +1,17 @@
-// One celebration, set like a printed insert card: the event's name (with its name in the other
-// language beneath), a stationery date block (FRIDAY | JANUARY 8 2027 | 6:00 PM), any extra
-// timings, the venue and two clear buttons. It rises softly into view (data-reveal).
+// One celebration in the programme: a round badge on its top edge carrying its number (01, 02,
+// 03; the star when the guest has a single event), joined to the card before it by a hairline,
+// then the event's name with its name in the other language
+// beneath, the date block (SUNDAY | JANUARY 3 2027 | 2:00 PM), any extra timings, the venue and
+// two clear buttons. It rises softly into view (data-reveal).
 import type { EventView, Ui } from "@/lib/content.server";
 import type { Bi, Lang } from "@/lib/text";
 
 import { CalendarIcon, DownloadIcon, MapPinIcon } from "./icons";
+import { Seam } from "./Rule";
 
-type Props = { event: EventView; lang: Lang; ui: Ui };
+type Props = { event: EventView; lang: Lang; ui: Ui; index: number | null };
 
-export function EventCard({ event, lang, ui }: Props) {
+export function EventCard({ event, lang, ui, index }: Props) {
   const t = (b: Bi) => b[lang];
   const other: Lang = lang === "en" ? "ur" : "en";
   const headingId = `ev-${event.id}`;
@@ -16,6 +19,13 @@ export function EventCard({ event, lang, ui }: Props) {
 
   return (
     <article className="event" aria-labelledby={headingId} data-reveal>
+      {index !== null ? (
+        <span className="seam seam--event seam--num" aria-hidden="true">
+          {String(index).padStart(2, "0")}
+        </span>
+      ) : (
+        <Seam className="seam--event" />
+      )}
       <h3 id={headingId} className="event__name">
         {t(event.name)}
       </h3>
