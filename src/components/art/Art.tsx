@@ -203,59 +203,33 @@ export function Jharoka({ className, style }: ArtProps) {
   );
 }
 
-/** The couple's monogram in a rosette medallion. */
-export function Monogram({ initials, className, style }: ArtProps & { initials: [string, string] }) {
-  const petals = Array.from({ length: 24 }, (_, i) => i * 15);
+/**
+ * A fine gold flourish: hairlines that fade out on each side, two small leaves and an
+ * eight-pointed Mughal star in the middle. Used between sections instead of loud dividers.
+ */
+export function Flourish({ className, style }: ArtProps) {
+  const id = useId();
   return (
-    <svg viewBox="0 0 200 200" className={className} style={style} role="img" aria-label={`${initials[0]} & ${initials[1]}`}>
-      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-        {petals.map((a) => (
-          <path key={a} d={petal(14, 8)} transform={`rotate(${a} 100 100) translate(100 16)`} strokeWidth={1} />
-        ))}
-        <path d={scallopRing(100, 100, 80, 36, 0, 0.7)} strokeWidth={1.1} />
-        <circle cx={100} cy={100} r={72} strokeWidth={1.8} />
-        <circle cx={100} cy={100} r={66} strokeWidth={0.7} strokeDasharray="1 3.2" />
+    <svg viewBox="0 0 320 28" className={className} style={style} {...deco}>
+      <defs>
+        <linearGradient id={`${id}l`} gradientUnits="userSpaceOnUse" x1="8" x2="126" y1="0" y2="0">
+          <stop offset="0" stopColor="currentColor" stopOpacity="0" />
+          <stop offset="1" stopColor="currentColor" stopOpacity="0.9" />
+        </linearGradient>
+        <linearGradient id={`${id}r`} gradientUnits="userSpaceOnUse" x1="194" x2="312" y1="0" y2="0">
+          <stop offset="0" stopColor="currentColor" stopOpacity="0.9" />
+          <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M8 14 H126" stroke={`url(#${id}l)`} strokeWidth={0.9} />
+      <path d="M194 14 H312" stroke={`url(#${id}r)`} strokeWidth={0.9} />
+      <g fill="none" stroke="currentColor" strokeWidth={0.9} strokeLinejoin="round">
+        <path d="M128 14 C136 8 144 8 148 14 C144 20 136 20 128 14 Z" />
+        <path d="M192 14 C184 8 176 8 172 14 C176 20 184 20 192 14 Z" />
+        <rect x={153} y={7} width={14} height={14} />
+        <rect x={153} y={7} width={14} height={14} transform="rotate(45 160 14)" />
       </g>
-      <g fill="currentColor" style={{ fontFamily: "var(--font-display), Georgia, serif" }} textAnchor="middle">
-        <text x={70} y={118} fontSize={56} fontWeight={600}>
-          {initials[0]}
-        </text>
-        <text x={100} y={112} fontSize={26} fontStyle="italic">
-          &amp;
-        </text>
-        <text x={130} y={118} fontSize={56} fontWeight={600}>
-          {initials[1]}
-        </text>
-      </g>
-    </svg>
-  );
-}
-
-/** One leaf of the opening-screen doors: carved panel with a jali and a brass ring. */
-export function DoorLeaf({ side, className }: { side: "left" | "right"; className?: string }) {
-  const flip = side === "right" ? "translate(100 0) scale(-1 1)" : undefined;
-  return (
-    <svg viewBox="0 0 100 300" preserveAspectRatio="none" className={className} {...deco}>
-      <g transform={flip} fill="none" stroke="currentColor" strokeLinejoin="round">
-        <rect x={8} y={8} width={84} height={284} strokeWidth={1.4} />
-        <rect x={14} y={14} width={72} height={272} strokeWidth={0.7} opacity={0.7} />
-        {/* upper panel with lattice */}
-        <path d={archPath(22, 50, 56, 100, 30)} strokeWidth={1.2} />
-        {Array.from({ length: 9 }, (_, i) => (
-          <path key={i} d={`M22 ${86 + i * 7} L78 ${86 + i * 7}`} strokeWidth={0.5} opacity={0.6} />
-        ))}
-        {Array.from({ length: 7 }, (_, i) => (
-          <path key={`v${i}`} d={`M${29 + i * 7} 70 V150`} strokeWidth={0.5} opacity={0.6} />
-        ))}
-        {/* lower panels */}
-        <rect x={22} y={172} width={56} height={46} strokeWidth={1} />
-        <rect x={22} y={230} width={56} height={46} strokeWidth={1} />
-        <MarigoldG x={50} y={195} r={13} />
-        <MarigoldG x={50} y={253} r={13} />
-        {/* brass ring near the centre edge */}
-        <circle cx={88} cy={160} r={6} strokeWidth={1.4} />
-        <circle cx={88} cy={152} r={1.6} fill="currentColor" />
-      </g>
+      <circle cx={160} cy={14} r={2} fill="currentColor" />
     </svg>
   );
 }

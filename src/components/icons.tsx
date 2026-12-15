@@ -1,24 +1,36 @@
 // Small UI icons (original, simple shapes). Decorative: the buttons carry text labels.
 const base = { viewBox: "0 0 24 24", "aria-hidden": true, focusable: false } as const;
 
-export const PlayIcon = () => (
+/** Music note: shown while the music is paused. */
+export const NoteIcon = () => (
   <svg {...base}>
-    <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M10 8.2v7.6L16 12z" fill="currentColor" />
+    <path d="M9 17.5V6.2l10-2.2v11.3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    <ellipse cx="6.8" cy="17.6" rx="2.6" ry="2" fill="currentColor" />
+    <ellipse cx="16.8" cy="15.4" rx="2.6" ry="2" fill="currentColor" />
   </svg>
 );
 
-export const PauseIcon = () => (
-  <svg {...base}>
-    <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M9.5 8h1.8v8H9.5zM12.7 8h1.8v8h-1.8z" fill="currentColor" />
+/** Three softly moving bars: shown while the music plays. */
+export const PlayingIcon = () => (
+  <svg {...base} className="eq">
+    <rect x="5" y="6" width="2.2" height="12" rx="1.1" fill="currentColor" />
+    <rect x="10.9" y="6" width="2.2" height="12" rx="1.1" fill="currentColor" />
+    <rect x="16.8" y="6" width="2.2" height="12" rx="1.1" fill="currentColor" />
   </svg>
 );
 
+export const ChevronIcon = () => (
+  <svg {...base}>
+    <path d="M6.5 9.5 12 15l5.5-5.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+/** A coloured map pin (reads instantly as "maps"), drawn on a small ivory disc by the CSS. */
 export const MapPinIcon = () => (
   <svg {...base}>
-    <path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-    <circle cx="12" cy="10" r="2.4" fill="currentColor" />
+    <path d="M12 22s-6.8-6.4-6.8-11.6a6.8 6.8 0 0 1 13.6 0C18.8 15.6 12 22 12 22z" fill="#E5493A" />
+    <path d="M12 22s-6.8-6.4-6.8-11.6c0-1.6.6-3.1 1.5-4.3L12 11.4z" fill="#C5322A" opacity="0.55" />
+    <circle cx="12" cy="10.2" r="2.7" fill="#7A1A12" />
   </svg>
 );
 

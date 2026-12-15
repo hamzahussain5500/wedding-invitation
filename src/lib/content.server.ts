@@ -26,8 +26,6 @@ type EventInput = {
   dressCode?: BiInput;
   dressColours?: { name: BiInput; hex: string }[];
   image?: string | null;
-  sticker?: string | null;
-  door?: string | null;
   border?: string | null;
   colour?: { accent?: string; paper?: string; tint?: string; wash?: string; glow?: string };
   lights?: boolean;
@@ -62,23 +60,12 @@ type Content = {
 };
 
 export type Art = {
-  openingBackdrop: string;
-  doors: string;
-  curtain: string;
   heroBackground: string;
   archFrame: string;
   moon: string;
   bougainvillea: string;
   goldLeaf: string;
-  star: string;
   gajra: string;
-  medallion: string;
-  ribbon: string;
-  paperBorder: string;
-  peacock: string;
-  cardDoors: string;
-  eventsBackground: string;
-  footerBackground: string;
   diyas: string;
 };
 
@@ -99,8 +86,6 @@ export type EventView = {
   dressCode: Bi | null;
   swatches: { name: Bi; hex: string }[];
   image: string | null;
-  sticker: string | null;
-  door: string | null;
   border: string | null;
   accent: string;
   paper: string;
@@ -223,8 +208,6 @@ function buildEvent(id: string, code: string): EventView | null {
       .filter((c) => /^#[0-9a-fA-F]{6}$/.test(c?.hex ?? ""))
       .map((c) => ({ name: toBi(c.name), hex: c.hex })),
     image: typeof e.image === "string" && e.image.startsWith("/") ? e.image : null,
-    sticker: typeof e.sticker === "string" && e.sticker.startsWith("/") ? e.sticker : null,
-    door: typeof e.door === "string" && e.door.startsWith("/") ? e.door : null,
     border: typeof e.border === "string" && e.border.startsWith("/") ? e.border : null,
     accent: e.colour?.accent ?? "#7C5A17",
     paper: e.colour?.paper ?? "#F4E6C8",

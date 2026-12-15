@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import { genericMetadata, siteOrigin } from "@/lib/site.server";
 
-import { bismillah, body, display, script, urdu, urduDisplay } from "./fonts";
+import { bismillah, body, display, sans, urdu, urduDisplay } from "./fonts";
 import "./globals.css";
 
 export function generateMetadata(): Metadata {
@@ -26,13 +26,13 @@ export function generateMetadata(): Metadata {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#3e0f14",
+  themeColor: "#2a0a0e",
   colorScheme: "only light",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${script.variable} ${body.variable} ${urdu.variable} ${urduDisplay.variable} ${bismillah.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${sans.variable} ${urdu.variable} ${urduDisplay.variable} ${bismillah.variable}`}>
       <body>{children}</body>
     </html>
   );

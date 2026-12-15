@@ -1,32 +1,31 @@
 /* ==========================================================================
-   "Mughal Maroon Nights": burgundy night, parchment, antique gold, olive & rust.
-   Mobile-first (designed at 360px, checked from 360×640 up to desktop).
-   Fonts: Cinzel (display), Pinyon Script (names), Lora (body),
-          Gulzar (Urdu display), Noto Nastaliq (Urdu body), Amiri (Bismillah).
+   "Moonlit Lahore": maroon velvet night, ivory paper, antique gold, a touch of emerald.
+   Mobile-first (designed at 360–430px wide, checked up to desktop).
+   Type: Cormorant Garamond (display & names), EB Garamond (reading), Jost (small labels),
+         Gulzar (Urdu display), Noto Nastaliq (Urdu body), Amiri (Bismillah).
+   Motion: one calm scroll. Sections rise into view; nothing blocks the guest.
    ========================================================================== */
 
 :root {
   --night: #2a0a0e;
-  --night-2: #3e0f14;
-  --burgundy: #6b1e23;
-  --burgundy-2: #8a2a30;
-  --olive: #4e5b24;
-  --rust: #a24a1c;
+  --night-deep: #1a0508;
+  --maroon: #6b1e23;
+  --burgundy: #6b1e23; /* used by the sender page */
   --cream: #f6ecd6;
+  --ivory: #fbf6ea;
   --parchment: #f2e4c4;
-  --parchment-2: #e6d1a6;
-  --gold: #c9a24a; /* decoration */
-  --gold-bright: #ecd08a;
-  --gold-ink: #7a5a16; /* gold-coloured text on parchment */
+  --gold: #c9a24a;
+  --gold-soft: #e6cc8e;
+  --gold-ink: #7a5a16;
   --ink: #2b1a14;
-  --ink-soft: #5a4532;
+  --ink-soft: #5e4a38;
   --line: #d9bf86;
   --wa: #0d6b5c;
-  --radius: 22px;
-  --shadow: 0 2px 0 rgb(0 0 0 / 0.12), 0 24px 50px rgb(10 2 3 / 0.5);
-  --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%23C9A24A' stroke-width='1'%3E%3Crect x='8.5' y='8.5' width='11' height='11'/%3E%3Crect x='8.5' y='8.5' width='11' height='11' transform='rotate(45 14 14)'/%3E%3C/g%3E%3Ccircle cx='14' cy='14' r='1.8' fill='%23C9A24A'/%3E%3Ccircle cx='0' cy='14' r='1.3' fill='%23C9A24A'/%3E%3Ccircle cx='28' cy='14' r='1.3' fill='%23C9A24A'/%3E%3C/svg%3E");
-  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.3 0 0 0 0 0.16 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --text: var(--font-body), Georgia, "Times New Roman", serif;
+  --radius: 18px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --serif: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  --text: var(--font-body), "EB Garamond", Georgia, "Times New Roman", serif;
+  --sans: var(--font-sans), "Jost", "Helvetica Neue", Arial, sans-serif;
   --font-ur: var(--font-urdu), "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
   --font-ur-display: var(--font-urdu-display), var(--font-urdu), "Noto Nastaliq Urdu", serif;
   color-scheme: only light;
@@ -42,6 +41,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   overflow-x: hidden;
+  background: var(--night);
 }
 
 body {
@@ -50,10 +50,11 @@ body {
   background: var(--cream);
   color: var(--ink);
   font-family: var(--text);
-  font-size: 18px; /* never below 16px anywhere */
-  line-height: 1.7;
+  font-size: 18px; /* never below 16px for reading text */
+  line-height: 1.65;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
 }
 
 img,
@@ -71,7 +72,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold-bright);
+  outline: 2px solid var(--gold-soft);
   outline-offset: 3px;
 }
 
@@ -89,54 +90,44 @@ button {
 
 /* ---------- Typography ---------- */
 .display {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--serif);
   font-weight: 600;
-  letter-spacing: 0.06em;
-}
-.script {
-  font-family: var(--font-script), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: 0.02em;
 }
 
 /* Urdu: Nastaliq needs generous line height and must never be clipped: no fixed heights,
-   no overflow:hidden on text, no letter-spacing (it breaks joining). */
+   no overflow:hidden on text, no letter-spacing or capitals (they break joining). */
 :lang(ur) {
   font-family: var(--font-ur);
+  font-style: normal !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
   word-spacing: 0.05em;
 }
-:lang(ur) .display,
-.display:lang(ur),
-:lang(ur) .script,
-.script:lang(ur) {
-  font-family: var(--font-ur-display);
-  font-weight: 400;
-}
-.inv:lang(ur),
-.generic:lang(ur) {
+.inv:lang(ur) {
   line-height: 2.25;
 }
 .name-ur {
   font-family: var(--font-ur-display);
+  font-style: normal;
   line-height: 2.2;
 }
 :lang(ur) .name-latin {
-  font-family: var(--font-script), Georgia, serif;
+  font-family: var(--serif);
+  font-style: italic !important;
 }
 
-/* gold-foil lettering: animated gradient + gold-leaf texture clipped to the text */
+/* gold-foil lettering: a slow sheen across a gold gradient + gold-leaf texture, clipped to the text */
 .gold-text {
-  background-image: linear-gradient(100deg, #a8782a 0%, #f6dc93 22%, #b8862f 40%, #fbe7a6 55%, #a8742a 72%, #f1d488 100%), var(--gold-leaf, none);
+  /* champagne gold rather than yellow: soft highlights, muted shadows */
+  background-image: linear-gradient(100deg, #c7a466 0%, #f6e6bd 24%, #cfab6a 42%, #fbefcc 56%, #c29d5c 74%, #f1ddae 100%), var(--gold-leaf, none);
   background-size: 260% 100%, cover;
-  background-blend-mode: overlay;
+  background-blend-mode: soft-light;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.55));
-  animation: foil 9s ease-in-out 2 alternate;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.45));
 }
 .gold-text:lang(ur) {
   padding-block: 0.35em; /* the text clip only paints inside the box: room for tall Nastaliq */
@@ -150,446 +141,684 @@ button {
   }
 }
 
-/* parchment surface with fine paper grain and a gold inner rule */
-.parchment {
-  position: relative;
-  background-color: var(--parchment);
-  background-image:
-    var(--noise),
-    radial-gradient(130% 90% at 50% 0%, rgb(255 250 235 / 0.95) 0%, rgb(242 228 196 / 0.6) 55%, rgb(214 186 128 / 0.55) 100%);
-  color: var(--ink);
-  border: 1px solid var(--gold);
-  box-shadow: inset 0 0 0 5px rgb(255 248 228 / 0.55), inset 0 0 0 6px rgb(201 162 74 / 0.6), inset 0 0 40px rgb(140 90 30 / 0.18), var(--shadow);
-}
-
-/* ---------- Tile strip ---------- */
-.tile-strip {
-  height: 30px;
-  background: var(--tile) repeat-x center / 28px 28px;
-  border-block: 1px solid var(--gold);
-  opacity: 0.85;
-}
-
-/* ---------- Floating controls ---------- */
+/* ---------- Floating controls: small, quiet, out of the way ---------- */
 .lang-toggle {
   position: fixed;
-  top: max(10px, env(safe-area-inset-top));
-  right: 10px;
+  top: max(12px, env(safe-area-inset-top));
+  right: 12px;
   z-index: 60;
   display: flex;
-  padding: 3px;
-  gap: 2px;
-  border: 1px solid rgb(236 208 138 / 0.7);
+  align-items: center;
+  height: 32px;
+  padding: 0 3px;
+  border: 1px solid rgb(230 204 142 / 0.3);
   border-radius: 999px;
-  background: rgb(42 10 14 / 0.94);
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+  background: rgb(24 6 9 / 0.5);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   direction: ltr;
 }
 .lang-toggle button {
-  min-height: 42px;
-  min-width: 70px;
-  padding: 0 14px;
+  position: relative;
+  height: 100%;
+  padding: 0 10px;
   border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--cream);
-  font-size: 16px;
-  line-height: 1.2;
+  background: none;
+  color: rgb(246 236 214 / 0.55);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1;
   cursor: pointer;
+  transition: color 0.25s ease;
 }
-.lang-toggle button:lang(ur) {
-  font-size: 17px;
-  line-height: 1.9;
+.lang-toggle button[lang="ur"] {
+  font-family: var(--font-ur);
+  font-size: 0.8rem;
+  padding-bottom: 4px;
 }
 .lang-toggle button[aria-pressed="true"] {
-  background: linear-gradient(180deg, #e9cd84, #b98b35);
-  color: var(--night);
-  font-weight: 600;
+  color: var(--gold-soft);
+}
+.lang-toggle button::after {
+  /* a comfortable tap area around the small label */
+  content: "";
+  position: absolute;
+  inset: -8px -2px;
+}
+.lang-toggle__sep {
+  width: 1px;
+  height: 12px;
+  background: rgb(230 204 142 / 0.35);
 }
 
 .music-btn {
   position: fixed;
-  right: 12px;
+  right: 14px;
   bottom: max(14px, env(safe-area-inset-bottom));
   z-index: 60;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 4px 18px 4px 14px;
-  border: 1px solid rgb(236 208 138 / 0.7);
-  border-radius: 999px;
-  background: rgb(42 10 14 / 0.94);
-  color: var(--cream);
-  font-size: 16px;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgb(230 204 142 / 0.35);
+  border-radius: 50%;
+  background: rgb(24 6 9 / 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--gold-soft);
   cursor: pointer;
 }
 .music-btn svg {
-  width: 22px;
-  height: 22px;
-  flex: none;
-  color: var(--gold-bright);
+  width: 18px;
+  height: 18px;
 }
-.music-btn span:lang(ur) {
-  line-height: 1.9;
+.eq rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eq 1.1s ease-in-out infinite alternate;
+}
+.eq rect:nth-child(2) {
+  animation-delay: -0.45s;
+}
+.eq rect:nth-child(3) {
+  animation-delay: -0.8s;
+}
+@keyframes eq {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 
-/* ---------- Invitation page ---------- */
+/* ---------- The invitation page ---------- */
 .inv {
   min-height: 100vh;
   background:
-    radial-gradient(120% 50% at 50% 0%, rgb(107 30 35 / 0.55), transparent 70%),
-    radial-gradient(100% 40% at 50% 100%, rgb(78 91 36 / 0.25), transparent 70%),
+    radial-gradient(90% 40% at 50% 38%, rgb(107 30 35 / 0.45), transparent 75%),
+    radial-gradient(90% 30% at 50% 78%, rgb(107 30 35 / 0.35), transparent 75%),
     var(--night);
   color: var(--cream);
 }
 .page {
   position: relative;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* ---------- Cover: the first screen ---------- */
+.cover,
+.home {
+  background:
+    radial-gradient(70% 40% at 50% 28%, rgb(255 214 150 / 0.1), transparent 70%),
+    linear-gradient(180deg, rgb(26 6 9 / 0.38) 0%, rgb(26 6 9 / 0.55) 62%, var(--night) 100%),
+    var(--bg) center top / cover no-repeat,
+    var(--night);
+}
+.cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: max(52px, calc(env(safe-area-inset-top) + 42px)) 20px max(18px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  text-align: center;
+  color: var(--cream);
+}
+.cover__inner {
+  position: relative;
   z-index: 1;
-  max-width: 34rem;
-  margin: 0 auto;
-  padding: 0 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 30rem);
 }
-section {
-  margin-top: 56px;
+.cover__bougain {
+  position: absolute;
+  top: 0;
+  z-index: 0;
+  width: clamp(92px, 25vw, 210px);
+  opacity: 0.9;
+  pointer-events: none;
+  transform-origin: top center;
+}
+.cover__bougain--start {
+  left: -3%;
+  scale: -1 1;
+}
+.cover__bougain--end {
+  right: -3%;
+}
+.bismillah {
+  margin: 0;
+  font-family: var(--font-bismillah), "Amiri", "Noto Naskh Arabic", serif;
+  font-size: clamp(1.3rem, 6vw, 1.6rem);
+  line-height: 1.9;
+  color: var(--gold-soft);
+  text-shadow: 0 2px 10px rgb(0 0 0 / 0.55);
+  direction: rtl;
+  letter-spacing: 0;
 }
 
-/* Full-bleed bands. Logical margins work the same in English (LTR) and Urdu (RTL). */
-.bleed {
-  width: auto;
-  margin-inline: calc(50% - 50vw);
+/* the carved arch, cropped to its upper part so the text sits close beneath it */
+.cover__arch {
+  position: relative;
+  height: min(33vh, 310px);
+  height: min(33svh, 310px);
+  aspect-ratio: 718 / 740;
+  margin: 2px auto 0;
 }
-.bleed__inner {
-  max-width: 34rem;
-  margin: 0 auto;
-  padding: 0 16px;
+.cover__arch::before {
+  /* moonlight spilling around the moon */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  width: 110%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  background: radial-gradient(circle, rgb(255 224 165 / 0.32) 0%, rgb(255 210 140 / 0.12) 40%, transparent 66%);
+  animation: moonglow 7s ease-in-out infinite alternate;
+  pointer-events: none;
 }
-
-/* three.js petals behind the content */
-.petals-layer {
-  position: fixed;
+.cover__moon {
+  position: absolute;
+  left: 49%;
+  top: 27%;
+  width: 56%;
+  translate: -50% 0;
+}
+.cover__frame {
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
-  pointer-events: none;
+  object-fit: cover;
+  object-position: top center;
+  /* feather every edge so the carved stone melts into the velvet (no visible rectangle) */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 52%, transparent 96%), linear-gradient(to right, transparent 0%, #000 24%, #000 76%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 52%, transparent 96%), linear-gradient(to right, transparent 0%, #000 24%, #000 76%, transparent 100%);
+  mask-composite: intersect;
+}
+@keyframes moonglow {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-/* ---------- Hero: moonlit carved arch on maroon damask ---------- */
-.hero {
-  position: relative;
-  margin-top: 0;
-  padding-bottom: 64px;
-  overflow: hidden;
-  text-align: center;
-  background:
-    linear-gradient(180deg, rgb(42 10 14 / 0.1) 0%, rgb(42 10 14 / 0.35) 55%, var(--night) 100%),
-    var(--bg) center top / cover no-repeat;
-  color: var(--cream);
+.cover__greeting {
+  margin: 4px 0 0;
+  max-width: 22ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.55rem, 6.6vw, 2.1rem);
+  line-height: 1.2;
+  color: #f4e6c6;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.5);
+  text-wrap: balance;
 }
-.hero__inner {
+.cover__greeting:lang(ur) {
+  font-family: var(--font-ur-display);
+  font-size: clamp(1.45rem, 6.2vw, 1.9rem);
+  line-height: 2.1;
+}
+.cover__invited {
+  margin: 14px 0 0;
+  padding-inline-start: 0.34em; /* balances the letter-spacing after the last letter */
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.cover__invited:lang(ur) {
+  font-family: var(--font-ur);
+  font-size: 1rem;
+  padding: 0;
+}
+.names {
+  display: grid;
+  margin: 2px 0 4px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.6rem, 12vw, 3.8rem);
+  line-height: 1.04;
+  padding-inline: 0.12em; /* italic overhang stays inside the gold clip */
+}
+.names .amp {
+  font-size: 0.58em;
+  line-height: 1.3;
+}
+.names:lang(ur) {
+  font-family: var(--font-ur-display);
+  font-size: clamp(2.1rem, 9vw, 2.9rem);
+  line-height: 1.85;
+}
+.names:lang(ur) .amp {
+  font-size: 0.6em;
+}
+.cover__date {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 0;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #ecdfc2;
+}
+.cover__date::before,
+.cover__date::after {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: rgb(230 204 142 / 0.6);
+}
+.cover__date:lang(ur) {
+  font-size: 1rem;
+}
+
+/* "Open the invitation": a quiet outlined pill with a slowly nudging chevron */
+.cover__open {
   position: relative;
   z-index: 1;
-  max-width: 34rem;
-  margin: 0 auto;
-  padding: 54px 16px 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-top: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold-soft);
+  cursor: pointer;
 }
-.hero__bougain {
-  position: absolute;
-  top: 26px;
-  z-index: 2;
-  width: clamp(120px, 34vw, 250px);
-  pointer-events: none;
-  transform-origin: top center;
-  animation: sway 7s ease-in-out infinite;
+.cover__open span {
+  padding: 12px 26px 12px calc(26px + 0.28em);
+  border: 1px solid rgb(230 204 142 / 0.55);
+  border-radius: 999px;
+  background: rgb(20 5 8 / 0.35);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
-.hero__bougain--start {
-  left: -4%;
-  scale: -1 1;
+.cover__open span:lang(ur) {
+  padding: 4px 24px 8px;
+  font-family: var(--font-ur);
+  font-size: 1rem;
 }
-.hero__bougain--end {
-  right: -4%;
-  animation-delay: -3.5s;
+.cover__open:hover span,
+.cover__open:focus-visible span {
+  background: rgb(230 204 142 / 0.16);
+  border-color: var(--gold-soft);
+}
+.cover__open svg {
+  width: 22px;
+  height: 22px;
+  opacity: 0.8;
+  animation: nudge 2.6s ease-in-out infinite;
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* The cover's opening sequence: a slow, staggered rise (about 2 s, never blocks scrolling) */
+.cover .bismillah,
+.cover__arch,
+.cover__greeting,
+.cover__invited,
+.cover__date,
+.cover__open {
+  animation: rise 1.3s var(--ease) both;
+}
+.cover .bismillah {
+  animation-delay: 0.1s;
+}
+.cover .cover__arch {
+  animation-name: arch-in;
+  animation-duration: 1.8s;
+  animation-delay: 0.2s;
+}
+.cover__greeting {
+  animation-delay: 0.6s;
+}
+.cover__invited {
+  animation-delay: 0.78s;
+}
+.cover .names {
+  animation:
+    rise 1.3s var(--ease) 0.92s both,
+    foil 9s ease-in-out 2.2s 2 alternate;
+}
+.cover__date {
+  animation-delay: 1.12s;
+}
+.cover__open {
+  animation-delay: 1.5s;
+}
+.cover__bougain {
+  animation:
+    bougain-in 2s ease 0.2s both,
+    sway 8s ease-in-out 2.2s infinite;
+}
+.cover__bougain--end {
+  animation-delay: 0.35s, 6s;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes arch-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bougain-in {
+  from {
+    opacity: 0;
+    translate: 0 -24px;
+  }
+  to {
+    opacity: 0.9;
+    translate: 0 0;
+  }
 }
 @keyframes sway {
   0%,
   100% {
-    rotate: -1.6deg;
+    rotate: -1.4deg;
   }
   50% {
-    rotate: 1.6deg;
+    rotate: 1.4deg;
   }
-}
-.bismillah {
-  margin: 0 0 6px;
-  font-family: var(--font-bismillah), "Amiri", "Noto Naskh Arabic", serif;
-  font-size: 1.75rem;
-  line-height: 2;
-  color: var(--gold-bright);
-  text-shadow: 0 2px 10px rgb(0 0 0 / 0.6);
-  direction: rtl;
-  letter-spacing: 0;
-}
-.hero-arch {
-  position: relative;
-  width: min(66vw, 290px);
-  aspect-ratio: 718 / 1090;
-  margin: 0 auto;
-}
-.hero-arch__frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  /* fade the carved wall's straight edges into the damask */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 84%, transparent 100%),
-    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 84%, transparent 100%),
-    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
-  mask-composite: intersect;
-  filter: drop-shadow(0 12px 18px rgb(0 0 0 / 0.55));
-}
-.hero-arch__moon {
-  position: absolute;
-  left: 49%;
-  top: 19%;
-  width: 60%;
-  translate: -50% 0;
-  filter: drop-shadow(0 0 30px rgb(255 226 160 / 0.55)) drop-shadow(0 0 70px rgb(255 210 140 / 0.3));
-}
-@keyframes moonglow {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 26px rgb(255 226 160 / 0.5)) drop-shadow(0 0 60px rgb(255 210 140 / 0.25));
-  }
-  50% {
-    filter: drop-shadow(0 0 40px rgb(255 226 160 / 0.7)) drop-shadow(0 0 90px rgb(255 210 140 / 0.4));
-  }
-}
-.hero-arch__mono {
-  position: absolute;
-  left: 49%;
-  top: 22%;
-  width: 50%;
-  translate: -50% 0;
-  color: rgb(107 30 35 / 0.85);
-  mix-blend-mode: multiply;
-}
-.invited-line {
-  margin: 22px 0 0;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 0.85rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--gold-bright);
-}
-.names {
-  display: grid;
-  margin: 4px 0 8px;
-  font-size: clamp(2.9rem, 13vw, 4rem);
-  line-height: 1.05;
-}
-.names .amp {
-  font-size: 0.82em;
-  line-height: 1.2;
-}
-.names:lang(ur) {
-  font-size: clamp(2.3rem, 10vw, 3.1rem);
-  line-height: 1.9;
-}
-.dateline {
-  margin: 0;
-  font-size: 0.95rem;
-  letter-spacing: 0.22em;
-  color: var(--cream);
-  text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
-}
-.ribbon {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 42px;
-  background: var(--bg) center / auto 100% repeat-x;
-  filter: saturate(0.85) drop-shadow(0 -4px 10px rgb(0 0 0 / 0.35));
 }
 
-/* ---------- Wording on parchment ---------- */
+/* ---------- Scroll reveals (set up by Invitation.tsx; content is visible without JS) ---------- */
+.js-reveal [data-reveal] {
+  transition:
+    opacity 1.1s var(--ease),
+    transform 1.2s var(--ease);
+}
+.js-reveal [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* ---------- Invitation wording on ivory, under a gold-ruled arch ---------- */
 .wording {
-  margin-top: 64px;
-  padding: 44px 22px 40px;
+  position: relative;
+  margin: 30px 0 0;
+  padding: 54px 30px 46px;
   text-align: center;
+  color: var(--ink);
+  scroll-margin-top: 24px;
   border-radius: 999px 999px var(--radius) var(--radius) / 150px 150px var(--radius) var(--radius);
+  background: radial-gradient(120% 70% at 50% 0%, #fffdf7 0%, var(--ivory) 45%, #f0e4ca 100%);
+  box-shadow:
+    inset 0 0 0 7px var(--ivory),
+    inset 0 0 0 8px rgb(201 162 74 / 0.75),
+    inset 0 0 0 11px var(--ivory),
+    inset 0 0 0 11.6px rgb(201 162 74 / 0.45),
+    0 30px 60px rgb(0 0 0 / 0.45);
 }
-
-.wording__gajra {
-  position: absolute;
-  right: -22px;
-  bottom: -46px;
-  width: 128px;
-  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.4));
-  pointer-events: none;
-}
-.wording .greeting {
-  margin: 0 0 12px;
-  font-size: 2.4rem;
-  line-height: 1.2;
-  color: var(--burgundy);
-}
-.wording .greeting:lang(ur) {
-  font-size: 1.9rem;
-  line-height: 2.2;
+.wording__flourish {
+  display: block;
+  width: 150px;
+  margin: 0 auto 14px;
+  color: var(--gold);
 }
 .wording p {
-  margin: 0.35em 0;
-  font-size: 1.08rem;
+  margin: 0.5em 0;
+  font-size: 1.1rem;
+  line-height: 1.7;
   color: var(--ink-soft);
 }
+.wording p:first-of-type {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.35rem;
+  color: var(--gold-ink);
+}
 .wording p.wname {
-  margin: 0.15em 0;
-  font-size: 2.5rem;
-  line-height: 1.2;
-  color: var(--ink);
+  margin: 0.25em 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 2.35rem;
+  line-height: 1.15;
+  color: var(--maroon);
+}
+.wording p:lang(ur) {
+  font-family: var(--font-ur);
+  font-size: 1.1rem;
+  line-height: 2.3;
 }
 .wording p.wname:lang(ur) {
+  font-family: var(--font-ur-display);
   font-size: 1.9rem;
   line-height: 2.2;
 }
-
-/* gota medallion divider (turns as you scroll) */
-.medallion-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin: 64px 0 0;
-}
-.medallion-divider img {
-  width: 76px;
-  height: 76px;
-  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.5));
-}
-.medallion-divider__line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-}
-
-/* ---------- Events on the carpet ---------- */
-.events-band {
-  margin-top: 30px;
-  padding: 54px 0 72px;
-  background:
-    linear-gradient(180deg, var(--night) 0%, rgb(42 10 14 / 0.62) 8%, rgb(42 10 14 / 0.5) 50%, rgb(42 10 14 / 0.66) 92%, var(--night) 100%),
-    var(--bg) center / 600px auto repeat;
-}
-.section-title {
-  margin: 0 0 26px;
-  text-align: center;
-  font-size: clamp(1.45rem, 6.6vw, 2rem);
-  line-height: 1.3;
-}
-.section-title:lang(ur) {
-  font-size: 1.9rem;
-  line-height: 2.2;
-}
-.events {
-  display: grid;
-  gap: 46px;
-}
-.event-card {
-  --accent: var(--burgundy);
-  --tint: var(--parchment);
-  position: relative;
-  padding: 26px 18px 28px;
-  text-align: center;
-  border-radius: 999px 999px var(--radius) var(--radius) / 170px 170px var(--radius) var(--radius);
-  background-color: var(--parchment);
-  background-image:
-    var(--noise),
-    linear-gradient(180deg, var(--tint) 0%, rgb(242 228 196 / 0.4) 55%, rgb(214 186 128 / 0.5) 100%);
-  color: var(--ink);
-  border: 1px solid var(--gold);
-  box-shadow: inset 0 0 0 5px rgb(255 248 228 / 0.55), inset 0 0 0 6px rgb(201 162 74 / 0.6), inset 0 0 40px rgb(140 90 30 / 0.16), var(--shadow);
-}
-.event-card .jharoka {
-  display: block;
-  width: 50px;
-  height: auto;
-  margin: 0 auto 6px;
-  color: var(--accent);
-}
-.sticker {
+.wording__gajra {
   position: absolute;
-  top: -34px;
-  right: -10px;
-  z-index: 3;
-  width: clamp(92px, 28vw, 130px);
-  filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.45));
-  animation: float 5.5s ease-in-out infinite;
+  right: -16px;
+  bottom: -40px;
+  width: 108px;
+  filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.35));
   pointer-events: none;
 }
-[dir="rtl"] .sticker {
+[dir="rtl"] .wording__gajra {
   right: auto;
-  left: -10px;
+  left: -16px;
+  scale: -1 1;
 }
-@keyframes float {
-  0%,
-  100% {
-    translate: 0 0;
-    rotate: -4deg;
-  }
-  50% {
-    translate: 0 -8px;
-    rotate: 3deg;
-  }
+
+/* ---------- Section headings ---------- */
+.section-head {
+  margin: 84px 0 30px;
+  text-align: center;
+}
+.section-title {
+  margin: 0;
+  padding-inline-start: 0.2em;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.55rem, 7vw, 2.05rem);
+  letter-spacing: 0.2em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.section-title--small {
+  font-size: clamp(1.15rem, 5vw, 1.4rem);
+  letter-spacing: 0.16em;
+}
+.section-title:lang(ur) {
+  font-family: var(--font-ur-display);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 2.2;
+  padding: 0;
+}
+.section-head__flourish {
+  display: block;
+  width: 170px;
+  margin: 10px auto 0;
+  color: var(--gold);
+}
+
+/* ---------- Event cards: a painting dissolving into old paper, a palette per event ---------- */
+/* Each card sets --accent, --paper, --tint, --wash, --glow and --strip from content.js. */
+.events__list {
+  display: grid;
+  gap: 48px;
+}
+.event-card {
+  --accent: var(--maroon);
+  --paper-2: color-mix(in srgb, var(--paper) 90%, #a8864a);
+  --edge: color-mix(in srgb, var(--paper) 74%, #a8864a);
+  position: relative;
+  text-align: center;
+  color: var(--ink);
+  border-radius: 999px 999px var(--radius) var(--radius) / 170px 170px var(--radius) var(--radius);
+  background: var(--edge);
+  box-shadow: 0 0 0 1px rgb(201 162 74 / 0.55), 0 26px 50px rgb(0 0 0 / 0.45);
+}
+.event-scene {
+  position: relative;
+  padding: 0 28px;
+  border-radius: inherit;
+  overflow: hidden;
+  background:
+    var(--strip) left top / 22px auto repeat-y,
+    var(--strip) right top / 22px auto repeat-y,
+    radial-gradient(100% 30% at 50% 60%, color-mix(in srgb, var(--tint) 45%, transparent) 0%, transparent 100%),
+    radial-gradient(110% 32% at 50% 96%, color-mix(in srgb, var(--wash) 45%, transparent) 0%, transparent 100%),
+    radial-gradient(110% 80% at 50% 45%, var(--paper) 0%, var(--paper-2) 72%, var(--edge) 100%);
+}
+.event-art {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  overflow: hidden;
+}
+.event-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* printed into the paper: warm, and dissolving into it below */
+  mix-blend-mode: multiply;
+  filter: saturate(0.92) sepia(0.06);
+  -webkit-mask-image: linear-gradient(180deg, #000 66%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 66%, transparent 100%);
+}
+.event-panel {
+  position: relative;
+  margin-top: -8%;
+  padding: 0 4px 34px;
+}
+/* as the card arrives: the painting unveils, then the details rise after it */
+.js-reveal .event-art img {
+  transition:
+    opacity 1.6s ease 0.1s,
+    transform 2.6s var(--ease) 0.1s;
+}
+.js-reveal .event-panel {
+  transition:
+    opacity 1s ease 0.5s,
+    transform 1.2s var(--ease) 0.5s;
+}
+.js-reveal .event-card:not([data-shown]) .event-art img {
+  opacity: 0;
+  transform: scale(1.08);
+}
+.js-reveal .event-card:not([data-shown]) .event-panel {
+  opacity: 0;
+  transform: translateY(18px);
 }
 
 .event-name {
   margin: 0;
-  font-size: 2rem;
-  font-weight: 700;
+  padding-inline-start: 0.16em;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 9vw, 2.4rem);
+  letter-spacing: 0.16em;
   line-height: 1.2;
+  text-transform: uppercase;
   color: var(--accent);
 }
 .event-name:lang(ur) {
-  font-size: 2.1rem;
+  font-family: var(--font-ur-display);
+  font-weight: 400;
+  font-size: 2.2rem;
   line-height: 2.1;
+  padding: 0;
 }
 .event-date {
-  margin: 6px 0 18px;
-  font-weight: 600;
-  font-size: 1.1rem;
+  margin: 2px 0 20px;
+  font-style: italic;
+  font-size: 1.15rem;
   color: var(--ink);
+}
+.event-date:lang(ur) {
+  font-size: 1.1rem;
 }
 .details {
   display: grid;
-  gap: 14px;
-  margin: 0;
-  padding: 16px 0 0;
-  border-top: 1px solid var(--line);
+  gap: 16px;
+  max-width: 22rem;
+  margin: 0 auto;
+  padding: 20px 0 0;
+  border-top: 1px solid rgb(138 106 42 / 0.28);
 }
 .details dt {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 0.82rem;
-  letter-spacing: 0.18em;
+  padding-inline-start: 0.3em;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--gold-ink);
+  color: #8a6a2a;
 }
 .details dt:lang(ur) {
   font-family: var(--font-ur);
   font-size: 0.95rem;
+  padding: 0;
 }
 .details dd {
-  margin: 2px 0 0;
-  font-size: 1.12rem;
+  margin: 4px 0 0;
+  font-size: 1.15rem;
+  line-height: 1.45;
   color: var(--ink);
+}
+.details dd:lang(ur) {
+  line-height: 2.1;
 }
 .details .tz {
   display: block;
-  font-size: 0.88rem;
+  margin-top: 2px;
+  font-size: 0.95rem;
   color: var(--ink-soft);
 }
 .details .extra {
@@ -601,16 +830,12 @@ section {
   font-style: italic;
   color: var(--ink-soft);
 }
-.tbc:lang(ur) {
-  font-style: normal;
-}
 .dress {
   display: inline-block;
   padding: 2px 14px;
   border-radius: 999px;
-  background: var(--tint);
+  background: color-mix(in srgb, var(--tint) 70%, transparent);
   color: var(--accent);
-  font-weight: 600;
 }
 .swatches {
   display: flex;
@@ -635,11 +860,40 @@ section {
   box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.6);
 }
 
+/* faint fairy lights behind the event name (the Walima) */
+.event-card--lights .event-panel::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  top: -34%;
+  height: 72%;
+  background:
+    radial-gradient(circle, rgb(255 206 120 / 0.7) 0 1.2px, rgb(255 206 120 / 0.22) 2.1px, transparent 3.8px) 0 0 / 19px 23px,
+    radial-gradient(circle, rgb(255 206 120 / 0.55) 0 1px, rgb(255 206 120 / 0.2) 1.8px, transparent 3.3px) 9px 11px / 19px 23px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 85%);
+  mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 85%);
+  pointer-events: none;
+  animation: fairy-twinkle 5s ease-in-out infinite alternate;
+}
+.event-card--lights .event-name {
+  text-shadow: 0 0 18px rgb(255 236 190 / 0.9), 0 0 4px rgb(255 248 230 / 0.9);
+}
+@keyframes fairy-twinkle {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* ---------- Buttons ---------- */
 .actions {
   display: grid;
   gap: 10px;
-  margin-top: 22px;
+  max-width: 22rem;
+  margin: 24px auto 0;
 }
 .btn {
   display: flex;
@@ -647,20 +901,32 @@ section {
   justify-content: center;
   gap: 10px;
   min-height: 52px;
-  padding: 8px 20px;
-  border: 1.5px solid var(--accent, var(--burgundy));
+  padding: 8px 22px;
+  border: 1px solid var(--accent, var(--maroon));
   border-radius: 999px;
-  font-family: var(--text);
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 500;
   line-height: 1.3;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.15s ease;
 }
-.btn:lang(ur) {
+/* on the invitation: small spaced capitals, the contemporary note */
+.inv .btn {
+  min-height: 50px;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.btn:lang(ur),
+.inv .btn:lang(ur) {
   font-family: var(--font-ur);
+  font-size: 1rem;
   font-weight: 400;
   line-height: 2;
   padding-block: 4px;
@@ -669,31 +935,51 @@ section {
   transform: scale(0.98);
 }
 .btn svg {
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
   flex: none;
 }
 .btn--solid {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent, var(--burgundy)) 82%, white), var(--accent, var(--burgundy)));
-  background-color: var(--accent, var(--burgundy));
+  background: var(--accent, var(--maroon));
   color: #fff8e8;
-  box-shadow: inset 0 0 0 1px rgb(236 208 138 / 0.6), 0 6px 14px rgb(40 10 5 / 0.25);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 236 190 / 0.3),
+    0 10px 20px -10px rgb(30 8 4 / 0.6);
 }
 .btn--ghost {
-  background: rgb(255 250 236 / 0.7);
-  color: var(--accent, var(--burgundy));
+  background: transparent;
+  color: var(--accent, var(--maroon));
+}
+.btn--ghost:hover,
+.cal[open] summary {
+  background: color-mix(in srgb, var(--accent, var(--maroon)) 7%, transparent);
 }
 .btn--wa {
   --accent: var(--wa);
+}
+/* the map button: the event's own colour, with a coloured pin on a small ivory disc */
+.btn--map {
+  padding-inline-start: 8px;
+}
+.btn__badge {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+}
+.btn__badge svg {
+  width: 20px;
+  height: 20px;
 }
 .cal summary {
   list-style: none;
 }
 .cal summary::-webkit-details-marker {
   display: none;
-}
-.cal[open] summary {
-  background: var(--tint);
 }
 .cal__menu {
   display: grid;
@@ -704,37 +990,42 @@ section {
   border-radius: var(--radius);
   background: rgb(255 250 236 / 0.6);
 }
-.cal__menu .btn {
-  min-height: 48px;
-  font-size: 1rem;
-}
 .hint {
-  margin: 14px 0 0;
-  font-size: 0.95rem;
+  margin: 4px 0 0;
+  font-size: 1rem;
   font-style: italic;
   color: var(--ink-soft);
-}
-.hint:lang(ur) {
-  font-style: normal;
 }
 
 /* ---------- Notes & contacts ---------- */
 .notes {
   display: grid;
   gap: 14px;
+  margin-top: 56px;
 }
-.note {
-  padding: 24px 22px;
+.note,
+.contact {
+  padding: 26px 22px;
   border-radius: var(--radius);
   text-align: center;
+  color: var(--ink);
+  background: radial-gradient(120% 80% at 50% 0%, #fffdf7 0%, var(--ivory) 50%, #f0e4ca 100%);
+  box-shadow:
+    inset 0 0 0 6px var(--ivory),
+    inset 0 0 0 7px rgb(201 162 74 / 0.6),
+    0 20px 40px rgb(0 0 0 / 0.35);
 }
 .note__title {
   margin: 0 0 6px;
-  font-size: 1.4rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.6rem;
   line-height: 1.3;
   color: var(--gold-ink);
 }
 .note__title:lang(ur) {
+  font-family: var(--font-ur-display);
   font-size: 1.5rem;
   line-height: 2.2;
 }
@@ -742,466 +1033,239 @@ section {
   margin: 0;
   color: var(--ink-soft);
 }
-.contacts-section {
-  position: relative;
-  padding-top: 10px;
-}
-.contacts-section__peacock {
-  position: absolute;
-  top: -40px;
-  right: -26px;
-  width: clamp(110px, 30vw, 170px);
-  opacity: 0.95;
-  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.5));
-  pointer-events: none;
-}
-[dir="rtl"] .contacts-section__peacock {
-  right: auto;
-  left: -26px;
-  scale: -1 1;
-}
 .contacts {
   display: grid;
   gap: 16px;
 }
-.contact {
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  padding: 22px 18px;
-  border-radius: var(--radius);
-  text-align: center;
-}
 .contact__name {
   margin: 0;
-  font-size: 2.1rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.9rem;
   line-height: 1.2;
-  color: var(--burgundy);
+  color: var(--maroon);
 }
 .contact__name:lang(ur) {
+  font-family: var(--font-ur-display);
   font-size: 1.6rem;
   line-height: 2.2;
 }
 .contact__relation {
-  margin: 0 0 8px;
+  margin: 2px 0 14px;
   color: var(--ink-soft);
 }
-.contact .btn {
-  width: 100%;
-}
-.contact .btn + .btn {
-  margin-top: 8px;
+.contact__actions {
+  display: grid;
+  gap: 8px;
 }
 
-/* ---------- Footer ---------- */
-.footer-band {
-  margin-top: 40px;
-  padding: 100px 16px 0;
-  background:
-    linear-gradient(180deg, var(--night) 0%, rgb(42 10 14 / 0.35) 14%, rgb(42 10 14 / 0.45) 100%),
-    var(--bg) center / 520px auto repeat;
-}
-.footer-card {
-  max-width: 30rem;
-  margin: 0 auto 60px;
-  padding: 124px 22px 30px;
-  border-radius: 999px 999px var(--radius) var(--radius) / 130px 130px var(--radius) var(--radius);
+/* ---------- Closing: candlelight on velvet ---------- */
+.closing {
+  position: relative;
+  margin-top: 96px;
+  padding: 10px 24px max(110px, calc(env(safe-area-inset-bottom) + 90px));
   text-align: center;
+  color: var(--cream);
+  background:
+    radial-gradient(70% 34% at 50% 16%, rgb(255 166 72 / 0.14), transparent 72%),
+    linear-gradient(180deg, transparent 0%, rgb(14 3 5 / 0.6) 100%);
 }
-.footer-card__diyas {
+.closing__inner {
+  max-width: 26rem;
+  margin: 0 auto;
+}
+.closing__diyas {
+  position: relative;
+  width: min(62%, 230px);
+  margin: 0 auto 22px;
+}
+.closing__diyas::before {
+  /* the flames' warm glow, breathing gently */
+  content: "";
   position: absolute;
-  top: -84px;
-  left: 50%;
-  width: min(64%, 224px);
-  translate: -50% 0;
-  filter: drop-shadow(0 0 20px rgb(255 170 60 / 0.6)) drop-shadow(0 12px 14px rgb(0 0 0 / 0.45));
+  inset: -30% -25%;
+  background: radial-gradient(closest-side, rgb(255 178 80 / 0.35), transparent);
+  animation: candle 3.2s ease-in-out infinite alternate;
   pointer-events: none;
 }
-@keyframes flicker {
-  0%,
+.closing__diyas img {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+@keyframes candle {
+  0% {
+    opacity: 0.65;
+  }
+  45% {
+    opacity: 1;
+  }
   100% {
-    filter: drop-shadow(0 0 18px rgb(255 170 60 / 0.55)) drop-shadow(0 12px 14px rgb(0 0 0 / 0.45));
-  }
-  40% {
-    filter: drop-shadow(0 0 28px rgb(255 180 70 / 0.8)) drop-shadow(0 12px 14px rgb(0 0 0 / 0.45));
-  }
-  70% {
-    filter: drop-shadow(0 0 14px rgb(255 160 50 / 0.45)) drop-shadow(0 12px 14px rgb(0 0 0 / 0.45));
+    opacity: 0.8;
   }
 }
 .dua {
-  margin: 4px 0 10px;
-  font-size: 2.2rem;
-  line-height: 1.25;
-  color: var(--burgundy);
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.75rem, 7.4vw, 2.2rem);
+  line-height: 1.3;
+  color: #f3e3bf;
+  text-wrap: balance;
 }
 .dua:lang(ur) {
-  font-size: 1.6rem;
+  font-family: var(--font-ur-display);
+  font-size: 1.7rem;
   line-height: 2.3;
 }
-.thanks,
-.signoff {
-  margin: 6px 0;
-  color: var(--ink-soft);
+.closing__flourish {
+  display: block;
+  width: 150px;
+  margin: 22px auto 18px;
+  color: var(--gold);
+}
+.thanks {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  color: #eadcc0;
 }
 .signoff {
+  margin: 0;
   font-style: italic;
+  color: #d9c59e;
 }
-.signoff:lang(ur) {
-  font-style: normal;
+.closing__date {
+  margin: 40px 0 0;
+  padding-inline-start: 0.32em;
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgb(230 204 142 / 0.7);
+}
+.closing__date:lang(ur) {
+  font-family: var(--font-ur);
+  font-size: 1rem;
 }
 .credit {
-  margin: 18px 0 0;
+  margin: 14px 0 0;
   font-size: 0.9rem;
-  color: var(--ink-soft);
-}
-.footer-band .tile-strip {
-  margin-inline: -16px;
+  color: rgb(234 220 192 / 0.7);
 }
 
-/* ---------- Opening screen: painted doors before the painted corridor ---------- */
-.opening {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(6px, 1.6vh, 14px);
-  padding: 78px 16px max(30px, env(safe-area-inset-bottom));
-  overflow: hidden;
-  text-align: center;
-  background: var(--night);
-  color: var(--cream);
-  transition: opacity 0.6s ease 1.25s, visibility 0s linear 1.85s;
-}
-.opening__backdrop {
-  position: absolute;
-  inset: -4%;
-  background: var(--night) center / cover no-repeat;
-  filter: brightness(0.42) saturate(1.05);
-  transition: filter 1.2s ease 0.1s, transform 1.8s cubic-bezier(0.55, 0, 0.75, 0.3) 0.3s;
-}
-.opening__backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(70% 55% at 50% 52%, transparent 0%, rgb(20 8 4 / 0.55) 100%);
-}
-.opening__canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  pointer-events: none;
-}
-.opening.has-3d .opening__canvas {
-  opacity: 1;
-}
-.opening.has-3d .opening__backdrop,
-.opening.has-3d .doors__leaves {
-  visibility: hidden;
-}
-.opening::before,
-.opening::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  z-index: 3;
-  height: 30px;
-  background: var(--tile) repeat-x center / 28px 28px;
-  border-block: 1px solid var(--gold);
-  background-color: rgb(42 10 14 / 0.6);
-}
-.opening::before {
-  top: 0;
-}
-.opening::after {
-  bottom: 0;
-}
-.opening > :not(.opening__backdrop):not(.opening__canvas) {
+/* ---------- Home page / wrong link: the cover setting, no event details ---------- */
+.home {
   position: relative;
-  z-index: 2;
-}
-.opening > .curtain.curtain {
-  position: absolute;
-  top: 0;
-  z-index: 1;
-  width: clamp(110px, 36vw, 340px);
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-  transform-origin: top center;
-  animation: curtain-sway 6s ease-in-out infinite;
-  transition: translate 1.5s cubic-bezier(0.6, 0.05, 0.3, 1) 0.1s, opacity 1.2s ease 0.4s;
-}
-.opening > .curtain--start {
-  left: -6%;
-  object-position: 100% 0;
-}
-.opening > .curtain--end {
-  right: -6%;
-  object-position: 100% 0;
-  scale: -1 1;
-  animation-delay: -3s;
-}
-@keyframes curtain-sway {
-  0%,
-  100% {
-    rotate: -0.8deg;
-  }
-  50% {
-    rotate: 0.8deg;
-  }
-}
-.opening > .opening__skip.opening__skip {
-  position: absolute;
-}
-.opening__greeting {
-  margin: 0;
-  max-width: 18ch;
-  font-family: var(--font-script), Georgia, serif;
-  font-size: clamp(2.3rem, min(10vw, 6vh), 3.2rem);
-  line-height: 1.15;
-  color: var(--gold-bright);
-  text-shadow: 0 2px 14px rgb(0 0 0 / 0.7);
-}
-.opening__greeting:lang(ur) {
-  font-family: var(--font-ur-display);
-  font-size: clamp(1.7rem, min(7.5vw, 4.6vh), 2.3rem);
-  line-height: 2.1;
-}
-.opening__invited {
-  margin: 0;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 0.85rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--cream);
-  text-shadow: 0 1px 8px rgb(0 0 0 / 0.7);
-}
-.opening__invited:lang(ur) {
-  font-family: var(--font-ur);
-  font-size: 1rem;
-}
-
-.doors {
-  position: relative;
-  width: min(62vw, 290px, calc(46vh * 600 / 920));
-  aspect-ratio: 600 / 920;
-  flex: none;
-  margin: 4px 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-.doors__leaves {
-  position: absolute;
-  inset: 0;
-  perspective: 1100px;
-  outline: 4px solid #d9ad52;
-  box-shadow: 0 0 0 1px #6b3d0c, 0 18px 40px rgb(0 0 0 / 0.55), 0 0 60px rgb(255 190 90 / 0.18);
-}
-.door {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  background-size: 200% 100%;
-  background-repeat: no-repeat;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transition: transform 1.25s cubic-bezier(0.6, 0.05, 0.3, 1) 0.15s;
-}
-.door--left {
-  left: 0;
-  background-position: 0 0;
-  transform-origin: left center;
-  box-shadow: inset -2px 0 0 #d9ad52;
-}
-.door--right {
-  right: 0;
-  background-position: 100% 0;
-  transform-origin: right center;
-  box-shadow: inset 2px 0 0 #d9ad52;
-}
-.doors__seal {
-  position: absolute;
-  left: 50%;
-  top: 52%;
-  z-index: 3;
-  width: 34%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
-  background: radial-gradient(circle at 34% 28%, #c2475b 0%, #9a2337 30%, #74172a 62%, #4f0d1b 100%);
-  color: #ecd193;
-  box-shadow:
-    inset 0 2px 3px rgb(255 255 255 / 0.25),
-    inset 0 -4px 8px rgb(0 0 0 / 0.35),
-    0 0 0 2px #b8484f,
-    0 8px 18px rgb(40 8 12 / 0.55);
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-.doors__seal svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.opening__tap {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 52px;
-  padding: 6px 28px;
-  border: 1.5px solid #e9c97a;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #8e1f35, #6b1424);
-  color: #fff4dc;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  cursor: pointer;
-  animation: breathe 2.4s ease-in-out infinite;
-}
-.opening__tap:lang(ur) {
-  font-family: var(--font-ur);
-  font-weight: 400;
-  font-size: 1.1rem;
-  line-height: 2;
-}
-@keyframes breathe {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgb(233 201 122 / 0.45);
-  }
-  50% {
-    box-shadow: 0 0 0 12px rgb(233 201 122 / 0);
-  }
-}
-.opening__skip {
-  top: max(40px, calc(env(safe-area-inset-top) + 30px));
-  left: 10px;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid rgb(233 201 122 / 0.6);
-  border-radius: 999px;
-  background: rgb(27 15 10 / 0.6);
-  color: #f6e7c4;
-  font-size: 16px;
-  cursor: pointer;
-}
-.opening__skip:lang(ur) {
-  line-height: 1.9;
-}
-.inv:not(.is-open) .lang-toggle {
-  top: max(40px, calc(env(safe-area-inset-top) + 30px));
-}
-
-/* opening sequence (under 2 seconds) */
-.opening.is-opening .door--left {
-  transform: rotateY(-108deg);
-}
-.opening.is-opening .door--right {
-  transform: rotateY(108deg);
-}
-.opening.is-opening .opening__backdrop {
-  filter: brightness(1.05) saturate(1.1);
-  transform: scale(1.25);
-}
-.opening.is-opening > .curtain--start {
-  translate: -75% 0;
-}
-.opening.is-opening > .curtain--end {
-  translate: 75% 0;
-}
-.opening.is-opening .doors__seal {
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.6);
-}
-.opening.is-opening .opening__greeting,
-.opening.is-opening .opening__invited,
-.opening.is-opening .opening__tap,
-.opening.is-opening .opening__skip {
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-.opening.is-opening,
-.opening.is-skipping {
-  opacity: 0;
-  visibility: hidden;
-}
-.opening.is-opening .opening__tap {
-  animation: none;
-}
-.opening.is-skipping {
-  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
-}
-
-/* short / landscape phones: tighten the opening so everything fits */
-@media (max-height: 640px) {
-  .opening {
-    padding-top: 70px;
-  }
-  .opening__invited {
-    display: none;
-  }
-}
-
-/* ---------- Generic (home / wrong link) ---------- */
-.generic {
   display: grid;
   place-items: center;
   min-height: 100vh;
-  padding: 40px 16px;
+  min-height: 100svh;
+  padding: 56px 22px;
+  overflow: hidden;
   text-align: center;
-  background: var(--cream);
-  color: var(--ink);
+  color: var(--cream);
 }
-.generic__box {
-  max-width: 30rem;
-}
-.generic .arch-wrap {
+.home__inner {
   position: relative;
-  width: min(52vw, 200px);
-  aspect-ratio: 240 / 300;
-  margin: 0 auto;
+  z-index: 1;
+  width: min(100%, 28rem);
+}
+.home__title {
+  margin: 14px 0 0;
+  padding-inline-start: 0.16em;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 6.4vw, 2rem);
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.home__flourish {
+  display: block;
+  width: 150px;
+  margin: 10px auto 16px;
   color: var(--gold);
 }
-.generic .arch-wrap > .arch {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.home__body {
+  margin: 0 0 8px;
+  color: #eadcc0;
 }
-.generic .arch-wrap > .monogram {
-  position: absolute;
-  left: 50%;
-  top: 57%;
-  width: 66%;
-  transform: translate(-50%, -50%);
-  color: var(--gold-ink);
-}
-.generic h1 {
-  margin: 26px 0 8px;
-  font-size: 2rem;
-  line-height: 1.3;
-  color: var(--burgundy);
-}
-.generic p {
-  margin: 0 0 6px;
-  color: var(--ink-soft);
-}
-.generic [lang="ur"] {
+.home__ur {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(230 204 142 / 0.25);
   line-height: 2.3;
 }
+.home__title-ur {
+  margin: 0;
+  font-family: var(--font-ur-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 2.2;
+  color: var(--gold-soft);
+}
 
+/* ---------- Larger screens: a little more room ---------- */
+@media (min-width: 600px) {
+  body {
+    font-size: 19px;
+  }
+  .cover__invited,
+  .cover__date {
+    font-size: 0.74rem;
+  }
+}
+
+/* short phones (or landscape): keep the whole cover on one screen */
+@media (max-height: 640px) {
+  .cover__arch {
+    height: 28vh;
+    height: 28svh;
+  }
+  .names {
+    font-size: clamp(2.2rem, 10vw, 3rem);
+  }
+}
+
+/* very narrow phones (iPhone SE and similar) */
+@media (max-width: 360px) {
+  .cover__invited,
+  .cover__date {
+    letter-spacing: 0.2em;
+  }
+  .wording {
+    padding-inline: 24px;
+  }
+}
+
+/* ---------- Reduced motion: everything simply in place ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Last on purpose: "clip" stops sideways scrolling without breaking position:sticky
+   (the send bar). Older browsers keep overflow-x: hidden from above. */
+@supports (overflow: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* ==========================================================================
+   Send-invites page (family senders): unchanged
+   ========================================================================== */
 /* ---------- Send-invites page (family senders) ---------- */
 .send {
   max-width: 36rem;
@@ -1368,48 +1432,6 @@ section {
   font-size: 0.9em;
   word-break: break-all;
 }
-
-/* ---------- Reduced motion: no swinging doors, no floating, quick fades ---------- */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
-  .door,
-  .doors__seal,
-  .opening__backdrop,
-  .opening > .curtain.curtain {
-    transition: none !important;
-  }
-  .opening.is-opening .door--left,
-  .opening.is-opening .door--right,
-  .opening.is-opening .opening__backdrop {
-    transform: none;
-  }
-  .opening.is-opening > .curtain {
-    translate: 0 0;
-  }
-  .opening {
-    transition: opacity 0.35s ease, visibility 0s linear 0.35s;
-  }
-  .btn {
-    transition: none;
-  }
-}
-
-/* Tablets / desktop: a little more room */
-@media (min-width: 600px) {
-  body {
-    font-size: 19px;
-  }
-  .hero__inner {
-    padding-top: 70px;
-  }
-}
-
 /* sender page: one / many families + bulk list */
 .send__tabs {
   display: grid;
@@ -1550,559 +1572,4 @@ section {
 }
 .send__done p {
   margin: 0;
-}
-
-/* Last on purpose: "clip" stops sideways scrolling without breaking position:sticky
-   (the send bar). Older browsers keep overflow-x: hidden from above. */
-@supports (overflow: clip) {
-  html,
-  body {
-    overflow-x: clip;
-  }
-}
-
-.medallion-divider--star img {
-  width: 62px;
-  height: auto;
-}
-
-/* ---------- Home page / wrong link: the painted setting, no event details ---------- */
-.home {
-  position: relative;
-  min-height: 100vh;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  padding: 48px 16px;
-  text-align: center;
-  color: var(--cream);
-  background:
-    radial-gradient(70% 55% at 50% 40%, rgb(42 10 14 / 0.2), rgb(42 10 14 / 0.75) 100%),
-    linear-gradient(180deg, rgb(42 10 14 / 0.4), rgb(42 10 14 / 0.7)),
-    var(--bg) center / cover no-repeat,
-    var(--night);
-}
-.home::before,
-.home::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 30px;
-  background: var(--tile) repeat-x center / 28px 28px;
-  border-block: 1px solid var(--gold);
-  background-color: rgb(42 10 14 / 0.6);
-  z-index: 2;
-}
-.home::before {
-  top: 0;
-}
-.home::after {
-  bottom: 0;
-}
-.home__curtain {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  width: clamp(90px, 26vw, 320px);
-  object-fit: cover;
-  object-position: 100% 0;
-  transform-origin: top center;
-  animation: curtain-sway 6s ease-in-out infinite;
-  pointer-events: none;
-}
-.home__curtain--start {
-  left: -4%;
-}
-.home__curtain--end {
-  right: -4%;
-  scale: -1 1;
-  animation-delay: -3s;
-}
-.home__bougain {
-  position: absolute;
-  top: 26px;
-  right: 6%;
-  width: clamp(110px, 22vw, 230px);
-  transform-origin: top center;
-  animation: sway 7s ease-in-out infinite;
-  pointer-events: none;
-}
-.home__inner {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 30rem);
-}
-.home .hero-arch {
-  width: min(56vw, 250px);
-}
-.home__title {
-  margin: 18px 0 16px;
-  font-size: clamp(1.7rem, 7vw, 2.6rem);
-  line-height: 1.25;
-}
-.home__card {
-  padding: 22px 22px 18px;
-  border-radius: var(--radius);
-}
-.home__card p {
-  margin: 0 0 6px;
-  color: var(--ink-soft);
-}
-.home__card [lang="ur"] {
-  margin-top: 14px;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-  line-height: 2.3;
-}
-.home__title-ur {
-  margin: 0;
-  font-size: 1.5rem;
-  line-height: 2.2;
-  color: var(--burgundy);
-}
-
-/* ---------- Event cards: old paper behind 3D doors, a palette per event ---------- */
-/* Each card sets --accent, --paper, --tint, --wash, --glow and --strip (its painted border) from content.js. */
-.event-card {
-  --paper-2: color-mix(in srgb, var(--paper) 88%, #a8864a);
-  --edge: color-mix(in srgb, var(--paper) 72%, #a8864a);
-  padding: 0;
-  background: var(--edge);
-  border: 0;
-  box-shadow: 0 0 0 1px rgb(201 162 74 / 0.6), 0 18px 40px rgb(0 0 0 / 0.45);
-}
-.event-scene {
-  position: relative;
-  padding: 0 28px;
-  border-radius: inherit;
-  overflow: hidden;
-  transform-origin: 50% 35%;
-  background:
-    var(--strip) left top / 22px auto repeat-y,
-    var(--strip) right top / 22px auto repeat-y,
-    var(--noise),
-    radial-gradient(100% 30% at 50% 58%, color-mix(in srgb, var(--tint) 50%, transparent) 0%, transparent 100%),
-    radial-gradient(110% 32% at 50% 94%, color-mix(in srgb, var(--wash) 50%, transparent) 0%, transparent 100%),
-    radial-gradient(110% 80% at 50% 45%, var(--paper) 0%, var(--paper-2) 70%, var(--edge) 100%);
-}
-.event-art {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 4.8;
-  margin: 0;
-}
-.event-art img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* printed into the paper: slightly faded, warm, and dissolving into the paper below */
-  mix-blend-mode: multiply;
-  filter: saturate(0.86) sepia(0.12) contrast(0.95) brightness(1.05);
-  -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
-}
-.event-panel {
-  position: relative;
-  margin: -14% 0 0;
-  padding: 0 8px 34px;
-  text-align: center;
-  color: var(--ink);
-}
-.event-content {
-  position: relative;
-}
-
-/* one consistent text scheme on every card: the event colour for the name and buttons,
-   a shared antique gold for small labels, the same dark ink for the details */
-.event-panel .event-name {
-  color: var(--accent);
-}
-.event-panel .event-date,
-.event-panel .details dd {
-  color: var(--ink);
-}
-.event-panel .details {
-  border-top-color: rgb(138 106 42 / 0.3);
-}
-.event-panel .details dt {
-  color: #8a6a2a;
-}
-
-/* faint fairy lights behind the event name (the Walima) */
-.event-card--lights .event-panel::before {
-  content: "";
-  position: absolute;
-  left: -20px;
-  right: -20px;
-  top: -38%;
-  height: 78%;
-  background:
-    radial-gradient(circle, rgb(255 206 120 / 0.75) 0 1.3px, rgb(255 206 120 / 0.26) 2.2px, transparent 4px) 0 0 / 19px 23px,
-    radial-gradient(circle, rgb(255 206 120 / 0.6) 0 1px, rgb(255 206 120 / 0.22) 1.8px, transparent 3.4px) 9px 11px / 19px 23px;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.55) 45%, transparent 85%);
-  mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.55) 45%, transparent 85%);
-  pointer-events: none;
-  animation: fairy-twinkle 5s ease-in-out infinite alternate;
-}
-.event-card--lights .event-panel .event-name {
-  text-shadow: 0 0 18px rgb(255 236 190 / 0.9), 0 0 4px rgb(255 248 230 / 0.9);
-}
-@keyframes fairy-twinkle {
-  from {
-    opacity: 0.65;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* buttons: the original pills, with a mild sparkle in the event's colours */
-@property --spark {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-.event-card .actions .btn {
-  position: relative;
-  isolation: isolate;
-  transition: scale 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-}
-.event-card .btn--solid {
-  box-shadow: 0 0 14px 1px color-mix(in srgb, var(--glow) 30%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.18), inset 0 -2px 0 rgb(0 0 0 / 0.14);
-}
-.event-card .cal summary.btn {
-  border-color: var(--accent);
-}
-/* a thin spark of light that runs slowly round the edge */
-.event-card .actions .btn::before {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: inherit;
-  padding: 2px;
-  pointer-events: none;
-  background: conic-gradient(from var(--spark), transparent 0 240deg, rgb(255 236 190 / 0.5) 320deg, rgb(255 250 232) 352deg, transparent 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: spark-run 4s linear infinite;
-}
-.event-card .cal summary.btn::before {
-  background: conic-gradient(from var(--spark), transparent 0 240deg, rgb(214 176 92 / 0.5) 320deg, rgb(236 198 110) 352deg, transparent 360deg);
-  animation: spark-run 5s linear -2.5s infinite;
-}
-@keyframes spark-run {
-  to {
-    --spark: 360deg;
-  }
-}
-/* two tiny twinkles */
-.event-card .actions .btn::after {
-  content: "\2726";
-  position: absolute;
-  inset-inline-start: 13%;
-  top: 3px;
-  font-family: Georgia, serif;
-  font-size: 11px;
-  line-height: 1;
-  color: rgb(255 240 200);
-  text-shadow: 0 0 6px color-mix(in srgb, var(--glow) 90%, transparent);
-  pointer-events: none;
-  animation: twinkle 2.4s ease-in-out infinite;
-}
-.event-card .cal summary.btn::after {
-  inset-inline-start: auto;
-  inset-inline-end: 13%;
-  top: auto;
-  bottom: 4px;
-  color: #c9a24a;
-  text-shadow: 0 0 5px rgb(246 210 140 / 0.9);
-  animation-delay: -1.2s;
-}
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0.15;
-    scale: 0.6;
-  }
-  50% {
-    opacity: 1;
-    scale: 1.2;
-  }
-}
-/* tapped: the glow blooms from below and the button lifts a touch */
-.event-card .actions .btn:active {
-  scale: 1.03;
-}
-.event-card .btn--solid:active {
-  background:
-    radial-gradient(60% 100% at 50% 130%, color-mix(in srgb, var(--glow) 60%, transparent), transparent),
-    linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, white), var(--accent));
-  box-shadow: 0 0 26px 4px color-mix(in srgb, var(--glow) 45%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.25);
-}
-.event-card .cal summary.btn:active {
-  box-shadow: 0 0 20px 3px rgb(246 210 140 / 0.45);
-}
-
-/* the invitation wording on the same old paper, framed by painted strips */
-.wording.parchment {
-  padding-inline: 44px;
-  border: 0;
-  box-shadow: 0 18px 40px rgb(0 0 0 / 0.45);
-  background:
-    var(--strip) left top / 22px auto repeat-y,
-    var(--strip) right top / 22px auto repeat-y,
-    var(--noise),
-    radial-gradient(110% 80% at 50% 40%, #f4e6c8 0%, #e8d3a8 70%, #d6b986 100%);
-}
-
-/* the doors cover the whole card */
-.event-doors {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  border-radius: inherit;
-  overflow: hidden;
-  perspective: 1100px;
-  pointer-events: none;
-}
-.event-doors__light {
-  /* daylight through the gap between the doors, widening as they part */
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 40%, rgb(255 240 205 / 0.9) 50%, transparent 60%);
-  opacity: 0;
-  transform: scaleX(0.15);
-}
-.event-door {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  transform-style: preserve-3d;
-  transition: transform 1.55s cubic-bezier(0.62, 0.04, 0.24, 1);
-  will-change: transform;
-}
-.event-door--left {
-  left: 0;
-  transform-origin: left center;
-}
-.event-door--right {
-  right: 0;
-  transform-origin: right center;
-}
-.event-door__face {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.event-door__face::before {
-  /* one door picture spread across both leaves */
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 200%;
-  /* natural size, stacked like carved panels down the door: stays sharp on tall cards */
-  background: var(--door) top center / 100% auto repeat-y;
-}
-.event-door--left .event-door__face::before {
-  left: 0;
-}
-.event-door--right .event-door__face::before {
-  right: 0;
-}
-.event-door__face::after {
-  /* carved frame, bevel and edge shading */
-  content: "";
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 0 7px rgb(90 55 15 / 0.35), inset 0 0 0 9px rgb(236 205 130 / 0.6), inset 0 0 34px rgb(0 0 0 / 0.38);
-  background: linear-gradient(90deg, rgb(0 0 0 / 0.2), transparent 16%, transparent 84%, rgb(0 0 0 / 0.28));
-}
-.event-door--left .event-door__face::after {
-  border-right: 3px solid #d9ad52;
-}
-.event-door--right .event-door__face::after {
-  border-left: 3px solid #d9ad52;
-}
-.event-door::before {
-  /* thickness of the door, seen as it swings */
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 14px;
-  background: linear-gradient(90deg, #2e1a0e, #6d4527 50%, #2e1a0e);
-}
-.event-door--left::before {
-  right: 0;
-  transform-origin: right center;
-  transform: rotateY(90deg);
-}
-.event-door--right::before {
-  left: 0;
-  transform-origin: left center;
-  transform: rotateY(-90deg);
-}
-.event-door__shade {
-  position: absolute;
-  inset: 0;
-  background: rgb(20 8 4 / 0.6);
-  opacity: 0;
-  transition: opacity 1.4s ease;
-}
-.event-door__ring {
-  position: absolute;
-  top: 54%;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 3px solid #d8b25a;
-  box-shadow: 0 3px 4px rgb(0 0 0 / 0.5), inset 0 1px 1px rgb(255 255 255 / 0.45);
-}
-.event-door--left .event-door__ring {
-  right: 16px;
-}
-.event-door--right .event-door__ring {
-  left: 16px;
-}
-
-/* before: the scene waits, set back; the panel waits below */
-.event-card.doors-closed .event-scene,
-.event-card.doors-knock .event-scene {
-  transform: scale(0.86);
-}
-.event-card.doors-closed .event-panel,
-.event-card.doors-knock .event-panel {
-  opacity: 0;
-  transform: translateY(46px);
-}
-/* knock knock */
-.event-card.doors-knock .event-door--left {
-  animation: knock-left 0.6s ease-in-out;
-}
-.event-card.doors-knock .event-door--right {
-  animation: knock-right 0.6s ease-in-out;
-}
-@keyframes knock-left {
-  20%,
-  60% {
-    transform: rotateY(-4deg);
-  }
-  40%,
-  80% {
-    transform: rotateY(0deg);
-  }
-}
-@keyframes knock-right {
-  20%,
-  60% {
-    transform: rotateY(4deg);
-  }
-  40%,
-  80% {
-    transform: rotateY(0deg);
-  }
-}
-/* open: doors swing past, light spills through, the scene rushes forward and the text rises */
-.event-card.doors-open .event-door--left {
-  transform: rotateY(-114deg);
-}
-.event-card.doors-open .event-door--right {
-  transform: rotateY(114deg);
-}
-.event-card.doors-open .event-door__shade {
-  opacity: 1;
-}
-.event-card.doors-open .event-doors__light {
-  animation: seam-light 1.7s ease-out forwards;
-}
-.event-card.doors-open .event-doors {
-  animation: doors-away 0.6s ease 1.7s forwards;
-}
-.event-card.doors-open .event-scene {
-  transform: scale(1);
-  transition: transform 1.9s cubic-bezier(0.16, 0.84, 0.24, 1) 0.1s;
-}
-.event-card.doors-open .event-panel {
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.9s ease 0.75s, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.75s;
-}
-@keyframes seam-light {
-  0% {
-    opacity: 0;
-    transform: scaleX(0.12);
-  }
-  25% {
-    opacity: 0.95;
-  }
-  100% {
-    opacity: 0;
-    transform: scaleX(4);
-  }
-}
-@keyframes doors-away {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .event-doors {
-    display: none;
-  }
-  .event-card .actions .btn::before,
-  .event-card .actions .btn::after,
-  .event-card--lights .event-panel::before {
-    animation: none !important;
-  }
-  .event-card .actions .btn::before {
-    display: none;
-  }
-  .event-card .event-scene,
-  .event-card .event-panel {
-    transform: none !important;
-    opacity: 1 !important;
-  }
-}
-
-/* readability: slightly larger small print */
-.details dt {
-  font-size: 0.92rem;
-}
-.details .tz {
-  font-size: 0.95rem;
-}
-.hint {
-  font-size: 1rem;
-}
-.invited-line,
-.opening__invited {
-  font-size: 0.95rem;
-}
-.dateline {
-  font-size: 1.02rem;
-}
-
-/* swaying cut-outs animate on their own layer (no page repaints) */
-.hero__bougain,
-.home__bougain,
-.home__curtain,
-.opening > .curtain,
-.sticker {
-  will-change: transform;
-}
-
-/* very narrow phones (iPhone SE and similar): keep "You are cordially invited" on one line */
-@media (max-width: 360px) {
-  .invited-line {
-    font-size: 0.82rem;
-    letter-spacing: 0.1em;
-  }
 }

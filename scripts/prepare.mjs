@@ -5,7 +5,7 @@
 //       content.js, so any Urdu family name in a link still renders correctly;
 //     - Arabic Bismillah (Amiri): just the Bismillah;
 //     - Urdu display (Gulzar Nastaliq) for names and headings, same character set;
-//     - Latin: Cinzel (engraved capitals), Pinyon Script (names), Lora (body).
+//     - Latin: Cormorant Garamond (display), EB Garamond (body), Jost (labels).
 //  All fonts are SIL Open Font License, self-hosted (no Google requests from guests).
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -52,12 +52,14 @@ const gulzarKb = await subset(
 );
 const bismillahKb = await subset("@fontsource/amiri/files/amiri-arabic-400-normal.woff2", content.bismillah, "bismillah-amiri.woff2");
 for (const [from, to] of [
-  ["@fontsource/cinzel/files/cinzel-latin-600-normal.woff2", "cinzel-600.woff2"],
-  ["@fontsource/cinzel/files/cinzel-latin-700-normal.woff2", "cinzel-700.woff2"],
-  ["@fontsource/pinyon-script/files/pinyon-script-latin-400-normal.woff2", "pinyon-script.woff2"],
-  ["@fontsource/lora/files/lora-latin-400-normal.woff2", "lora-400.woff2"],
-  ["@fontsource/lora/files/lora-latin-400-italic.woff2", "lora-400-italic.woff2"],
-  ["@fontsource/lora/files/lora-latin-600-normal.woff2", "lora-600.woff2"],
+  ["@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2", "cormorant-500.woff2"],
+  ["@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2", "cormorant-600.woff2"],
+  ["@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2", "cormorant-500-italic.woff2"],
+  ["@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2", "ebgaramond-400.woff2"],
+  ["@fontsource/eb-garamond/files/eb-garamond-latin-400-italic.woff2", "ebgaramond-400-italic.woff2"],
+  ["@fontsource/eb-garamond/files/eb-garamond-latin-500-normal.woff2", "ebgaramond-500.woff2"],
+  ["@fontsource/jost/files/jost-latin-400-normal.woff2", "jost-400.woff2"],
+  ["@fontsource/jost/files/jost-latin-500-normal.woff2", "jost-500.woff2"],
 ]) copyFileSync(mod(from), join(out, to));
 
 console.log(`✔ content.js valid · fonts ready (Urdu ${urduKb} KB, Urdu display ${gulzarKb} KB, Bismillah ${bismillahKb} KB). Run "npm run check" to list placeholders.`);

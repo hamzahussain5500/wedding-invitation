@@ -2,7 +2,7 @@
 
 **Stack: Next.js (App Router).** It gives the password check, `.ics` calendar files and per-guest WhatsApp previews their own small server routes on Vercel's free plan, with no separate backend or database.
 
-A bilingual (English / اردو) animated invitation for sharing on WhatsApp. Carved doors in a Mughal arch open onto the invitation. Each guest sees only the events their link allows. There is no RSVP, no database and no photos. All artwork is original SVG.
+A bilingual (English / اردو) invitation for sharing on WhatsApp, designed as one calm scroll: a moonlit cover with the guest's name, the invitation wording, one card per celebration, and a candlelit closing dua. Each guest sees only the events their link allows. There is no RSVP and no database.
 
 ---
 
@@ -24,8 +24,8 @@ Every name, date, time, venue, wording, contact number, link and on-screen label
 
 | To change… | Edit in `content.js` |
 |---|---|
-| Couple names / monogram letters | `couple` |
-| Opening doors, backdrop, header band, section backgrounds | `art` (files in `public/art/`) |
+| Couple names | `couple` |
+| Cover background, moon, arch, flowers, diyas | `art` (files in `public/art/`) |
 | Picture on each event card | `events.*.image` |
 | Event time, venue, map link, dress code, colours | `events.nikkah / baraat / walima` |
 | "Baraat arrival", "Dinner" lines | `events.*.extraTimes` |
@@ -144,7 +144,7 @@ Set `site.url` **before** sending invitations: links, previews and calendar entr
 
 ## 6. WhatsApp preview
 
-Every link shows a card with the title "Dear Khan Family · You're invited", a description, and a 1200×630 image (monogram in a Mughal arch, couple names, "Lahore · January 2027"). The image is **generated automatically at build time** from `content.js` (`src/app/og-image.png/route.tsx`). It is about 96 KB, well under WhatsApp's practical ~300 KB limit.
+Every link shows a card with the title "Dear Khan Family · You are cordially invited", the description "The wedding celebrations of … · Lahore · January 2027", and a 1200×630 image in the invitation's own look: a glowing full moon on maroon velvet inside a fine gold frame, the couple's names in Cormorant italic and the date in spaced capitals. Everything important sits in the centre, so it still reads if WhatsApp crops it to a square. The image is **generated automatically at build time** from `content.js` (`src/app/og-image.png/route.tsx`, moon from `src/og/moon.png`). It is about 145 KB, well under WhatsApp's practical ~300 KB limit.
 
 - **WhatsApp caches previews per URL.** After changing names or the image, test with a URL you haven't shared before (e.g. add `&t=2`), or use the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) → "Scrape Again".
 - `robots.txt` blocks search engines but allows WhatsApp, Facebook, X and Telegram preview fetchers, so previews keep working while the site stays out of search.
@@ -153,7 +153,7 @@ Every link shows a card with the title "Dear Khan Family · You're invited", a d
 
 ## 7. Music
 
-Music **autoplays**: it tries to start as soon as the invitation loads. Phones (and most browsers) block sound until the visitor touches the page, so it then starts at their **first tap anywhere**. A **Pause music** button is always visible, and once paused the music stays paused. Set `site.music.autoplay` to `false` in `content.js` to start music only from the Play button.
+Music **autoplays**: it tries to start as soon as the invitation loads. Phones (and most browsers) block sound until the visitor touches the page, so it then starts at their **first tap anywhere**, usually "Open the invitation" on the cover. A small round music button sits in the bottom corner (a note when paused, moving bars when playing), and once paused the music stays paused. The track is only downloaded when it actually plays. Set `site.music.autoplay` to `false` in `content.js` to start music only from the Play button.
 
 `public/music/placeholder.mp3` is an original tone generated with ffmpeg, a placeholder only. To use real music:
 
@@ -174,30 +174,37 @@ Music **autoplays**: it tries to start as soon as the invitation loads. Phones (
 
 ---
 
-## 9. Artwork, animation and performance (measured)
+## 9. Design, artwork, animation and performance
 
-**Artwork.** The pictures in `public/art/` are crops of the family's mood-board images (`images/`) and of tile art from Wikimedia Commons, compressed to WebP (50–115 KB each). ⚠ This is fine for a private test site. Before sharing publicly, replace any picture whose owner is unknown (Pinterest finds) with licensed or commissioned art: just swap the file or point `art` / `events.*.image` in `content.js` to a new one.
+**Look ("Moonlit Lahore").** Maroon velvet night, ivory paper, champagne gold, with a touch of emerald on the Nikkah card. Fonts (all open-licence and self-hosted): **Cormorant Garamond** for names, headings and the dua; **EB Garamond** for reading text; **Jost** in small spaced capitals for labels and buttons; Gulzar Nastaliq and Noto Nastaliq for Urdu; Amiri for the Bismillah.
 
-**Look ("Mughal Maroon Nights").** Burgundy night, parchment cards, antique gold, olive and rust. Fonts: Cinzel (engraved headings), Pinyon Script (names, greeting, dua), Lora (body), Gulzar Nastaliq (Urdu headings and names), Noto Nastaliq (Urdu body) and Amiri (Bismillah). All are open-licence and self-hosted.
+**The scroll, top to bottom.**
+1. **Cover** (one screen): Bismillah, the full moon inside a carved arch, "Dear {family}", "You are cordially invited", the couple's names in gold, the date, and an "Open the invitation" button that starts the music and glides down. Guests can equally just scroll.
+2. **Invitation wording** on an ivory arch with a fine double gold rule and a jasmine gajra.
+3. **Celebrations**: one arched paper card per event, a painting at the top dissolving into the paper, then date, time, venue, map and calendar.
+4. **Contacts and notes** (shown once filled in), then the **closing**: lit diyas glowing on velvet, the dua and the family's sign-off.
 
-**Animation.**
-- **Opening (three.js):** painted door leaves with gold trim and brass rings, in front of the painted corridor, framed by swaying damask curtains. Petals and gold dust drift, and a tap swings the doors open, parts the curtains and glides the camera through the doorway (under 2 seconds).
-- **Event cards (three.js, one shared renderer):** each card has its own pair of textured doors (marble with inlay, carved red sandstone, gold glass) (with thickness, a satin varnish, brass rings and a brass meeting edge) in a Mughal arch. When the card scrolls into view they knock softly, then swing open on their hinges. A warm lamp behind them lights their inner faces, and the painting, set back in its niche with soft inner and hinge shadows, sharpens from a soft blur. Afterwards the view tilts slightly toward the finger, and the painting ripples gently under it.
-- **Page (GSAP ScrollTrigger + CSS):** sections rise in from a soft blur. The moon and cut-outs drift at different speeds, gota medallions turn as you scroll, bougainvillea and stickers sway, diyas flicker, and the moon glows. Petals and gold dust float behind everything.
-- **Fallback:** everyone first sees an instant CSS version of the same doors. The 3D scene loads in the background and takes over only on capable phones (WebGL2, enough memory, no data-saver). With "reduce motion" on, or `&lite` added to a link, the CSS version stays.
+**Artwork.** Nikkah and Walima use public-domain (CC0) Mughal album pages from the Cleveland Museum of Art; see `images/research/SOURCES.md` for credits. The other pictures in `public/art/` are crops of the family's mood-board images. ⚠ Before sharing publicly, replace any picture whose owner is unknown with licensed or commissioned art: swap the file or point `art` / `events.*.image` in `content.js` to a new one.
 
-**Download sizes.** Pictures are exported at full quality (WebP at quality 84–92, keeping transparency), about 3.5 MB in total. Most load only as you scroll to them, and the first screen needs only the doors, backdrop and curtains. The music track (about 2.8 MB) loads only after tapping Play. The image size limit was relaxed on purpose for this version: sharpness first.
+**Animation.** Everything is calm and nothing blocks the guest: no doors, no overlays, no "skip".
+- The cover rises in over about two seconds (Bismillah, then the arch and moon, then the names), the moon glows softly and the bougainvillea sways.
+- Each section rises gently into place the first time it scrolls into view. On event cards the painting unveils first and the details follow.
+- The diyas' glow breathes; the Walima card has faint fairy lights.
+- With "Reduce motion" turned on, everything is simply in place. Without JavaScript, all content is still visible.
+- There is no three.js or GSAP any more, so the page is light and smooth on mid-range Android phones.
 
-Body text uses the phone's own system font (fast and very legible); body text is 18px (never below 16px).
+**Download sizes.** The first screen needs only the damask, arch, moon and bougainvillea (about 350 KB). Event paintings (150–175 KB each) load lazily as you scroll. The music (about 5 MB) downloads only when it starts playing.
+
+Body text is 18px (never below 16px).
 
 ---
-
 ## 10. Project structure
 
 ```
 content.js                     ← THE file to edit
-public/music/placeholder.mp3   ← replace with licensed music
-public/art/*.webp              ← door, backdrop, header, card and background pictures
+public/music/raga.mp3          ← background music
+public/art/*.webp              ← cover, event and closing pictures
+src/og/moon.png                ← moon used in the WhatsApp preview image
 images/                        ← mood board; images/research/ has sources and shortlists
 scripts/
   prepare.mjs                  validates content + builds subsetted fonts (runs before dev/build)
@@ -211,9 +218,9 @@ src/app/
   og-image.png/route.tsx       1200×630 preview image (built at deploy)
   robots.ts, layout.tsx, page.tsx, not-found.tsx, globals.css, fonts.ts
 src/components/
-  Invitation.tsx, OpeningScreen.tsx, EventCard.tsx, …
-  art/Art.tsx, art/paths.ts    SVG ornaments: arches, jharoka, monogram, dividers
-  three/                       three.js opening scene, page petals layer, device check
+  Invitation.tsx               the whole scroll: cover, wording, events, contacts, closing
+  EventCard.tsx, MusicButton.tsx, LanguageToggle.tsx, GenericNotice.tsx
+  art/Art.tsx, art/paths.ts    SVG ornaments (gold flourish, arches)
   send/SendTool.tsx            sender page UI
 src/lib/
   content.server.ts            the only reader of content.js (server-only)
@@ -222,7 +229,7 @@ src/lib/
 tests/core.test.ts             unit tests
 ```
 
-Free and open-source parts used: Next.js and React (MIT), fonts Noto Nastaliq Urdu, Amiri and Cormorant Garamond (SIL Open Font License, self-hosted and subsetted with `subset-font`), Vitest (MIT). There are no paid services or tracking.
+Free and open-source parts used: Next.js and React (MIT), fonts Cormorant Garamond, EB Garamond, Jost, Gulzar, Noto Nastaliq Urdu and Amiri (SIL Open Font License, self-hosted and subsetted with `subset-font`), Vitest (MIT). There are no paid services or tracking.
 
 ---
 
@@ -252,10 +259,9 @@ Run `npm run check` and `npm test` first, deploy, then run `npm run smoke -- htt
 
 **Language, devices, accessibility**
 - [ ] The English ↔ اردو toggle works everywhere. Urdu is right-to-left, with no clipped or overlapping Nastaliq letters.
-- [ ] Test on an **older Android**, an **iPhone**, and **inside WhatsApp's in-app browser** (tap the link in a chat). The doors open, Skip works, buttons are big enough, and nothing scrolls sideways.
-- [ ] With "Reduce motion" on (iPhone: Settings → Accessibility → Motion), the doors fade instead of swinging.
-- [ ] The 3D opening runs smoothly on a mid-range Android. Adding `&lite` to a link shows the lightweight version, which also works.
-- [ ] Music **never** starts by itself. It plays only after tapping **Play music** and stops with **Pause music**.
+- [ ] Test on an **older Android**, an **iPhone**, and **inside WhatsApp's in-app browser** (tap the link in a chat). The whole cover fits on one screen, sections rise in smoothly as you scroll, buttons are easy to tap, and nothing scrolls sideways.
+- [ ] With "Reduce motion" on (iPhone: Settings → Accessibility → Motion), everything is simply in place with no movement.
+- [ ] Music starts with the first tap (e.g. "Open the invitation"), and the round music button pauses and resumes it.
 
 **Final family check**
 - [ ] A native Urdu speaker has reviewed every `⚠ UR-REVIEW` line.

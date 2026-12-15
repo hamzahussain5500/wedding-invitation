@@ -50,7 +50,7 @@ export const site = {
     src: "/music/raga.mp3",
     // true: the music tries to start as soon as the invitation loads; where the browser
     // blocks sound until the guest touches the screen (most phones), it starts at their first
-    // tap anywhere ("Tap to open", Skip, the language switch…). false: only the Play button.
+    // tap anywhere ("Open the invitation", the language switch…). false: only the Play button.
     autoplay: true,
     credit: "", // e.g. "Music: 'Track name' by Artist (licence)". Leave "" if no credit is needed.
   },
@@ -61,24 +61,13 @@ export const site = {
  *     or pointing to a new one here.
  * ------------------------------------------------------------------------- */
 export const art = {
-  openingBackdrop: "/art/opening.webp", // painted corridor behind the doors
-  doors: "/art/doors.webp", // painted panel split into the two door leaves
-  curtain: "/art/curtain.webp", // damask drape on each side of the opening screen
-  heroBackground: "/art/hero-damask.webp", // maroon damask behind the names
-  archFrame: "/art/arch-frame.webp", // carved arch around the moon and monogram (left half, mirrored)
+  heroBackground: "/art/hero-damask.webp", // maroon damask behind the opening screen
+  archFrame: "/art/arch-frame.webp", // carved arch around the moon (left half, mirrored)
   moon: "/art/moon.webp",
-  bougainvillea: "/art/bougainvillea.webp", // flowers hanging into the corners
+  bougainvillea: "/art/bougainvillea.webp", // flowers hanging into the top corners
   goldLeaf: "/art/gold-leaf.webp", // texture for gold-foil lettering
-  star: "/art/gota-medallion-green.webp", // second gota medallion, turns as you scroll (keep it round & centred)
-  gajra: "/art/gajra.webp", // jasmine & rose garland
-  medallion: "/art/gota-medallion.webp", // gota medallion used as a divider
-  ribbon: "/art/ribbon-floral.webp", // painted border strip under the couple's names (repeats sideways)
-  paperBorder: "/art/ribbon-floral-v.webp", // painted strip down both sides of the invitation wording
-  peacock: "/art/peacock.webp", // peacock in a jharoka, beside the contacts
-  cardDoors: "/art/door-walima.webp", // default card doors (an event can choose its own with `door`)
-  eventsBackground: "/art/carpet.webp", // carpet behind the event cards
-  footerBackground: "/art/tiles.webp", // painted tile arches behind the closing dua
-  diyas: "/art/diyas.webp", // lit diyas in the footer
+  gajra: "/art/gajra.webp", // jasmine & rose garland on the invitation wording
+  diyas: "/art/diyas.webp", // lit diyas above the closing dua
 };
 
 /* ---------------------------------------------------------------------------
@@ -101,7 +90,9 @@ export const bismillah = "بِسْمِ اللّٰهِ الرَّحْمٰنِ ا�
  *  - extraTimes: optional extra lines such as "Baraat arrival" or "Dinner".
  *    A line whose time is "TBD" is simply not shown.
  *  - dressCode: optional. "TBD" or "" hides it.
- *  - image: the painting revealed when the card's doors open (a file in public/art), or null.
+ *  - image: the painting at the top of the card (a file in public/art, ideally 4:5 portrait), or null.
+ *    Nikkah and Walima use public-domain (CC0) Mughal album pages from the Cleveland Museum
+ *    of Art; see images/research/SOURCES.md for credits.
  *  - border: painted strip running down both sides of the card (a file in public/art).
  *  - colour: each event's own palette on the old-paper card:
  *      accent – the event name and buttons (must stay dark enough to read on ivory)
@@ -122,12 +113,10 @@ export const events = {
     extraTimes: [],
     dressCode: "TBD",
     dressColours: [],
-    image: "/art/nikkah.webp",
-    door: "/art/door-nikkah.webp", // white marble with pietra-dura inlay; opens to reveal the picture
-    sticker: "/art/sticker-jasmine.webp", // little cut-out that floats on the card corner (or null)
+    image: "/art/nikkah-calligraphy.webp", // illuminated calligraphy framed by flowers & pairs of birds (Shah Jahan album, c. 1653)
     border: "/art/ribbon-floral-v.webp",
-    // cosy & close family: ivory, mint, tea pink, sea green
-    colour: { accent: "#2F6B5A", paper: "#F6EEDB", tint: "#C4E2D2", wash: "#F0C8C4", glow: "#6EC4A8" },
+    // sacred & intimate: ivory, illuminated gold, deep emerald, rose
+    colour: { accent: "#1E5A48", paper: "#F8F0DE", tint: "#EEDDAE", wash: "#F2D6C8", glow: "#7FC2A6" },
     lights: false,
   },
 
@@ -145,8 +134,6 @@ export const events = {
     dressCode: "TBD", // e.g. { en: "Formal · shades of red welcome", ur: "…" }
     dressColours: [],
     image: "/art/baraat.webp",
-    door: "/art/door-baraat.webp", // carved red Lahori sandstone
-    sticker: "/art/sticker-dholak.webp",
     border: "/art/ribbon-paisley-v.webp",
     // the main celebration, laal-o-sona: cream, henna rose, maroon, antique gold
     colour: { accent: "#7A1F2B", paper: "#F3E2C4", tint: "#E0B193", wash: "#D9A28A", glow: "#EC8468" },
@@ -168,9 +155,7 @@ export const events = {
     // [{ name: { en: "Sage green", ur: "ہلکا سبز" }, hex: "#9CAF88" },
     //  { name: { en: "Dusty rose", ur: "گلابی" }, hex: "#D8A7A7" }]
     dressColours: [],
-    image: "/art/walima.webp",
-    door: "/art/door-walima.webp", // gold embossed glass
-    sticker: "/art/sticker-mithai.webp",
+    image: "/art/walima-feast.webp", // hosts sharing a laid dastarkhwan on a palace terrace (c. 1620)
     border: "/art/ribbon-arch-v-gold.webp",
     // the formal dinner, candle-light champagne: ivory, amber glow, champagne, bronze gold
     colour: { accent: "#85642A", paper: "#FCF5E6", tint: "#FAD38E", wash: "#F5DEB1", glow: "#F6C876" },
@@ -288,9 +273,7 @@ export const footer = {
 export const ui = {
   greeting: { en: "Dear {name}", ur: "محترم {name}" }, // ⚠ UR-REVIEW
   greetingFallback: { en: "Dear Family & Friends", ur: "معزز مہمانانِ گرامی" }, // ⚠ UR-REVIEW
-  tapToOpen: { en: "Tap to open", ur: "کھولنے کے لیے چھوئیں" }, // ⚠ UR-REVIEW
-  openInvitation: { en: "Open invitation", ur: "دعوت نامہ کھولیں" }, // ⚠ UR-REVIEW
-  skip: { en: "Skip", ur: "آگے بڑھیں" }, // ⚠ UR-REVIEW
+  openInvitation: { en: "Open the invitation", ur: "دعوت نامہ کھولیں" }, // ⚠ UR-REVIEW  (button at the bottom of the first screen)
   and: { en: "&", ur: "اور" }, // ⚠ UR-REVIEW  (between the couple's names)
   youAreInvited: { en: "You are cordially invited", ur: "آپ کو دلی طور پر مدعو کیا جاتا ہے" }, // ⚠ UR-REVIEW
   celebrations: { en: "Celebrations", ur: "تقریبات" }, // ⚠ UR-REVIEW
@@ -314,8 +297,8 @@ export const ui = {
   playMusic: { en: "Play music", ur: "موسیقی چلائیں" }, // ⚠ UR-REVIEW
   pauseMusic: { en: "Pause music", ur: "موسیقی روکیں" }, // ⚠ UR-REVIEW
   language: { en: "Language", ur: "زبان" }, // ⚠ UR-REVIEW
-  previewTitle: { en: "{greeting} · You're invited", ur: "{greeting} · دعوت نامہ" }, // ⚠ UR-REVIEW  (WhatsApp preview title)
-  previewDescription: { en: "Wedding of {groom} & {bride} · {dateLine}", ur: "{groom} اور {bride} کی شادی · {dateLine}" }, // ⚠ UR-REVIEW
+  previewTitle: { en: "{greeting} · You are cordially invited", ur: "{greeting} · دعوت نامہ" }, // ⚠ UR-REVIEW  (WhatsApp preview title)
+  previewDescription: { en: "The wedding celebrations of {groom} & {bride} · {dateLine}", ur: "{groom} اور {bride} کی شادی کی تقریبات · {dateLine}" }, // ⚠ UR-REVIEW
   // Shown for the site's home page and for any wrong / mistyped link. Reveals no event details.
   genericTitle: { en: "Wedding invitation", ur: "دعوت نامہ" }, // ⚠ UR-REVIEW
   genericBody: {

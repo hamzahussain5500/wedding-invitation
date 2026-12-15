@@ -4,12 +4,12 @@
 // With site.music.autoplay (content.js) it tries to start as soon as the invitation loads.
 // Browsers (all phones, most desktops) block sound until the visitor has touched the page,
 // so if that first attempt is refused it starts at the visitor's first tap or key press
-// anywhere ("Tap to open", Skip, the language switch…). Taps on this button itself are left
+// anywhere ("Open the invitation", the language switch…). Taps on this button itself are left
 // to the button, so Play / Pause always do what they say, and once the guest pauses, the
 // music never restarts by itself.
 import { useEffect, useRef, useState } from "react";
 
-import { PauseIcon, PlayIcon } from "./icons";
+import { NoteIcon, PlayingIcon } from "./icons";
 
 export const MUSIC_START_EVENT = "invite:music-start";
 const FIRST_TOUCH_EVENTS = ["pointerdown", "pointerup", "touchend", "click", "keydown"] as const;
@@ -89,15 +89,22 @@ export function MusicButton({ src, playLabel, pauseLabel, autoplay = false }: Pr
       <audio
         ref={audio}
         src={src}
-        preload={autoplay ? "auto" : "none"}
+        preload="none" /* 5 MB: fetched only when it actually plays, never on page load */
         loop
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}
       />
-      <button ref={button} type="button" className="music-btn" onClick={toggle} aria-pressed={playing}>
-        {playing ? <PauseIcon /> : <PlayIcon />}
-        <span>{playing ? pauseLabel : playLabel}</span>
+      {/* A small round button: the label is for screen readers and the long-press tooltip. */}
+      <button
+        ref={button}
+        type="button"
+        className={`music-btn${playing ? " is-playing" : ""}`}
+        onClick={toggle}
+        aria-label={playing ? pauseLabel : playLabel}
+        title={playing ? pauseLabel : playLabel}
+      >
+        {playing ? <PlayingIcon /> : <NoteIcon />}
       </button>
     </>
   );
