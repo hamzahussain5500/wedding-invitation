@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import * as content from "../content.js";
 import { validateContent } from "../scripts/lib/validate-content.mjs";
 import { getCalendarEvent, getInvite, parseSide } from "@/lib/content.server";
-import { buildIcs, eventWindow, formatDate, formatTime, googleCalendarUrl, toUtc } from "@/lib/format";
+import { buildIcs, eventWindow, formatDate, formatDateList, formatTime, googleCalendarUrl, toUtc } from "@/lib/format";
 import { sanitizeName } from "@/lib/name";
 import { buildInviteLink, buildShareMessage, whatsappChatUrl, whatsappShareUrl } from "@/lib/share";
 
@@ -19,10 +19,17 @@ describe("dates and times (PKT)", () => {
     expect(formatDate("2027-01-08", words).ur).toBe("جمعہ، 8 جنوری 2027");
   });
   it("formats times in both languages", () => {
-    expect(formatTime("19:30", words)).toEqual({ en: "7:30 pm", ur: "رات 7:30 بجے" });
+    expect(formatTime("19:30", words)).toEqual({ en: "7:30 pm", ur: "شام 7:30 بجے" });
+    expect(formatTime("21:00", words)?.ur).toBe("رات 9 بجے");
+    expect(formatTime("16:00", words)?.ur).toBe("سہ پہر 4 بجے");
     expect(formatTime("12:00", words)?.en).toBe("12:00 pm");
     expect(formatTime("17:00", words)?.ur).toBe("شام 5 بجے");
     expect(formatTime("TBD", words)).toBeNull();
+  });
+  it("lists a guest's own dates in one short line", () => {
+    expect(formatDateList(["2027-01-09", "2027-01-03", "2027-01-08"], words)).toEqual({ en: "3, 8 & 9 January 2027", ur: "3، 8 اور 9 جنوری 2027" });
+    expect(formatDateList(["2027-01-09"], words).en).toBe("9 January 2027");
+    expect(formatDateList(["2026-12-30", "2027-01-02"], words).en).toBe("30 December 2026 & 2 January 2027");
   });
   it("converts PKT to UTC with a fixed +05:00 offset", () => {
     expect(toUtc("2027-01-08", "19:30", "+05:00")?.toISOString()).toBe("2027-01-08T14:30:00.000Z");
@@ -116,6 +123,10 @@ describe("invite levels", () => {
     expect(parseSide("bride")).toBe(content.hosts.bride.enabled ? "bride" : "groom");
     expect(parseSide("anything")).toBe("groom");
   });
+  it("dates each guest's invitation with only their own events", () => {
+    expect(getInvite(codeFor(["nikkah", "baraat", "walima"]), {})!.dates.en).toBe("3, 8 & 9 January 2027");
+    expect(getInvite(codeFor(["walima"]), {})!.dates.en).toBe("9 January 2027");
+  });
   it("hides map and calendar while values are TBD", () => {
     const nikkah = getInvite(codeFor(["nikkah", "baraat", "walima"]), {})!.events[0];
     if (content.events.nikkah.mapUrl === "TBD") expect(nikkah.mapUrl).toBeNull();
@@ -127,9 +138,9 @@ describe("content.js", () => {
   it("has no errors", () => {
     expect(validateContent(content).errors).toEqual([]);
   });
-  it("flags pictures or music that are missing from public/", () => {
-    const { errors } = validateContent(content, { fileExists: (p: string) => !p.includes("nikkah") });
-    expect(errors.some((e: string) => e.includes("events.nikkah.image"))).toBe(true);
+  it("flags music that is missing from public/", () => {
+    const { errors } = validateContent(content, { fileExists: (p: string) => !p.includes("/music/") });
+    expect(errors.some((e: string) => e.includes("site.music.src"))).toBe(true);
     expect(validateContent(content, { fileExists: () => true }).errors).toEqual([]);
   });
   it("catches common mistakes", () => {

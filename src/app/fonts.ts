@@ -1,37 +1,27 @@
 // Self-hosted fonts (copied / subsetted by scripts/prepare.mjs). All SIL Open Font License.
 //
-// The type system, in one sentence: Cormorant Garamond for everything that should feel
-// engraved and ceremonial (names, headings, the dua), EB Garamond for reading, and a quiet
-// tracked Jost for small labels and buttons, the contemporary note.
+// The type system, in one sentence: Bodoni Moda, a refined high-contrast serif, for everything
+// that should feel like fine stationery (names, event names, the big date numerals, the dua),
+// and Jost, a clean geometric sans, for reading text, small spaced capitals and buttons.
 import localFont from "next/font/local";
 
-// Display: names (italic), event names, section titles, the dua.
+// Display: names, event names, numerals, the dua (italic for "son of / daughter of" and the "&").
 export const display = localFont({
   src: [
-    { path: "../fonts/cormorant-500.woff2", weight: "500", style: "normal" },
-    { path: "../fonts/cormorant-600.woff2", weight: "600", style: "normal" },
-    { path: "../fonts/cormorant-500-italic.woff2", weight: "500", style: "italic" },
+    { path: "../fonts/bodoni-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/bodoni-400-italic.woff2", weight: "400", style: "italic" },
   ],
   variable: "--font-display",
   display: "swap",
-  fallback: ["Georgia", "Times New Roman", "serif"],
+  // (no names starting with a digit here, e.g. "Bodoni 72": next/font writes them unquoted,
+  // which makes the whole font-family invalid)
+  fallback: ["Didot", "Georgia", "serif"],
 });
 
-// Body: a classic book face that stays readable for older relatives.
-export const body = localFont({
-  src: [
-    { path: "../fonts/ebgaramond-400.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/ebgaramond-400-italic.woff2", weight: "400", style: "italic" },
-    { path: "../fonts/ebgaramond-500.woff2", weight: "500", style: "normal" },
-  ],
-  variable: "--font-body",
-  display: "swap",
-  fallback: ["Georgia", "serif"],
-});
-
-// Labels and buttons: small, spaced capitals.
+// Reading text, labels and buttons.
 export const sans = localFont({
   src: [
+    { path: "../fonts/jost-300.woff2", weight: "300", style: "normal" },
     { path: "../fonts/jost-400.woff2", weight: "400", style: "normal" },
     { path: "../fonts/jost-500.woff2", weight: "500", style: "normal" },
   ],

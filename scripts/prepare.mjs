@@ -5,7 +5,7 @@
 //       content.js, so any Urdu family name in a link still renders correctly;
 //     - Arabic Bismillah (Amiri): just the Bismillah;
 //     - Urdu display (Gulzar Nastaliq) for names and headings, same character set;
-//     - Latin: Cormorant Garamond (display), EB Garamond (body), Jost (labels).
+//     - Latin: Bodoni Moda (display: names, headings, numerals), Jost (reading text and labels).
 //  All fonts are SIL Open Font License, self-hosted (no Google requests from guests).
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -52,12 +52,9 @@ const gulzarKb = await subset(
 );
 const bismillahKb = await subset("@fontsource/amiri/files/amiri-arabic-400-normal.woff2", content.bismillah, "bismillah-amiri.woff2");
 for (const [from, to] of [
-  ["@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2", "cormorant-500.woff2"],
-  ["@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2", "cormorant-600.woff2"],
-  ["@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2", "cormorant-500-italic.woff2"],
-  ["@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2", "ebgaramond-400.woff2"],
-  ["@fontsource/eb-garamond/files/eb-garamond-latin-400-italic.woff2", "ebgaramond-400-italic.woff2"],
-  ["@fontsource/eb-garamond/files/eb-garamond-latin-500-normal.woff2", "ebgaramond-500.woff2"],
+  ["@fontsource/bodoni-moda/files/bodoni-moda-latin-400-normal.woff2", "bodoni-400.woff2"],
+  ["@fontsource/bodoni-moda/files/bodoni-moda-latin-400-italic.woff2", "bodoni-400-italic.woff2"],
+  ["@fontsource/jost/files/jost-latin-300-normal.woff2", "jost-300.woff2"],
   ["@fontsource/jost/files/jost-latin-400-normal.woff2", "jost-400.woff2"],
   ["@fontsource/jost/files/jost-latin-500-normal.woff2", "jost-500.woff2"],
 ]) copyFileSync(mod(from), join(out, to));

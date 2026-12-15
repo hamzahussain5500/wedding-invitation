@@ -14,9 +14,8 @@
  *    the right time in their calendars.
  *  - Text can be a plain string (same in both languages) or { en: "...", ur: "..." }.
  *  - Placeholders in [square brackets] must be replaced before launch.
- *  - Every line marked  ⚠ UR-REVIEW  is Urdu that a native speaker must check
- *    before launch (search this file for "UR-REVIEW"). Nothing Urdu here has
- *    been reviewed yet.
+ *  - Every line marked  ⚠ UR-REVIEW  is Urdu that a native speaker should check
+ *    before launch (search this file for "UR-REVIEW").
  *  - After any edit run:  npm run check
  *    It explains in plain English if something is wrong or still a placeholder.
  * ============================================================================
@@ -40,44 +39,37 @@ export const site = {
   utcOffset: "+05:00",
 
   city: { en: "Lahore", ur: "لاہور" }, // ⚠ UR-REVIEW
-  dateLine: { en: "Lahore · January 2027", ur: "لاہور · جنوری 2027" }, // ⚠ UR-REVIEW
+  // Used where no guest is known (the link-preview picture, the home page). Each guest's own
+  // invitation shows the exact dates of the events they are invited to instead.
+  dateLine: { en: "January 2027 · Lahore", ur: "جنوری 2027 · لاہور" }, // ⚠ UR-REVIEW
 
-  // Background music. Starts ONLY when a guest taps Play. Set to null to remove
-  // the music button entirely.
+  // Background music. Set to null to remove the music button entirely.
   // Current track: "Indian Classical Raga" by Alex Morgan (supplied by the family).
   // Use only music you are licensed to use. NO commercial film or pop songs.
   music: {
     src: "/music/raga.mp3",
     // true: the music tries to start as soon as the invitation loads; where the browser
     // blocks sound until the guest touches the screen (most phones), it starts at their first
-    // tap anywhere ("Open the invitation", the language switch…). false: only the Play button.
+    // tap anywhere ("View the celebrations", the language switch…). false: only the music button.
     autoplay: true,
     credit: "", // e.g. "Music: 'Track name' by Artist (licence)". Leave "" if no credit is needed.
   },
 };
 
 /* ---------------------------------------------------------------------------
- * 1b. ARTWORK (files in public/art). Swap any picture by replacing the file
- *     or pointing to a new one here.
- * ------------------------------------------------------------------------- */
-export const art = {
-  heroBackground: "/art/hero-damask.webp", // maroon damask behind the opening screen
-  archFrame: "/art/arch-frame.webp", // carved arch around the moon (left half, mirrored)
-  moon: "/art/moon.webp",
-  bougainvillea: "/art/bougainvillea.webp", // flowers hanging into the top corners
-  goldLeaf: "/art/gold-leaf.webp", // texture for gold-foil lettering
-  gajra: "/art/gajra.webp", // jasmine & rose garland on the invitation wording
-  diyas: "/art/diyas.webp", // lit diyas above the closing dua
-};
-
-/* ---------------------------------------------------------------------------
- * 2. THE COUPLE
+ * 2. THE COUPLE AND THEIR PARENTS
+ *  The first screen reads:
+ *    Bilal Majeed
+ *    son of Mr. & Mrs. Amjed Hussain Qureshi
+ *    &
+ *    Mahnoor Tahir
+ *    daughter of Mr. & Mrs. M. Tahir Qureshi
  * ------------------------------------------------------------------------- */
 export const couple = {
-  groom: { en: "[Groom Name]", ur: "[دولہا کا نام]" }, // ⚠ UR-REVIEW
-  bride: { en: "[Bride Name]", ur: "[دلہن کا نام]" }, // ⚠ UR-REVIEW
-  // Initials shown in the monogram (one or two Latin letters each).
-  monogram: { groom: "G", bride: "B" },
+  groom: { en: "Bilal Majeed", ur: "بلال مجید" }, // ⚠ UR-REVIEW
+  bride: { en: "Mahnoor Tahir", ur: "ماہ نور طاہر" }, // ⚠ UR-REVIEW
+  groomParents: { en: "Mr. & Mrs. Amjed Hussain Qureshi", ur: "جناب و بیگم امجد حسین قریشی" }, // ⚠ UR-REVIEW
+  brideParents: { en: "Mr. & Mrs. M. Tahir Qureshi", ur: "جناب و بیگم ایم طاہر قریشی" }, // ⚠ UR-REVIEW (if "M." is Muhammad, write محمد)
 };
 
 // Shown at the top of the invitation in Arabic script.
@@ -87,79 +79,53 @@ export const bismillah = "بِسْمِ اللّٰهِ الرَّحْمٰنِ ا�
  * 3. EVENTS
  *  - time / endTime: "HH:MM" (24-hour, PKT) or "TBD". endTime is optional;
  *    calendars assume 4 hours if it is "TBD".
- *  - extraTimes: optional extra lines such as "Baraat arrival" or "Dinner".
- *    A line whose time is "TBD" is simply not shown.
+ *  - extraTimes: optional extra lines shown under the date, such as
+ *    "Sehra Bandi · 4:00 pm". A line whose time is "TBD" is simply not shown.
+ *  - mapUrl: a Google Maps link. Best is the "Share" link of the exact pin
+ *    (https://maps.app.goo.gl/…).
  *  - dressCode: optional. "TBD" or "" hides it.
- *  - image: the painting at the top of the card (a file in public/art, ideally 4:5 portrait), or null.
- *    Nikkah and Walima use public-domain (CC0) Mughal album pages from the Cleveland Museum
- *    of Art; see images/research/SOURCES.md for credits.
- *  - border: painted strip running down both sides of the card (a file in public/art).
- *  - colour: each event's own palette on the old-paper card:
- *      accent – the event name and buttons (must stay dark enough to read on ivory)
- *      paper  – the card's paper colour
- *      tint   – soft wash just under the painting
- *      wash   – soft wash at the bottom of the card
- *      glow   – the gentle glow around the buttons
- *  - lights: true adds faint twinkling fairy lights behind the event name.
  * ------------------------------------------------------------------------- */
 export const events = {
   nikkah: {
     name: { en: "Nikkah", ur: "نکاح" }, // ⚠ UR-REVIEW
     date: "2027-01-03",
-    time: "TBD",
+    time: "14:00",
     endTime: "TBD",
-    venue: "TBD", // e.g. { en: "Venue name", ur: "مقام کا نام" }
-    mapUrl: "TBD", // Google Maps share link, e.g. https://maps.app.goo.gl/…
+    venue: { en: "53 A, Model Town", ur: "53 اے، ماڈل ٹاؤن" }, // ⚠ UR-REVIEW
+    // A search for the address. Replace with the exact pin's share link if you have one.
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=53%20A%2C%20Model%20Town%2C%20Lahore",
     extraTimes: [],
     dressCode: "TBD",
     dressColours: [],
-    image: "/art/nikkah-calligraphy.webp", // illuminated calligraphy framed by flowers & pairs of birds (Shah Jahan album, c. 1653)
-    border: "/art/ribbon-floral-v.webp",
-    // sacred & intimate: ivory, illuminated gold, deep emerald, rose
-    colour: { accent: "#1E5A48", paper: "#F8F0DE", tint: "#EEDDAE", wash: "#F2D6C8", glow: "#7FC2A6" },
-    lights: false,
   },
 
   baraat: {
     name: { en: "Baraat", ur: "بارات" }, // ⚠ UR-REVIEW
     date: "2027-01-08",
-    time: "TBD",
+    time: "18:00",
     endTime: "TBD",
     venue: { en: "Ajwa Farmhouse", ur: "اجوا فارم ہاؤس" }, // ⚠ UR-REVIEW
     mapUrl: "https://maps.app.goo.gl/ibVZSRdaj3mV3Gfh9?g_st=ac",
     extraTimes: [
-      { label: { en: "Baraat arrival", ur: "بارات کی آمد" }, time: "TBD" }, // ⚠ UR-REVIEW
-      { label: { en: "Dinner", ur: "طعام" }, time: "TBD" }, // ⚠ UR-REVIEW
+      { label: { en: "Sehra Bandi", ur: "سہرا بندی" }, time: "16:00" }, // ⚠ UR-REVIEW
     ],
     dressCode: "TBD", // e.g. { en: "Formal · shades of red welcome", ur: "…" }
     dressColours: [],
-    image: "/art/baraat.webp",
-    border: "/art/ribbon-paisley-v.webp",
-    // the main celebration, laal-o-sona: cream, henna rose, maroon, antique gold
-    colour: { accent: "#7A1F2B", paper: "#F3E2C4", tint: "#E0B193", wash: "#D9A28A", glow: "#EC8468" },
-    lights: false,
   },
 
   walima: {
     name: { en: "Walima", ur: "ولیمہ" }, // ⚠ UR-REVIEW
     date: "2027-01-09",
-    time: "TBD",
+    time: "19:00",
     endTime: "TBD",
     venue: { en: "Grand Pavilion (Garrison Halls)", ur: "گرینڈ پویلین (گیریژن ہالز)" }, // ⚠ UR-REVIEW
     mapUrl: "https://maps.app.goo.gl/qM2SpjReW3NfuJxJ7?g_st=ac",
-    extraTimes: [
-      { label: { en: "Dinner", ur: "طعام" }, time: "TBD" }, // ⚠ UR-REVIEW
-    ],
+    extraTimes: [],
     dressCode: "TBD", // e.g. { en: "Pastels", ur: "ہلکے رنگ" }
     // Optional colour swatches shown under the dress code, e.g.
     // [{ name: { en: "Sage green", ur: "ہلکا سبز" }, hex: "#9CAF88" },
     //  { name: { en: "Dusty rose", ur: "گلابی" }, hex: "#D8A7A7" }]
     dressColours: [],
-    image: "/art/walima-feast.webp", // hosts sharing a laid dastarkhwan on a palace terrace (c. 1620)
-    border: "/art/ribbon-arch-v-gold.webp",
-    // the formal dinner, candle-light champagne: ivory, amber glow, champagne, bronze gold
-    colour: { accent: "#85642A", paper: "#FCF5E6", tint: "#FAD38E", wash: "#F5DEB1", glow: "#F6C876" },
-    lights: true,
   },
 };
 
@@ -187,10 +153,10 @@ export const levels = {
 };
 
 /* ---------------------------------------------------------------------------
- * 5. HOST SIDES (who is inviting)
- *  Chosen by &from=bride in the link. Groom is the default.
- *  Set bride.enabled to false to send everyone to the groom-side wording.
- *  Wording tokens: {groom} and {bride} become the couple's names.
+ * 5. HOST SIDES (who is sending the link)
+ *  Chosen by &from=bride in the link. Groom is the default. The invitation wording
+ *  names both families, so the sides differ only in the sign-off at the end, the
+ *  contact numbers and the WhatsApp message on the "Send invites" page.
  *  contacts[].whatsapp: international number, digits only, e.g. "923001234567".
  *  A contact whose number is "TBD" is not shown. Guests get a WhatsApp button
  *  and a Call button for the same number.
@@ -200,54 +166,26 @@ export const levels = {
 export const hosts = {
   groom: {
     enabled: true,
-    wording: {
-      en: [
-        "With the blessings of Allah Almighty,",
-        "[Groom's father's name] & [Groom's mother's name] request the honour of your presence at the wedding celebrations of their son",
-        "{groom}",
-        "with {bride}, daughter of [Bride's father's name] & [Bride's mother's name].",
-      ],
-      ur: [
-        "اللہ تعالیٰ کے فضل و کرم سے", // ⚠ UR-REVIEW
-        "[دولہا کے والد کا نام] اور [دولہا کی والدہ کا نام] اپنے صاحبزادے", // ⚠ UR-REVIEW
-        "{groom}",
-        "کی شادی خانہ آبادی ہمراہ {bride}، دختر [دلہن کے والد کا نام]، کی تقریبات میں آپ کی شرکت کے متمنی ہیں۔", // ⚠ UR-REVIEW
-      ],
-    },
-    signOff: { en: "With love, the [Groom's family name] family", ur: "دعاگو: [دولہا کا خاندان]" }, // ⚠ UR-REVIEW
+    signOff: { en: "Mr. & Mrs. Amjed Hussain Qureshi and family", ur: "جناب و بیگم امجد حسین قریشی و اہلِ خانہ" }, // ⚠ UR-REVIEW
     contacts: [
       { name: { en: "[Contact 1 name]", ur: "[رابطہ 1]" }, relation: { en: "[e.g. Groom's father]", ur: "[مثلاً دولہا کے والد]" }, whatsapp: "TBD" }, // ⚠ UR-REVIEW
       { name: { en: "[Contact 2 name]", ur: "[رابطہ 2]" }, relation: { en: "[e.g. Groom's brother]", ur: "[مثلاً دولہا کے بھائی]" }, whatsapp: "TBD" }, // ⚠ UR-REVIEW
     ],
     shareMessage: {
-      en: "Assalam-o-Alaikum {name}! You're warmly invited to our son's wedding. Please open your invitation here:",
-      ur: "السلام علیکم {name}! آپ کو ہمارے بیٹے کی شادی میں دل کی گہرائیوں سے مدعو کیا جاتا ہے۔ اپنا دعوت نامہ یہاں کھولیں:", // ⚠ UR-REVIEW
+      en: "Assalam-o-Alaikum {name}! You're warmly invited to the wedding of our son Bilal. Please open your invitation here:",
+      ur: "السلام علیکم {name}! آپ کو ہمارے بیٹے بلال کی شادی میں دل کی گہرائیوں سے مدعو کیا جاتا ہے۔ اپنا دعوت نامہ یہاں کھولیں:", // ⚠ UR-REVIEW
     },
   },
 
   bride: {
-    enabled: false, // switch to true once the wording and contacts below are filled in
-    wording: {
-      en: [
-        "With the blessings of Allah Almighty,",
-        "[Bride's father's name] & [Bride's mother's name] request the honour of your presence at the wedding celebrations of their daughter",
-        "{bride}",
-        "with {groom}, son of [Groom's father's name] & [Groom's mother's name].",
-      ],
-      ur: [
-        "اللہ تعالیٰ کے فضل و کرم سے", // ⚠ UR-REVIEW
-        "[دلہن کے والد کا نام] اور [دلہن کی والدہ کا نام] اپنی صاحبزادی", // ⚠ UR-REVIEW
-        "{bride}",
-        "کی شادی خانہ آبادی ہمراہ {groom}، فرزند [دولہا کے والد کا نام]، کی تقریبات میں آپ کی شرکت کے متمنی ہیں۔", // ⚠ UR-REVIEW
-      ],
-    },
-    signOff: { en: "With love, the [Bride's family name] family", ur: "دعاگو: [دلہن کا خاندان]" }, // ⚠ UR-REVIEW
+    enabled: true, // false sends every &from=bride link to the groom side's sign-off and contacts
+    signOff: { en: "Mr. & Mrs. M. Tahir Qureshi and family", ur: "جناب و بیگم ایم طاہر قریشی و اہلِ خانہ" }, // ⚠ UR-REVIEW
     contacts: [
       { name: { en: "[Contact name]", ur: "[رابطہ]" }, relation: { en: "[e.g. Bride's father]", ur: "[مثلاً دلہن کے والد]" }, whatsapp: "TBD" }, // ⚠ UR-REVIEW
     ],
     shareMessage: {
-      en: "Assalam-o-Alaikum {name}! You're warmly invited to our daughter's wedding. Please open your invitation here:",
-      ur: "السلام علیکم {name}! آپ کو ہماری بیٹی کی شادی میں دل کی گہرائیوں سے مدعو کیا جاتا ہے۔ اپنا دعوت نامہ یہاں کھولیں:", // ⚠ UR-REVIEW
+      en: "Assalam-o-Alaikum {name}! You're warmly invited to the wedding of our daughter Mahnoor. Please open your invitation here:",
+      ur: "السلام علیکم {name}! آپ کو ہماری بیٹی ماہ نور کی شادی میں دل کی گہرائیوں سے مدعو کیا جاتا ہے۔ اپنا دعوت نامہ یہاں کھولیں:", // ⚠ UR-REVIEW
     },
   },
 };
@@ -264,6 +202,7 @@ export const footer = {
     en: "Your presence and prayers mean the world to us.",
     ur: "آپ کی تشریف آوری اور دعائیں ہمارے لیے باعثِ مسرت ہیں۔", // ⚠ UR-REVIEW
   },
+  withLove: { en: "With love and prayers", ur: "دعاگو" }, // ⚠ UR-REVIEW  (shown above the sign-off)
 };
 
 /* ---------------------------------------------------------------------------
@@ -273,14 +212,22 @@ export const footer = {
 export const ui = {
   greeting: { en: "Dear {name}", ur: "محترم {name}" }, // ⚠ UR-REVIEW
   greetingFallback: { en: "Dear Family & Friends", ur: "معزز مہمانانِ گرامی" }, // ⚠ UR-REVIEW
-  openInvitation: { en: "Open the invitation", ur: "دعوت نامہ کھولیں" }, // ⚠ UR-REVIEW  (button at the bottom of the first screen)
+  // The invitation sentence on the first screen, around the couple's names.
+  inviteBefore: {
+    en: "With the blessings of Allah, we request the pleasure of your company at the wedding of",
+    ur: "اللہ تعالیٰ کے فضل و کرم سے", // ⚠ UR-REVIEW
+  },
+  inviteAfter: {
+    en: "",
+    ur: "کی شادی خانہ آبادی کی تقریبات میں آپ کی شرکت ہمارے لیے باعثِ مسرت ہوگی۔", // ⚠ UR-REVIEW
+  },
+  sonOf: { en: "son of", ur: "فرزند" }, // ⚠ UR-REVIEW
+  daughterOf: { en: "daughter of", ur: "دختر" }, // ⚠ UR-REVIEW
   and: { en: "&", ur: "اور" }, // ⚠ UR-REVIEW  (between the couple's names)
+  viewCelebrations: { en: "View the celebrations", ur: "تقریبات دیکھیں" }, // ⚠ UR-REVIEW  (button at the bottom of the first screen)
   youAreInvited: { en: "You are cordially invited", ur: "آپ کو دلی طور پر مدعو کیا جاتا ہے" }, // ⚠ UR-REVIEW
-  celebrations: { en: "Celebrations", ur: "تقریبات" }, // ⚠ UR-REVIEW
-  time: { en: "Time", ur: "وقت" }, // ⚠ UR-REVIEW
-  venue: { en: "Venue", ur: "مقام" }, // ⚠ UR-REVIEW
+  celebrations: { en: "The Celebrations", ur: "تقریبات" }, // ⚠ UR-REVIEW
   dressCode: { en: "Dress code", ur: "لباس" }, // ⚠ UR-REVIEW
-  pakistanTime: { en: "Pakistan time", ur: "پاکستانی وقت" }, // ⚠ UR-REVIEW
   timeTbc: { en: "Time to be confirmed", ur: "وقت کا اعلان جلد کیا جائے گا" }, // ⚠ UR-REVIEW
   venueTbc: { en: "Venue to be confirmed", ur: "مقام کا اعلان جلد کیا جائے گا" }, // ⚠ UR-REVIEW
   openMap: { en: "Open in Google Maps", ur: "گوگل میپس پر دیکھیں" }, // ⚠ UR-REVIEW
@@ -297,8 +244,9 @@ export const ui = {
   playMusic: { en: "Play music", ur: "موسیقی چلائیں" }, // ⚠ UR-REVIEW
   pauseMusic: { en: "Pause music", ur: "موسیقی روکیں" }, // ⚠ UR-REVIEW
   language: { en: "Language", ur: "زبان" }, // ⚠ UR-REVIEW
-  previewTitle: { en: "{greeting} · You are cordially invited", ur: "{greeting} · دعوت نامہ" }, // ⚠ UR-REVIEW  (WhatsApp preview title)
-  previewDescription: { en: "The wedding celebrations of {groom} & {bride} · {dateLine}", ur: "{groom} اور {bride} کی شادی کی تقریبات · {dateLine}" }, // ⚠ UR-REVIEW
+  // WhatsApp link preview: {greeting} = "Dear <name>", {dates} = that guest's own event dates.
+  previewTitle: { en: "{greeting} · You are cordially invited", ur: "{greeting} · دعوت نامہ" }, // ⚠ UR-REVIEW
+  previewDescription: { en: "The wedding of {groom} & {bride} · {dates} · {city}", ur: "{groom} اور {bride} کی شادی · {dates} · {city}" }, // ⚠ UR-REVIEW
   // Shown for the site's home page and for any wrong / mistyped link. Reveals no event details.
   genericTitle: { en: "Wedding invitation", ur: "دعوت نامہ" }, // ⚠ UR-REVIEW
   genericBody: {
@@ -322,10 +270,12 @@ export const calendarWords = {
     { from: 0, word: "رات" }, // ⚠ UR-REVIEW night
     { from: 5, word: "صبح" }, // ⚠ UR-REVIEW morning
     { from: 12, word: "دوپہر" }, // ⚠ UR-REVIEW afternoon
-    { from: 16, word: "شام" }, // ⚠ UR-REVIEW evening
-    { from: 19, word: "رات" }, // ⚠ UR-REVIEW night
+    { from: 15, word: "سہ پہر" }, // ⚠ UR-REVIEW late afternoon
+    { from: 17, word: "شام" }, // ⚠ UR-REVIEW evening
+    { from: 20, word: "رات" }, // ⚠ UR-REVIEW night
   ],
   urduOClock: "بجے", // ⚠ UR-REVIEW
   enAm: "am",
   enPm: "pm",
+  and: { en: "&", ur: "اور" }, // ⚠ UR-REVIEW  (in date lists: "3, 8 & 9 January")
 };

@@ -1,31 +1,37 @@
 /* ==========================================================================
-   "Moonlit Lahore": maroon velvet night, ivory paper, antique gold, a touch of emerald.
+   "Emerald & Ivory": modern stationery. Deep emerald for the cover and the closing,
+   warm ivory paper for the celebrations, fine champagne hairlines, and type doing the work.
+   No pictures, no period ornament: one small diamond on a hairline is the only motif.
    Mobile-first (designed at 360–430px wide, checked up to desktop).
-   Type: Cormorant Garamond (display & names), EB Garamond (reading), Jost (small labels),
+   Type: Bodoni Moda (names, headings, numerals), Jost (reading text, labels, buttons),
          Gulzar (Urdu display), Noto Nastaliq (Urdu body), Amiri (Bismillah).
    Motion: one calm scroll. Sections rise into view; nothing blocks the guest.
    ========================================================================== */
 
 :root {
-  --night: #2a0a0e;
-  --night-deep: #1a0508;
-  --maroon: #6b1e23;
-  --burgundy: #6b1e23; /* used by the sender page */
-  --cream: #f6ecd6;
-  --ivory: #fbf6ea;
-  --parchment: #f2e4c4;
-  --gold: #c9a24a;
-  --gold-soft: #e6cc8e;
-  --gold-ink: #7a5a16;
-  --ink: #2b1a14;
-  --ink-soft: #5e4a38;
-  --line: #d9bf86;
+  --emerald-deep: #0f261f;
+  --emerald-night: #14302a;
+  --emerald: #1d4038;
+  --emerald-soft: #2a5449;
+  --paper: #f3eee5;
+  --card: #fcfaf6;
+  --ivory: #f5f0e6;
+  --champagne: #dcc79f;
+  --gold: #b39260;
+  --gold-ink: #85653a;
+  --ink: #1d2b27;
+  --ink-soft: #57625e;
+  --line: rgb(179 146 96 / 0.42);
+  --line-dark: rgb(220 199 159 / 0.34);
+  /* used by the sender page */
+  --burgundy: #1d4038;
+  --cream: #f3eee5;
   --wa: #0d6b5c;
-  --radius: 18px;
+  --radius: 14px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --serif: var(--font-display), "Cormorant Garamond", Georgia, serif;
-  --text: var(--font-body), "EB Garamond", Georgia, "Times New Roman", serif;
+  --serif: var(--font-display), "Bodoni Moda", Didot, Georgia, serif;
   --sans: var(--font-sans), "Jost", "Helvetica Neue", Arial, sans-serif;
+  --text: var(--sans);
   --font-ur: var(--font-urdu), "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
   --font-ur-display: var(--font-urdu-display), var(--font-urdu), "Noto Nastaliq Urdu", serif;
   color-scheme: only light;
@@ -41,17 +47,18 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   overflow-x: hidden;
-  background: var(--night);
+  background: var(--emerald-night);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
-  font-family: var(--text);
-  font-size: 18px; /* never below 16px for reading text */
-  line-height: 1.65;
+  font-family: var(--sans);
+  font-size: 17px; /* never below 16px for reading text */
+  font-weight: 400;
+  line-height: 1.6;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
   -webkit-font-smoothing: antialiased;
@@ -72,7 +79,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold-soft);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
@@ -88,24 +95,19 @@ button {
   border: 0;
 }
 
-/* ---------- Typography ---------- */
-.display {
-  font-family: var(--serif);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-/* Urdu: Nastaliq needs generous line height and must never be clipped: no fixed heights,
+/* ---------- Urdu ---------- */
+/* Nastaliq needs generous line height and must never be clipped: no fixed heights,
    no overflow:hidden on text, no letter-spacing or capitals (they break joining). */
 :lang(ur) {
   font-family: var(--font-ur);
   font-style: normal !important;
+  font-weight: 400 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
   word-spacing: 0.05em;
 }
 .inv:lang(ur) {
-  line-height: 2.25;
+  line-height: 2.2;
 }
 .name-ur {
   font-family: var(--font-ur-display);
@@ -117,45 +119,49 @@ button {
   font-style: italic !important;
 }
 
-/* gold-foil lettering: a slow sheen across a gold gradient + gold-leaf texture, clipped to the text */
-.gold-text {
-  /* champagne gold rather than yellow: soft highlights, muted shadows */
-  background-image: linear-gradient(100deg, #c7a466 0%, #f6e6bd 24%, #cfab6a 42%, #fbefcc 56%, #c29d5c 74%, #f1ddae 100%), var(--gold-leaf, none);
-  background-size: 260% 100%, cover;
-  background-blend-mode: soft-light;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.45));
+/* ---------- The ornament: a hairline with a small diamond ---------- */
+.rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 128px;
+  margin: 0 auto;
+  color: var(--gold);
 }
-.gold-text:lang(ur) {
-  padding-block: 0.35em; /* the text clip only paints inside the box: room for tall Nastaliq */
+.rule::before,
+.rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to left, currentColor, transparent);
 }
-@keyframes foil {
-  from {
-    background-position: 0% 50%, center;
-  }
-  to {
-    background-position: 100% 50%, center;
-  }
+.rule::after {
+  background: linear-gradient(to right, currentColor, transparent);
+}
+.rule i {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
 }
 
 /* ---------- Floating controls: small, quiet, out of the way ---------- */
 .lang-toggle {
   position: fixed;
-  top: max(12px, env(safe-area-inset-top));
-  right: 12px;
+  top: max(20px, env(safe-area-inset-top));
+  right: 20px;
   z-index: 60;
   display: flex;
   align-items: center;
-  height: 32px;
-  padding: 0 3px;
-  border: 1px solid rgb(230 204 142 / 0.3);
+  height: 30px;
+  padding: 0 2px;
+  border: 1px solid var(--line-dark);
   border-radius: 999px;
-  background: rgb(24 6 9 / 0.5);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background: rgb(20 48 42 / 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   direction: ltr;
 }
 .lang-toggle button {
@@ -164,9 +170,9 @@ button {
   padding: 0 10px;
   border: 0;
   background: none;
-  color: rgb(246 236 214 / 0.55);
+  color: rgb(245 240 230 / 0.55);
   font-family: var(--sans);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   line-height: 1;
@@ -175,11 +181,11 @@ button {
 }
 .lang-toggle button[lang="ur"] {
   font-family: var(--font-ur);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   padding-bottom: 4px;
 }
 .lang-toggle button[aria-pressed="true"] {
-  color: var(--gold-soft);
+  color: var(--champagne);
 }
 .lang-toggle button::after {
   /* a comfortable tap area around the small label */
@@ -189,31 +195,31 @@ button {
 }
 .lang-toggle__sep {
   width: 1px;
-  height: 12px;
-  background: rgb(230 204 142 / 0.35);
+  height: 11px;
+  background: var(--line-dark);
 }
 
 .music-btn {
   position: fixed;
-  right: 14px;
-  bottom: max(14px, env(safe-area-inset-bottom));
+  right: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
   z-index: 60;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   padding: 0;
-  border: 1px solid rgb(230 204 142 / 0.35);
+  border: 1px solid var(--line-dark);
   border-radius: 50%;
-  background: rgb(24 6 9 / 0.55);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: var(--gold-soft);
+  background: rgb(20 48 42 / 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--champagne);
   cursor: pointer;
 }
 .music-btn svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
 }
 .eq rect {
   transform-box: fill-box;
@@ -235,30 +241,21 @@ button {
   }
 }
 
-/* ---------- The invitation page ---------- */
+/* ---------- The invitation ---------- */
 .inv {
   min-height: 100vh;
-  background:
-    radial-gradient(90% 40% at 50% 38%, rgb(107 30 35 / 0.45), transparent 75%),
-    radial-gradient(90% 30% at 50% 78%, rgb(107 30 35 / 0.35), transparent 75%),
-    var(--night);
-  color: var(--cream);
-}
-.page {
-  position: relative;
-  max-width: 34rem;
-  margin: 0 auto;
-  padding: 0 18px;
+  background: var(--paper);
 }
 
-/* ---------- Cover: the first screen ---------- */
+/* ---------- Cover: the complete invitation on one screen, on deep emerald ---------- */
 .cover,
-.home {
+.home,
+.closing {
   background:
-    radial-gradient(70% 40% at 50% 28%, rgb(255 214 150 / 0.1), transparent 70%),
-    linear-gradient(180deg, rgb(26 6 9 / 0.38) 0%, rgb(26 6 9 / 0.55) 62%, var(--night) 100%),
-    var(--bg) center top / cover no-repeat,
-    var(--night);
+    radial-gradient(120% 60% at 50% 0%, rgb(54 102 88 / 0.5) 0%, transparent 70%),
+    radial-gradient(100% 50% at 50% 100%, rgb(5 20 16 / 0.55) 0%, transparent 80%),
+    var(--emerald-night);
+  color: var(--ivory);
 }
 .cover {
   position: relative;
@@ -267,633 +264,474 @@ button {
   align-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: max(52px, calc(env(safe-area-inset-top) + 42px)) 20px max(18px, env(safe-area-inset-bottom));
-  overflow: hidden;
+  padding: 76px 30px max(40px, calc(env(safe-area-inset-bottom) + 28px));
   text-align: center;
-  color: var(--cream);
+}
+/* a fine double hairline frame, like the edge of a printed card */
+.cover__frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--line-dark);
+  pointer-events: none;
+}
+.cover__frame::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgb(220 199 159 / 0.14);
 }
 .cover__inner {
   position: relative;
-  z-index: 1;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   width: min(100%, 30rem);
+  margin-block: auto;
 }
-.cover__bougain {
-  position: absolute;
-  top: 0;
-  z-index: 0;
-  width: clamp(92px, 25vw, 210px);
-  opacity: 0.9;
-  pointer-events: none;
-  transform-origin: top center;
-}
-.cover__bougain--start {
-  left: -3%;
-  scale: -1 1;
-}
-.cover__bougain--end {
-  right: -3%;
-}
+
 .bismillah {
-  margin: 0;
-  font-family: var(--font-bismillah), "Amiri", "Noto Naskh Arabic", serif;
-  font-size: clamp(1.3rem, 6vw, 1.6rem);
-  line-height: 1.9;
-  color: var(--gold-soft);
-  text-shadow: 0 2px 10px rgb(0 0 0 / 0.55);
-  direction: rtl;
-  letter-spacing: 0;
+  margin: 0 0 26px;
+  font-family: var(--font-bismillah), "Amiri", serif;
+  font-size: 1.3rem;
+  line-height: 1.8;
+  color: var(--champagne);
 }
-
-/* the carved arch, cropped to its upper part so the text sits close beneath it */
-.cover__arch {
-  position: relative;
-  height: min(33vh, 310px);
-  height: min(33svh, 310px);
-  aspect-ratio: 718 / 740;
-  margin: 2px auto 0;
-}
-.cover__arch::before {
-  /* moonlight spilling around the moon */
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 6%;
-  width: 110%;
-  aspect-ratio: 1;
-  translate: -50% 0;
-  background: radial-gradient(circle, rgb(255 224 165 / 0.32) 0%, rgb(255 210 140 / 0.12) 40%, transparent 66%);
-  animation: moonglow 7s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-.cover__moon {
-  position: absolute;
-  left: 49%;
-  top: 27%;
-  width: 56%;
-  translate: -50% 0;
-}
-.cover__frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  /* feather every edge so the carved stone melts into the velvet (no visible rectangle) */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 52%, transparent 96%), linear-gradient(to right, transparent 0%, #000 24%, #000 76%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 52%, transparent 96%), linear-gradient(to right, transparent 0%, #000 24%, #000 76%, transparent 100%);
-  mask-composite: intersect;
-}
-@keyframes moonglow {
-  from {
-    opacity: 0.7;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 .cover__greeting {
-  margin: 4px 0 0;
-  max-width: 22ch;
+  margin: 0 0 8px;
   font-family: var(--serif);
   font-style: italic;
-  font-weight: 500;
-  font-size: clamp(1.55rem, 6.6vw, 2.1rem);
-  line-height: 1.2;
-  color: #f4e6c6;
-  text-shadow: 0 2px 12px rgb(0 0 0 / 0.5);
+  font-size: 1.32rem;
+  line-height: 1.4;
+  color: var(--ivory);
   text-wrap: balance;
 }
 .cover__greeting:lang(ur) {
-  font-family: var(--font-ur-display);
-  font-size: clamp(1.45rem, 6.2vw, 1.9rem);
+  font-family: var(--font-ur);
+  font-size: 1.2rem;
   line-height: 2.1;
 }
-.cover__invited {
-  margin: 14px 0 0;
-  padding-inline-start: 0.34em; /* balances the letter-spacing after the last letter */
+.cover__lead {
+  max-width: 21rem;
+  margin: 0 auto 30px;
+  font-weight: 300;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: rgb(245 240 230 / 0.78);
+  text-wrap: balance;
+}
+.cover__lead:lang(ur) {
+  margin-bottom: 18px;
+  font-size: 1.05rem;
+  line-height: 2.1;
+}
+.cover__lead--after {
+  margin: 22px auto 0;
+}
+
+.couple {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-weight: 400;
+}
+.couple__person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.couple__name {
+  font-family: var(--serif);
+  font-size: clamp(2.3rem, 11vw, 3.3rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--ivory);
+  text-wrap: balance;
+}
+.couple__name:lang(ur) {
+  font-family: var(--font-ur-display);
+  font-size: clamp(2.2rem, 10vw, 3rem);
+  line-height: 1.9;
+}
+.couple__parents {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: var(--champagne);
+  text-wrap: balance;
+}
+.couple__parents:lang(ur) {
+  font-family: var(--font-ur);
+  font-size: 1rem;
+  line-height: 2;
+}
+.couple__and {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--gold);
+}
+.couple__and:lang(ur) {
+  font-family: var(--font-ur-display);
+  font-size: 1.5rem;
+  line-height: 1.8;
+}
+
+.cover__rule {
+  margin: 34px auto 16px;
+  color: var(--champagne);
+}
+.cover__when {
+  margin: 0;
+  padding-inline-start: 0.24em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  line-height: 1.8;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+.cover__when:lang(ur) {
+  font-size: 1rem;
+  line-height: 2;
+}
+.dot {
+  margin-inline: 0.55em;
+  opacity: 0.7;
+}
+
+/* "View the celebrations": a fine outlined button with a slowly nudging chevron */
+.cover__next {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  margin-top: 40px;
+  padding: 0 20px 0 24px;
+  border: 1px solid rgb(220 199 159 / 0.55);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--champagne);
   font-family: var(--sans);
   font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold-soft);
-}
-.cover__invited:lang(ur) {
-  font-family: var(--font-ur);
-  font-size: 1rem;
-  padding: 0;
-}
-.names {
-  display: grid;
-  margin: 2px 0 4px;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(2.6rem, 12vw, 3.8rem);
-  line-height: 1.04;
-  padding-inline: 0.12em; /* italic overhang stays inside the gold clip */
-}
-.names .amp {
-  font-size: 0.58em;
-  line-height: 1.3;
-}
-.names:lang(ur) {
-  font-family: var(--font-ur-display);
-  font-size: clamp(2.1rem, 9vw, 2.9rem);
-  line-height: 1.85;
-}
-.names:lang(ur) .amp {
-  font-size: 0.6em;
-}
-.cover__date {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 8px 0 0;
-  font-family: var(--sans);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: #ecdfc2;
-}
-.cover__date::before,
-.cover__date::after {
-  content: "";
-  width: 26px;
-  height: 1px;
-  background: rgb(230 204 142 / 0.6);
-}
-.cover__date:lang(ur) {
-  font-size: 1rem;
-}
-
-/* "Open the invitation": a quiet outlined pill with a slowly nudging chevron */
-.cover__open {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  margin-top: 18px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--gold-soft);
   cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
 }
-.cover__open span {
-  padding: 12px 26px 12px calc(26px + 0.28em);
-  border: 1px solid rgb(230 204 142 / 0.55);
-  border-radius: 999px;
-  background: rgb(20 5 8 / 0.35);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  font-family: var(--sans);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+.cover__next:hover {
+  background: rgb(220 199 159 / 0.1);
 }
-.cover__open span:lang(ur) {
-  padding: 4px 24px 8px;
+.cover__next:lang(ur) {
   font-family: var(--font-ur);
-  font-size: 1rem;
+  font-size: 0.95rem;
+  padding-block: 2px 6px;
 }
-.cover__open:hover span,
-.cover__open:focus-visible span {
-  background: rgb(230 204 142 / 0.16);
-  border-color: var(--gold-soft);
-}
-.cover__open svg {
-  width: 22px;
-  height: 22px;
-  opacity: 0.8;
+.cover__next svg {
+  width: 15px;
+  height: 15px;
   animation: nudge 2.6s ease-in-out infinite;
 }
 @keyframes nudge {
   0%,
+  60%,
   100% {
     transform: translateY(0);
   }
-  50% {
-    transform: translateY(5px);
+  30% {
+    transform: translateY(3px);
   }
 }
 
-/* The cover's opening sequence: a slow, staggered rise (about 2 s, never blocks scrolling) */
-.cover .bismillah,
-.cover__arch,
-.cover__greeting,
-.cover__invited,
-.cover__date,
-.cover__open {
-  animation: rise 1.3s var(--ease) both;
+/* The cover's opening: a calm, staggered fade (about 1.6 s; never blocks scrolling) */
+.cover__inner > *,
+.cover__next {
+  animation: arrive 1.1s var(--ease) both;
 }
-.cover .bismillah {
-  animation-delay: 0.1s;
+.cover__inner > :nth-child(1) {
+  animation-delay: 0.05s;
 }
-.cover .cover__arch {
-  animation-name: arch-in;
-  animation-duration: 1.8s;
+.cover__inner > :nth-child(2) {
   animation-delay: 0.2s;
 }
-.cover__greeting {
-  animation-delay: 0.6s;
+.cover__inner > :nth-child(3) {
+  animation-delay: 0.32s;
 }
-.cover__invited {
-  animation-delay: 0.78s;
+.cover__inner > :nth-child(4) {
+  animation-delay: 0.48s;
 }
-.cover .names {
-  animation:
-    rise 1.3s var(--ease) 0.92s both,
-    foil 9s ease-in-out 2.2s 2 alternate;
+.cover__inner > :nth-child(n + 5) {
+  animation-delay: 0.7s;
 }
-.cover__date {
-  animation-delay: 1.12s;
+.cover__next {
+  animation-delay: 0.95s;
 }
-.cover__open {
-  animation-delay: 1.5s;
-}
-.cover__bougain {
-  animation:
-    bougain-in 2s ease 0.2s both,
-    sway 8s ease-in-out 2.2s infinite;
-}
-.cover__bougain--end {
-  animation-delay: 0.35s, 6s;
-}
-@keyframes rise {
+@keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@keyframes arch-in {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes bougain-in {
-  from {
-    opacity: 0;
-    translate: 0 -24px;
-  }
-  to {
-    opacity: 0.9;
-    translate: 0 0;
-  }
-}
-@keyframes sway {
-  0%,
-  100% {
-    rotate: -1.4deg;
-  }
-  50% {
-    rotate: 1.4deg;
   }
 }
 
 /* ---------- Scroll reveals (set up by Invitation.tsx; content is visible without JS) ---------- */
-.js-reveal [data-reveal] {
+[data-reveal] {
   transition:
-    opacity 1.1s var(--ease),
-    transform 1.2s var(--ease);
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
 }
 .js-reveal [data-reveal]:not([data-shown]) {
-  opacity: 0;
-  transform: translateY(28px);
-}
-
-/* ---------- Invitation wording on ivory, under a gold-ruled arch ---------- */
-.wording {
-  position: relative;
-  margin: 30px 0 0;
-  padding: 54px 30px 46px;
-  text-align: center;
-  color: var(--ink);
-  scroll-margin-top: 24px;
-  border-radius: 999px 999px var(--radius) var(--radius) / 150px 150px var(--radius) var(--radius);
-  background: radial-gradient(120% 70% at 50% 0%, #fffdf7 0%, var(--ivory) 45%, #f0e4ca 100%);
-  box-shadow:
-    inset 0 0 0 7px var(--ivory),
-    inset 0 0 0 8px rgb(201 162 74 / 0.75),
-    inset 0 0 0 11px var(--ivory),
-    inset 0 0 0 11.6px rgb(201 162 74 / 0.45),
-    0 30px 60px rgb(0 0 0 / 0.45);
-}
-.wording__flourish {
-  display: block;
-  width: 150px;
-  margin: 0 auto 14px;
-  color: var(--gold);
-}
-.wording p {
-  margin: 0.5em 0;
-  font-size: 1.1rem;
-  line-height: 1.7;
-  color: var(--ink-soft);
-}
-.wording p:first-of-type {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 1.35rem;
-  color: var(--gold-ink);
-}
-.wording p.wname {
-  margin: 0.25em 0;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 2.35rem;
-  line-height: 1.15;
-  color: var(--maroon);
-}
-.wording p:lang(ur) {
-  font-family: var(--font-ur);
-  font-size: 1.1rem;
-  line-height: 2.3;
-}
-.wording p.wname:lang(ur) {
-  font-family: var(--font-ur-display);
-  font-size: 1.9rem;
-  line-height: 2.2;
-}
-.wording__gajra {
-  position: absolute;
-  right: -16px;
-  bottom: -40px;
-  width: 108px;
-  filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.35));
-  pointer-events: none;
-}
-[dir="rtl"] .wording__gajra {
-  right: auto;
-  left: -16px;
-  scale: -1 1;
-}
-
-/* ---------- Section headings ---------- */
-.section-head {
-  margin: 84px 0 30px;
-  text-align: center;
-}
-.section-title {
-  margin: 0;
-  padding-inline-start: 0.2em;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: clamp(1.55rem, 7vw, 2.05rem);
-  letter-spacing: 0.2em;
-  line-height: 1.3;
-  text-transform: uppercase;
-}
-.section-title--small {
-  font-size: clamp(1.15rem, 5vw, 1.4rem);
-  letter-spacing: 0.16em;
-}
-.section-title:lang(ur) {
-  font-family: var(--font-ur-display);
-  font-weight: 400;
-  font-size: 2rem;
-  line-height: 2.2;
-  padding: 0;
-}
-.section-head__flourish {
-  display: block;
-  width: 170px;
-  margin: 10px auto 0;
-  color: var(--gold);
-}
-
-/* ---------- Event cards: a painting dissolving into old paper, a palette per event ---------- */
-/* Each card sets --accent, --paper, --tint, --wash, --glow and --strip from content.js. */
-.events__list {
-  display: grid;
-  gap: 48px;
-}
-.event-card {
-  --accent: var(--maroon);
-  --paper-2: color-mix(in srgb, var(--paper) 90%, #a8864a);
-  --edge: color-mix(in srgb, var(--paper) 74%, #a8864a);
-  position: relative;
-  text-align: center;
-  color: var(--ink);
-  border-radius: 999px 999px var(--radius) var(--radius) / 170px 170px var(--radius) var(--radius);
-  background: var(--edge);
-  box-shadow: 0 0 0 1px rgb(201 162 74 / 0.55), 0 26px 50px rgb(0 0 0 / 0.45);
-}
-.event-scene {
-  position: relative;
-  padding: 0 28px;
-  border-radius: inherit;
-  overflow: hidden;
-  background:
-    var(--strip) left top / 22px auto repeat-y,
-    var(--strip) right top / 22px auto repeat-y,
-    radial-gradient(100% 30% at 50% 60%, color-mix(in srgb, var(--tint) 45%, transparent) 0%, transparent 100%),
-    radial-gradient(110% 32% at 50% 96%, color-mix(in srgb, var(--wash) 45%, transparent) 0%, transparent 100%),
-    radial-gradient(110% 80% at 50% 45%, var(--paper) 0%, var(--paper-2) 72%, var(--edge) 100%);
-}
-.event-art {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  margin: 0;
-  overflow: hidden;
-}
-.event-art img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* printed into the paper: warm, and dissolving into it below */
-  mix-blend-mode: multiply;
-  filter: saturate(0.92) sepia(0.06);
-  -webkit-mask-image: linear-gradient(180deg, #000 66%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 66%, transparent 100%);
-}
-.event-panel {
-  position: relative;
-  margin-top: -8%;
-  padding: 0 4px 34px;
-}
-/* as the card arrives: the painting unveils, then the details rise after it */
-.js-reveal .event-art img {
-  transition:
-    opacity 1.6s ease 0.1s,
-    transform 2.6s var(--ease) 0.1s;
-}
-.js-reveal .event-panel {
-  transition:
-    opacity 1s ease 0.5s,
-    transform 1.2s var(--ease) 0.5s;
-}
-.js-reveal .event-card:not([data-shown]) .event-art img {
-  opacity: 0;
-  transform: scale(1.08);
-}
-.js-reveal .event-card:not([data-shown]) .event-panel {
   opacity: 0;
   transform: translateY(18px);
 }
 
-.event-name {
-  margin: 0;
-  padding-inline-start: 0.16em;
+/* ---------- The celebrations, on ivory paper ---------- */
+.page {
+  position: relative;
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 84px 18px 8px;
+}
+.section-head {
+  margin-bottom: 34px;
+  text-align: center;
+}
+.section-title {
+  margin: 0 0 16px;
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: clamp(2rem, 9vw, 2.4rem);
-  letter-spacing: 0.16em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.event-name:lang(ur) {
-  font-family: var(--font-ur-display);
   font-weight: 400;
-  font-size: 2.2rem;
-  line-height: 2.1;
-  padding: 0;
-}
-.event-date {
-  margin: 2px 0 20px;
-  font-style: italic;
-  font-size: 1.15rem;
+  font-size: clamp(2rem, 9vw, 2.4rem);
+  line-height: 1.15;
   color: var(--ink);
 }
-.event-date:lang(ur) {
-  font-size: 1.1rem;
+.section-title:lang(ur) {
+  font-family: var(--font-ur-display);
+  font-size: 2rem;
+  line-height: 2;
 }
-.details {
+.section-title--small {
+  font-size: 1.7rem;
+}
+
+.events__list {
   display: grid;
-  gap: 16px;
-  max-width: 22rem;
-  margin: 0 auto;
-  padding: 20px 0 0;
-  border-top: 1px solid rgb(138 106 42 / 0.28);
+  gap: 22px;
 }
-.details dt {
-  padding-inline-start: 0.3em;
+
+/* One event: an ivory insert card with a fine double rule */
+.event,
+.note,
+.contact {
+  position: relative;
+  padding: 44px 26px 34px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  text-align: center;
+  box-shadow:
+    inset 0 0 0 6px var(--card),
+    inset 0 0 0 7px rgb(179 146 96 / 0.2),
+    0 26px 50px -34px rgb(20 48 42 / 0.5);
+}
+
+.event__name {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 10.5vw, 2.7rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+.event__name:lang(ur) {
+  font-family: var(--font-ur-display);
+  font-size: 2.3rem;
+  line-height: 1.8;
+}
+.event__alt {
+  margin: 4px 0 0;
+  font-family: var(--font-ur-display);
+  font-size: 1.2rem;
+  line-height: 1.9;
+  color: var(--gold-ink);
+}
+.event__alt:lang(en) {
+  margin-top: 8px;
+  padding-inline-start: 0.26em;
   font-family: var(--sans);
   font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.26em;
+  line-height: 1.6;
   text-transform: uppercase;
-  color: #8a6a2a;
 }
-.details dt:lang(ur) {
-  font-family: var(--font-ur);
-  font-size: 0.95rem;
-  padding: 0;
+
+/* the stationery date block: WEEKDAY | MONTH · DAY · YEAR | TIME */
+.when {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin: 26px 0 0;
 }
-.details dd {
-  margin: 4px 0 0;
-  font-size: 1.15rem;
-  line-height: 1.45;
+.when__side {
+  padding: 11px 2px 10px;
+  border-block: 1px solid var(--line);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
   color: var(--ink);
 }
-.details dd:lang(ur) {
+.when__side:lang(ur) {
+  padding-block: 6px;
+  font-size: 0.98rem;
+  line-height: 2;
+}
+.when__mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 18px;
+}
+.when__month,
+.when__year {
+  padding-inline-start: 0.24em;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.when__month:lang(ur) {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.when__day {
+  margin: 6px 0 5px;
+  font-family: var(--serif);
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--ink);
+}
+.event__date {
+  margin: 20px 0 0;
+  font-weight: 500;
+}
+
+/* extra timings, e.g. "Sehra Bandi ◆ 4:00 pm" */
+.event__extra {
+  display: grid;
+  gap: 4px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.event__extra li {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  color: var(--ink-soft);
+}
+.event__extra li:lang(ur) {
+  font-family: var(--font-ur);
+  font-size: 1rem;
+}
+.event__extra-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.venue {
+  margin-top: 24px;
+}
+.venue__name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.32rem;
+  line-height: 1.3;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.venue__name:lang(ur) {
+  font-family: var(--font-ur);
+  font-size: 1.15rem;
   line-height: 2.1;
 }
-.details .tz {
-  display: block;
-  margin-top: 2px;
-  font-size: 0.95rem;
-  color: var(--ink-soft);
+.venue__city {
+  margin: 6px 0 0;
+  padding-inline-start: 0.24em;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
 }
-.details .extra {
-  display: block;
-  font-size: 1rem;
-  color: var(--ink-soft);
+.venue__city:lang(ur) {
+  font-size: 0.95rem;
 }
 .tbc {
   font-style: italic;
   color: var(--ink-soft);
 }
+
 .dress {
-  display: inline-block;
-  padding: 2px 14px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--tint) 70%, transparent);
-  color: var(--accent);
+  margin-top: 20px;
+}
+.dress__label {
+  margin: 0 0 2px;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.dress__text {
+  margin: 0;
+  color: var(--ink-soft);
 }
 .swatches {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 14px;
+  gap: 6px 14px;
   margin: 10px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 1rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
 }
 .swatches li {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 .swatch {
-  width: 22px;
-  height: 22px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  border: 1.5px solid rgb(0 0 0 / 0.15);
-  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.6);
-}
-
-/* faint fairy lights behind the event name (the Walima) */
-.event-card--lights .event-panel::before {
-  content: "";
-  position: absolute;
-  left: -20px;
-  right: -20px;
-  top: -34%;
-  height: 72%;
-  background:
-    radial-gradient(circle, rgb(255 206 120 / 0.7) 0 1.2px, rgb(255 206 120 / 0.22) 2.1px, transparent 3.8px) 0 0 / 19px 23px,
-    radial-gradient(circle, rgb(255 206 120 / 0.55) 0 1px, rgb(255 206 120 / 0.2) 1.8px, transparent 3.3px) 9px 11px / 19px 23px;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 85%);
-  mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 85%);
-  pointer-events: none;
-  animation: fairy-twinkle 5s ease-in-out infinite alternate;
-}
-.event-card--lights .event-name {
-  text-shadow: 0 0 18px rgb(255 236 190 / 0.9), 0 0 4px rgb(255 248 230 / 0.9);
-}
-@keyframes fairy-twinkle {
-  from {
-    opacity: 0.6;
-  }
-  to {
-    opacity: 1;
-  }
+  border: 1px solid rgb(0 0 0 / 0.15);
 }
 
 /* ---------- Buttons ---------- */
 .actions {
   display: grid;
   gap: 10px;
-  max-width: 22rem;
-  margin: 24px auto 0;
+  max-width: 19rem;
+  margin: 28px auto 0;
 }
 .btn {
   display: flex;
@@ -902,7 +740,7 @@ button {
   gap: 10px;
   min-height: 52px;
   padding: 8px 22px;
-  border: 1px solid var(--accent, var(--maroon));
+  border: 1px solid var(--emerald);
   border-radius: 999px;
   font-family: var(--sans);
   font-size: 1rem;
@@ -913,21 +751,21 @@ button {
   cursor: pointer;
   transition:
     background 0.25s ease,
-    box-shadow 0.25s ease,
+    color 0.25s ease,
     transform 0.15s ease;
 }
-/* on the invitation: small spaced capitals, the contemporary note */
+/* on the invitation: crisp rectangles, small spaced capitals */
 .inv .btn {
   min-height: 50px;
-  font-size: 0.8rem;
-  letter-spacing: 0.16em;
+  border-radius: 2px;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 .btn:lang(ur),
 .inv .btn:lang(ur) {
   font-family: var(--font-ur);
   font-size: 1rem;
-  font-weight: 400;
   line-height: 2;
   padding-block: 4px;
 }
@@ -935,45 +773,29 @@ button {
   transform: scale(0.98);
 }
 .btn svg {
-  width: 19px;
-  height: 19px;
+  width: 18px;
+  height: 18px;
   flex: none;
 }
 .btn--solid {
-  background: var(--accent, var(--maroon));
-  color: #fff8e8;
-  box-shadow:
-    inset 0 0 0 1px rgb(255 236 190 / 0.3),
-    0 10px 20px -10px rgb(30 8 4 / 0.6);
+  background: var(--emerald);
+  color: #f6f1e7;
+}
+.btn--solid:hover {
+  background: var(--emerald-soft);
 }
 .btn--ghost {
   background: transparent;
-  color: var(--accent, var(--maroon));
+  color: var(--emerald);
+  border-color: rgb(29 64 56 / 0.4);
 }
 .btn--ghost:hover,
 .cal[open] summary {
-  background: color-mix(in srgb, var(--accent, var(--maroon)) 7%, transparent);
+  background: rgb(29 64 56 / 0.06);
 }
 .btn--wa {
-  --accent: var(--wa);
-}
-/* the map button: the event's own colour, with a coloured pin on a small ivory disc */
-.btn--map {
-  padding-inline-start: 8px;
-}
-.btn__badge {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  flex: none;
-  border-radius: 50%;
-  background: #fffaf0;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
-}
-.btn__badge svg {
-  width: 20px;
-  height: 20px;
+  background: var(--wa);
+  border-color: var(--wa);
 }
 .cal summary {
   list-style: none;
@@ -984,15 +806,14 @@ button {
 .cal__menu {
   display: grid;
   gap: 8px;
-  margin-top: 10px;
-  padding: 12px;
-  border: 1px dashed var(--line);
-  border-radius: var(--radius);
-  background: rgb(255 250 236 / 0.6);
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
 }
 .hint {
   margin: 4px 0 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-style: italic;
   color: var(--ink-soft);
 }
@@ -1000,29 +821,17 @@ button {
 /* ---------- Notes & contacts ---------- */
 .notes {
   display: grid;
-  gap: 14px;
+  gap: 18px;
   margin-top: 56px;
 }
-.note,
-.contact {
-  padding: 26px 22px;
-  border-radius: var(--radius);
-  text-align: center;
-  color: var(--ink);
-  background: radial-gradient(120% 80% at 50% 0%, #fffdf7 0%, var(--ivory) 50%, #f0e4ca 100%);
-  box-shadow:
-    inset 0 0 0 6px var(--ivory),
-    inset 0 0 0 7px rgb(201 162 74 / 0.6),
-    0 20px 40px rgb(0 0 0 / 0.35);
-}
 .note__title {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-family: var(--serif);
   font-style: italic;
-  font-weight: 500;
-  font-size: 1.6rem;
+  font-weight: 400;
+  font-size: 1.5rem;
   line-height: 1.3;
-  color: var(--gold-ink);
+  color: var(--ink);
 }
 .note__title:lang(ur) {
   font-family: var(--font-ur-display);
@@ -1033,18 +842,22 @@ button {
   margin: 0;
   color: var(--ink-soft);
 }
+.contacts-section {
+  margin-top: 72px;
+}
 .contacts {
   display: grid;
-  gap: 16px;
+  gap: 18px;
+}
+.contact {
+  padding-top: 34px;
 }
 .contact__name {
   margin: 0;
   font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 1.9rem;
+  font-size: 1.6rem;
   line-height: 1.2;
-  color: var(--maroon);
+  color: var(--ink);
 }
 .contact__name:lang(ur) {
   font-family: var(--font-ur-display);
@@ -1052,108 +865,112 @@ button {
   line-height: 2.2;
 }
 .contact__relation {
-  margin: 2px 0 14px;
+  margin: 4px 0 18px;
   color: var(--ink-soft);
 }
 .contact__actions {
   display: grid;
-  gap: 8px;
+  gap: 10px;
+  max-width: 19rem;
+  margin: 0 auto;
 }
 
-/* ---------- Closing: candlelight on velvet ---------- */
+/* ---------- Closing: back to emerald ---------- */
 .closing {
-  position: relative;
-  margin-top: 96px;
-  padding: 10px 24px max(110px, calc(env(safe-area-inset-bottom) + 90px));
+  margin-top: 72px;
+  padding: 88px 28px max(120px, calc(env(safe-area-inset-bottom) + 96px));
   text-align: center;
-  color: var(--cream);
-  background:
-    radial-gradient(70% 34% at 50% 16%, rgb(255 166 72 / 0.14), transparent 72%),
-    linear-gradient(180deg, transparent 0%, rgb(14 3 5 / 0.6) 100%);
 }
 .closing__inner {
   max-width: 26rem;
   margin: 0 auto;
 }
-.closing__diyas {
-  position: relative;
-  width: min(62%, 230px);
-  margin: 0 auto 22px;
-}
-.closing__diyas::before {
-  /* the flames' warm glow, breathing gently */
-  content: "";
-  position: absolute;
-  inset: -30% -25%;
-  background: radial-gradient(closest-side, rgb(255 178 80 / 0.35), transparent);
-  animation: candle 3.2s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-.closing__diyas img {
-  position: relative;
-  display: block;
-  width: 100%;
-}
-@keyframes candle {
-  0% {
-    opacity: 0.65;
-  }
-  45% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.8;
-  }
-}
 .dua {
   margin: 0;
   font-family: var(--serif);
   font-style: italic;
-  font-weight: 500;
-  font-size: clamp(1.75rem, 7.4vw, 2.2rem);
-  line-height: 1.3;
-  color: #f3e3bf;
+  font-size: clamp(1.55rem, 6.6vw, 1.9rem);
+  line-height: 1.35;
+  color: var(--ivory);
   text-wrap: balance;
 }
 .dua:lang(ur) {
   font-family: var(--font-ur-display);
-  font-size: 1.7rem;
+  font-size: 1.6rem;
   line-height: 2.3;
 }
-.closing__flourish {
-  display: block;
-  width: 150px;
-  margin: 22px auto 18px;
-  color: var(--gold);
+.closing__rule {
+  margin: 30px auto 26px;
+  color: var(--champagne);
 }
 .thanks {
-  margin: 0 0 6px;
-  font-size: 1.12rem;
-  color: #eadcc0;
+  margin: 0;
+  font-weight: 300;
+  font-size: 1.02rem;
+  color: rgb(245 240 230 / 0.82);
+  text-wrap: balance;
 }
 .signoff {
-  margin: 0;
-  font-style: italic;
-  color: #d9c59e;
+  margin-top: 30px;
 }
-.closing__date {
-  margin: 40px 0 0;
-  padding-inline-start: 0.32em;
-  font-family: var(--sans);
+.signoff__label {
+  margin: 0 0 6px;
+  padding-inline-start: 0.24em;
   font-size: 0.66rem;
   font-weight: 500;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgb(230 204 142 / 0.7);
+  color: var(--champagne);
+}
+.signoff__label:lang(ur) {
+  font-size: 1rem;
+}
+.signoff__name {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  color: var(--ivory);
+  text-wrap: balance;
+}
+.signoff__name:lang(ur) {
+  font-family: var(--font-ur);
+  font-size: 1.1rem;
+  line-height: 2.1;
+}
+.closing__couple {
+  margin: 56px 0 0;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  line-height: 1.3;
+  color: var(--champagne);
+}
+.closing__couple:lang(ur) {
+  font-family: var(--font-ur-display);
+  font-size: 1.4rem;
+  line-height: 2;
+}
+.closing__couple .couple__and {
+  font-size: 1.2rem;
+  margin-inline: 0.15em;
+}
+.closing__date {
+  margin: 10px 0 0;
+  padding-inline-start: 0.24em;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgb(220 199 159 / 0.7);
 }
 .closing__date:lang(ur) {
-  font-family: var(--font-ur);
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 .credit {
   margin: 14px 0 0;
-  font-size: 0.9rem;
-  color: rgb(234 220 192 / 0.7);
+  font-size: 0.85rem;
+  color: rgb(245 240 230 / 0.6);
 }
 
 /* ---------- Home page / wrong link: the cover setting, no event details ---------- */
@@ -1163,40 +980,34 @@ button {
   place-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 56px 22px;
-  overflow: hidden;
+  padding: 56px 30px;
   text-align: center;
-  color: var(--cream);
 }
 .home__inner {
   position: relative;
-  z-index: 1;
-  width: min(100%, 28rem);
+  width: min(100%, 26rem);
 }
 .home__title {
-  margin: 14px 0 0;
-  padding-inline-start: 0.16em;
+  margin: 0;
   font-family: var(--serif);
-  font-weight: 600;
-  font-size: clamp(1.5rem, 6.4vw, 2rem);
-  letter-spacing: 0.16em;
-  line-height: 1.3;
-  text-transform: uppercase;
+  font-weight: 400;
+  font-size: clamp(2rem, 9vw, 2.6rem);
+  line-height: 1.2;
+  color: var(--ivory);
 }
-.home__flourish {
-  display: block;
-  width: 150px;
-  margin: 10px auto 16px;
-  color: var(--gold);
+.home__rule {
+  margin: 20px auto 22px;
+  color: var(--champagne);
 }
 .home__body {
-  margin: 0 0 8px;
-  color: #eadcc0;
+  margin: 0;
+  font-weight: 300;
+  color: rgb(245 240 230 / 0.82);
 }
 .home__ur {
-  margin-top: 18px;
-  padding-top: 12px;
-  border-top: 1px solid rgb(230 204 142 / 0.25);
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-dark);
   line-height: 2.3;
 }
 .home__title-ur {
@@ -1205,39 +1016,57 @@ button {
   font-weight: 400;
   font-size: 1.6rem;
   line-height: 2.2;
-  color: var(--gold-soft);
+  color: var(--champagne);
 }
 
 /* ---------- Larger screens: a little more room ---------- */
 @media (min-width: 600px) {
   body {
-    font-size: 19px;
+    font-size: 18px;
   }
-  .cover__invited,
-  .cover__date {
-    font-size: 0.74rem;
+  .cover__frame {
+    inset: 18px;
+  }
+  .event {
+    padding-inline: 40px;
   }
 }
 
-/* short phones (or landscape): keep the whole cover on one screen */
-@media (max-height: 640px) {
-  .cover__arch {
-    height: 28vh;
-    height: 28svh;
+/* short phones (or landscape): keep the whole cover on one screen where possible */
+@media (max-height: 700px) {
+  .cover {
+    padding-top: 62px;
   }
-  .names {
-    font-size: clamp(2.2rem, 10vw, 3rem);
+  .bismillah {
+    margin-bottom: 16px;
+  }
+  .cover__lead {
+    margin-bottom: 22px;
+  }
+  .couple__name {
+    font-size: clamp(2.1rem, 10vw, 2.8rem);
+  }
+  .cover__rule {
+    margin-top: 26px;
+  }
+  .cover__next {
+    margin-top: 28px;
   }
 }
 
 /* very narrow phones (iPhone SE and similar) */
 @media (max-width: 360px) {
-  .cover__invited,
-  .cover__date {
-    letter-spacing: 0.2em;
-  }
-  .wording {
+  .cover {
     padding-inline: 24px;
+  }
+  .event {
+    padding-inline: 18px;
+  }
+  .when__mid {
+    padding: 0 12px;
+  }
+  .when__side {
+    letter-spacing: 0.12em;
   }
 }
 

@@ -7,7 +7,7 @@ import "server-only";
 
 import * as content from "@content";
 
-import { eventWindow, formatDate, formatTime, googleCalendarUrl, type CalendarWords } from "./format";
+import { dateParts, eventWindow, formatDate, formatDateList, formatTime, googleCalendarUrl, type CalendarWords } from "./format";
 import { sanitizeName } from "./name";
 import { whatsappChatUrl, type Side } from "./share";
 import { fill, fillBi, isTbd, toBi, type Bi, type BiInput, type Lang } from "./text";
@@ -25,14 +25,9 @@ type EventInput = {
   extraTimes?: { label: BiInput; time?: string }[];
   dressCode?: BiInput;
   dressColours?: { name: BiInput; hex: string }[];
-  image?: string | null;
-  border?: string | null;
-  colour?: { accent?: string; paper?: string; tint?: string; wash?: string; glow?: string };
-  lights?: boolean;
 };
 type HostInput = {
   enabled?: boolean;
-  wording: { en: string[]; ur: string[] };
   signOff?: BiInput;
   contacts?: { name: BiInput; relation?: BiInput; whatsapp?: string }[];
   shareMessage: { en: string; ur: string };
@@ -47,27 +42,17 @@ type Content = {
     dateLine: BiInput;
     music: { src: string; credit?: string; autoplay?: boolean } | null;
   };
-  couple: { groom: BiInput; bride: BiInput; monogram: { groom: string; bride: string } };
+  couple: { groom: BiInput; bride: BiInput; groomParents?: BiInput; brideParents?: BiInput };
   bismillah: string;
-  art: Art;
   events: Record<string, EventInput>;
   levels: Record<string, { label: string; events: string[] }>;
   hosts: Record<Side, HostInput>;
   notes?: { title: BiInput; body: BiInput }[];
-  footer: { dua: BiInput; thanks: BiInput };
+  footer: { dua: BiInput; thanks: BiInput; withLove?: BiInput };
   ui: Record<string, BiInput>;
   calendarWords: CalendarWords;
 };
 
-export type Art = {
-  heroBackground: string;
-  archFrame: string;
-  moon: string;
-  bougainvillea: string;
-  goldLeaf: string;
-  gajra: string;
-  diyas: string;
-};
 
 const C = content as unknown as Content;
 
@@ -77,7 +62,10 @@ export type Ui = Record<UiKey, Bi>;
 export type EventView = {
   id: string;
   name: Bi;
+  /** "Friday, 8 January 2027" */
   date: Bi;
+  /** The same date in pieces, for the date block (null only if the date is malformed). */
+  parts: { weekday: Bi; day: string; month: Bi; year: string } | null;
   time: Bi | null;
   extraTimes: { label: Bi; time: Bi }[];
   venue: Bi | null;
@@ -85,20 +73,11 @@ export type EventView = {
   mapUrl: string | null;
   dressCode: Bi | null;
   swatches: { name: Bi; hex: string }[];
-  image: string | null;
-  border: string | null;
-  accent: string;
-  paper: string;
-  tint: string;
-  wash: string;
-  glow: string;
-  lights: boolean;
   calendar: { google: string; ics: string } | null;
 };
 
 export type ContactView = { name: Bi; relation: Bi | null; href: string; tel: string };
 
-export type WordingLine = { text: string; isName: boolean };
 
 export type InviteView = {
   initialLang: Lang;
@@ -106,19 +85,19 @@ export type InviteView = {
   guestName: string | null;
   couple: CoupleView;
   bismillah: string;
-  dateLine: Bi;
-  wording: { en: WordingLine[]; ur: WordingLine[] };
+  city: Bi;
+  /** This guest's own event dates: "3, 8 & 9 January 2027". */
+  dates: Bi;
   signOff: Bi | null;
   events: EventView[];
   notes: { title: Bi; body: Bi }[];
   contacts: ContactView[];
-  footer: { dua: Bi; thanks: Bi };
+  footer: { dua: Bi; thanks: Bi; withLove: Bi | null };
   music: { src: string; credit: string; autoplay: boolean } | null;
-  art: Art;
   ui: Ui;
 };
 
-export type CoupleView = { groom: Bi; bride: Bi; initials: [string, string] };
+export type CoupleView = { groom: Bi; bride: Bi; groomParents: Bi | null; brideParents: Bi | null };
 
 /* ---------------------------------------------------------------------------- */
 
@@ -128,16 +107,13 @@ export function getUi(): Ui {
   return Object.fromEntries(Object.entries(C.ui).map(([k, v]) => [k, toBi(v)])) as Ui;
 }
 
-/** Artwork paths (decorative only; safe for the generic home page). */
-export function getArt(): Art {
-  return C.art;
-}
 
 export function getCouple(): CoupleView {
   return {
     groom: toBi(C.couple.groom),
     bride: toBi(C.couple.bride),
-    initials: [C.couple.monogram.groom, C.couple.monogram.bride],
+    groomParents: isTbd(C.couple.groomParents) ? null : toBi(C.couple.groomParents),
+    brideParents: isTbd(C.couple.brideParents) ? null : toBi(C.couple.brideParents),
   };
 }
 
@@ -195,6 +171,7 @@ function buildEvent(id: string, code: string): EventView | null {
     id,
     name,
     date: formatDate(e.date, C.calendarWords),
+    parts: dateParts(e.date, C.calendarWords),
     time,
     extraTimes: (e.extraTimes ?? [])
       .filter((x) => ok(x.time))
@@ -207,22 +184,10 @@ function buildEvent(id: string, code: string): EventView | null {
     swatches: (e.dressColours ?? [])
       .filter((c) => /^#[0-9a-fA-F]{6}$/.test(c?.hex ?? ""))
       .map((c) => ({ name: toBi(c.name), hex: c.hex })),
-    image: typeof e.image === "string" && e.image.startsWith("/") ? e.image : null,
-    border: typeof e.border === "string" && e.border.startsWith("/") ? e.border : null,
-    accent: e.colour?.accent ?? "#7C5A17",
-    paper: e.colour?.paper ?? "#F4E6C8",
-    tint: e.colour?.tint ?? "#F4ECDC",
-    wash: e.colour?.wash ?? "#EAD8B4",
-    glow: e.colour?.glow ?? "#E8C27A",
-    lights: e.lights === true,
     calendar,
   };
 }
 
-function buildWording(lines: string[], lang: Lang, couple: CoupleView): WordingLine[] {
-  const vars = { groom: couple.groom[lang], bride: couple.bride[lang] };
-  return lines.map((line) => ({ text: fill(line, vars), isName: /^\s*\{(groom|bride)\}\s*$/.test(line) }));
-}
 
 /** Everything one guest's invitation needs, or null for an unknown code. */
 export function getInvite(code: string, query: Record<string, string | string[] | undefined>): InviteView | null {
@@ -230,6 +195,7 @@ export function getInvite(code: string, query: Record<string, string | string[] 
   const side = parseSide(query.from);
   const host = C.hosts[side];
   const couple = getCouple();
+  const eventIds = C.levels[code].events.filter((id) => C.events[id]);
 
   const contacts: ContactView[] = (host.contacts ?? [])
     .map((c) => {
@@ -247,15 +213,14 @@ export function getInvite(code: string, query: Record<string, string | string[] 
     guestName: sanitizeName(query.to),
     couple,
     bismillah: C.bismillah,
-    dateLine: getDateLine(),
-    wording: { en: buildWording(host.wording.en, "en", couple), ur: buildWording(host.wording.ur, "ur", couple) },
+    city: toBi(C.site.city),
+    dates: formatDateList(eventIds.map((id) => C.events[id].date), C.calendarWords),
     signOff: isTbd(host.signOff) ? null : toBi(host.signOff),
-    events: C.levels[code].events.map((id) => buildEvent(id, code)).filter((e): e is EventView => e !== null),
+    events: eventIds.map((id) => buildEvent(id, code)).filter((e): e is EventView => e !== null),
     notes: (C.notes ?? []).filter((n) => !isTbd(n.body)).map((n) => ({ title: toBi(n.title), body: toBi(n.body) })),
     contacts,
-    footer: { dua: toBi(C.footer.dua), thanks: toBi(C.footer.thanks) },
+    footer: { dua: toBi(C.footer.dua), thanks: toBi(C.footer.thanks), withLove: isTbd(C.footer.withLove) ? null : toBi(C.footer.withLove) },
     music: C.site.music && ok(C.site.music.src) ? { src: C.site.music.src, credit: C.site.music.credit ?? "", autoplay: C.site.music.autoplay !== false } : null,
-    art: C.art,
     ui: getUi(),
   };
 }
@@ -293,7 +258,8 @@ export function getPreviewText(view: InviteView): { title: string; description: 
   const description = fillBi(ui.previewDescription, {
     groom: view.couple.groom,
     bride: view.couple.bride,
-    dateLine: view.dateLine,
+    dates: view.dates,
+    city: view.city,
   })[lang];
   return { title, description };
 }

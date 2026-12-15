@@ -25,12 +25,10 @@ export const ChevronIcon = () => (
   </svg>
 );
 
-/** A coloured map pin (reads instantly as "maps"), drawn on a small ivory disc by the CSS. */
 export const MapPinIcon = () => (
   <svg {...base}>
-    <path d="M12 22s-6.8-6.4-6.8-11.6a6.8 6.8 0 0 1 13.6 0C18.8 15.6 12 22 12 22z" fill="#E5493A" />
-    <path d="M12 22s-6.8-6.4-6.8-11.6c0-1.6.6-3.1 1.5-4.3L12 11.4z" fill="#C5322A" opacity="0.55" />
-    <circle cx="12" cy="10.2" r="2.7" fill="#7A1A12" />
+    <path d="M12 21.5s-6.5-6.1-6.5-11.1a6.5 6.5 0 0 1 13 0c0 5-6.5 11.1-6.5 11.1z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    <circle cx="12" cy="10.3" r="2.3" fill="none" stroke="currentColor" strokeWidth="1.6" />
   </svg>
 );
 

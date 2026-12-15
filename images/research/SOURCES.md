@@ -1,15 +1,10 @@
 # Image research: what we can use, and what is reference only
 
-## In use on the site now (December 2026 redesign)
+## In use on the site now
 
-| File | Artwork | Source & licence |
-|---|---|---|
-| `public/art/nikkah-calligraphy.webp` | Calligraphy framed by an ornamental border with poppies and pairs of birds, from the Late Shah Jahan Album (verso), c. 1653. The verse is devotional and moral (greed, the hereafter, patience); it does not mention wine. | [Cleveland Museum of Art 1987.153.b](https://clevelandart.org/art/1987.153.b), **CC0** |
-| `public/art/walima-feast.webp` | A Royal Picnic on a Terrace, c. 1620 (hosts sharing a laid dastarkhwan), cropped. | [Cleveland Museum of Art 1920.1966](https://clevelandart.org/art/1920.1966), **CC0** |
+**None.** Since the December 2026 "Emerald & Ivory" redesign the site uses no pictures at all: the design is typographic, and the only ornament (a hairline with a small diamond) is drawn in CSS. Everything below is kept for reference only.
 
-CC0 means free to use with no permission or fee; a credit is good manners. Candidates rejected: "A prince… taking refreshments on a terrace" (2013.335, wine per the museum's description), the Lahore calligraphy page at the Art Institute of Chicago (animals hunting in its border).
-`hero-damask.webp` was cropped to its plain texture (the painted scene at the bottom was removed).
-`baraat.webp`, `bougainvillea.webp`, `diyas.webp`, `gajra.webp`, `moon.webp` and `arch-frame.webp` are still from the earlier mood-board set: replace any whose owner is unknown before sharing publicly.
+Previously used and since removed: Cleveland Museum of Art 1987.153.b (calligraphy page, CC0) and 1920.1966 ("A Royal Picnic on a Terrace", CC0), plus crops of the mood-board images.
 
 ## Your mood board (`images/`, sheets `moodboard-1…4.jpg`): reference only
 

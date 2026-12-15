@@ -11,6 +11,7 @@ export type CalendarWords = {
   urduOClock: string;
   enAm: string;
   enPm: string;
+  and?: Bi;
 };
 
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -40,6 +41,52 @@ export function formatDate(date: string, words: CalendarWords): Bi {
     en: `${words.days.en[weekday]}, ${p.d} ${words.months.en[p.m - 1]} ${p.y}`,
     ur: `${words.days.ur[weekday]}، ${p.d} ${words.months.ur[p.m - 1]} ${p.y}`,
   };
+}
+
+/** The pieces of a date for the stationery-style date block: FRIDAY | JANUARY 8 2027 | 6:00 PM. */
+export function dateParts(date: string, words: CalendarWords): { weekday: Bi; day: string; month: Bi; year: string } | null {
+  const p = parseDate(date);
+  if (!p) return null;
+  const weekday = new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay();
+  return {
+    weekday: { en: words.days.en[weekday], ur: words.days.ur[weekday] },
+    day: String(p.d),
+    month: { en: words.months.en[p.m - 1], ur: words.months.ur[p.m - 1] },
+    year: String(p.y),
+  };
+}
+
+/**
+ * Several dates in one short line: "3, 8 & 9 January 2027" / "3، 8 اور 9 جنوری 2027".
+ * Dates in different months are grouped: "30 December 2026 & 2 January 2027".
+ */
+export function formatDateList(dates: string[], words: CalendarWords): Bi {
+  const parsed = Array.from(new Set(dates))
+    .map(parseDate)
+    .filter((p): p is { y: number; m: number; d: number } => p !== null)
+    .sort((a, b) => a.y - b.y || a.m - b.m || a.d - b.d);
+  if (parsed.length === 0) return { en: "", ur: "" };
+  const and = words.and ?? { en: "&", ur: "اور" };
+  const join = (items: string[], lang: "en" | "ur") => {
+    if (items.length === 1) return items[0];
+    const comma = lang === "ur" ? "، " : ", ";
+    return `${items.slice(0, -1).join(comma)} ${and[lang]} ${items[items.length - 1]}`;
+  };
+  const groups: { y: number; m: number; days: number[] }[] = [];
+  for (const p of parsed) {
+    const last = groups[groups.length - 1];
+    if (last && last.y === p.y && last.m === p.m) last.days.push(p.d);
+    else groups.push({ y: p.y, m: p.m, days: [p.d] });
+  }
+  const oneYear = groups.every((g) => g.y === groups[0].y);
+  const build = (lang: "en" | "ur") => {
+    const parts = groups.map((g, i) => {
+      const withYear = !oneYear || i === groups.length - 1;
+      return `${join(g.days.map(String), lang)} ${words.months[lang][g.m - 1]}${withYear ? ` ${g.y}` : ""}`;
+    });
+    return join(parts, lang);
+  };
+  return { en: build("en"), ur: build("ur") };
 }
 
 /** "7:30 pm" / "شام 7:30 بجے" */

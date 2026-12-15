@@ -2,7 +2,7 @@
 
 **Stack: Next.js (App Router).** It gives the password check, `.ics` calendar files and per-guest WhatsApp previews their own small server routes on Vercel's free plan, with no separate backend or database.
 
-A bilingual (English / اردو) invitation for sharing on WhatsApp, designed as one calm scroll: a moonlit cover with the guest's name, the invitation wording, one card per celebration, and a candlelit closing dua. Each guest sees only the events their link allows. There is no RSVP and no database.
+A bilingual (English / اردو) invitation for sharing on WhatsApp, designed as one calm scroll in a modern emerald-and-ivory look: a cover that is the complete invitation (the guest's name, the couple, their parents and the dates), one card per celebration, and a closing dua. Each guest sees only the events their link allows. There is no RSVP and no database.
 
 ---
 
@@ -24,16 +24,15 @@ Every name, date, time, venue, wording, contact number, link and on-screen label
 
 | To change… | Edit in `content.js` |
 |---|---|
-| Couple names | `couple` |
-| Cover background, moon, arch, flowers, diyas | `art` (files in `public/art/`) |
-| Picture on each event card | `events.*.image` |
-| Event time, venue, map link, dress code, colours | `events.nikkah / baraat / walima` |
-| "Baraat arrival", "Dinner" lines | `events.*.extraTimes` |
+| Couple names, "son of / daughter of" parents | `couple` |
+| Event time, venue, map link, dress code | `events.nikkah / baraat / walima` |
+| Extra timings such as "Sehra Bandi · 4:00 pm" | `events.*.extraTimes` |
 | Dress-code colour swatches | `events.*.dressColours` |
-| Invitation wording (groom side / bride side) | `hosts.groom.wording` / `hosts.bride.wording` |
+| Invitation sentence on the cover | `ui.inviteBefore` / `ui.inviteAfter` |
+| Sign-off at the end (groom side / bride side) | `hosts.groom.signOff` / `hosts.bride.signOff` |
 | Contact numbers (WhatsApp + Call) | `hosts.*.contacts` |
 | WhatsApp message family members send | `hosts.*.shareMessage` |
-| Turn the bride side on | `hosts.bride.enabled = true` |
+| Turn the bride side off | `hosts.bride.enabled = false` |
 | "Gentle request" notes (e.g. camera-free) | `notes` |
 | Footer dua / thanks | `footer` |
 | Every button and label, both languages | `ui`, `calendarWords` |
@@ -64,7 +63,7 @@ Useful commands:
 
 | Command | What it does |
 |---|---|
-| `npm run check` | Validate `content.js` (including that every picture and music file exists), list placeholders |
+| `npm run check` | Validate `content.js` (including that the music file exists), list placeholders |
 | `npm run smoke -- <address>` | Automatic check of a running or deployed site: levels, wrong links, calendar files, preview image, noindex. Example: `npm run smoke -- https://ahmed-wedding.vercel.app` |
 | `npm test` | Unit tests (times, calendars, links, levels, name safety) |
 | `npm run build` | Production build + leak check (see §8) |
@@ -92,7 +91,7 @@ https://<your-site>/i/<level code>?to=<Family+Name>[&from=bride][&lang=ur]
 | `/i/eygjpm` | **Level B**: Baraat + Walima |
 | `/i/uhw43j` | **Level C**: Walima only |
 | `?to=Khan+Family` | Opens with "Dear Khan Family". English or Urdu (`?to=جناب+بلال+صاحب`). Leave it out for a general greeting. |
-| `&from=bride` | Bride-side wording and contacts (only once `hosts.bride.enabled` is `true`; otherwise groom side). |
+| `&from=bride` | Bride-side sign-off and contacts (while `hosts.bride.enabled` is `true`; otherwise groom side). The invitation itself names both families either way. |
 | `&lang=ur` | Opens in Urdu. Guests can switch language at any time. |
 
 The codes are random so nobody can guess another level's link. Changing a code in `content.js` breaks every link already sent with it. Forwarded links work for whoever opens them, which is acceptable for this site.
@@ -144,7 +143,7 @@ Set `site.url` **before** sending invitations: links, previews and calendar entr
 
 ## 6. WhatsApp preview
 
-Every link shows a card with the title "Dear Khan Family · You are cordially invited", the description "The wedding celebrations of … · Lahore · January 2027", and a 1200×630 image in the invitation's own look: a glowing full moon on maroon velvet inside a fine gold frame, the couple's names in Cormorant italic and the date in spaced capitals. Everything important sits in the centre, so it still reads if WhatsApp crops it to a square. The image is **generated automatically at build time** from `content.js` (`src/app/og-image.png/route.tsx`, moon from `src/og/moon.png`). It is about 145 KB, well under WhatsApp's practical ~300 KB limit.
+Every link shows a card with the title "Dear Khan Family · You are cordially invited", the description "The wedding of … & … · 3, 8 & 9 January 2027 · Lahore" (each guest's own dates), and a 1200×630 image in the invitation's own look: deep emerald inside a fine double champagne frame, "THE WEDDING OF", the couple's names stacked in Bodoni Moda, the diamond hairline and "JANUARY 2027 · LAHORE". Every guest shares the same image, so it shows no event details. Everything important sits in the centre, so it still reads if WhatsApp crops it to a square. The image is **generated automatically at build time** from `content.js` (`src/app/og-image.png/route.tsx`). It is about 80 KB, well under WhatsApp's practical ~300 KB limit.
 
 - **WhatsApp caches previews per URL.** After changing names or the image, test with a URL you haven't shared before (e.g. add `&t=2`), or use the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) → "Scrape Again".
 - `robots.txt` blocks search engines but allows WhatsApp, Facebook, X and Telegram preview fetchers, so previews keep working while the site stays out of search.
@@ -153,7 +152,7 @@ Every link shows a card with the title "Dear Khan Family · You are cordially in
 
 ## 7. Music
 
-Music **autoplays**: it tries to start as soon as the invitation loads. Phones (and most browsers) block sound until the visitor touches the page, so it then starts at their **first tap anywhere**, usually "Open the invitation" on the cover. A small round music button sits in the bottom corner (a note when paused, moving bars when playing), and once paused the music stays paused. The track is only downloaded when it actually plays. Set `site.music.autoplay` to `false` in `content.js` to start music only from the Play button.
+Music **autoplays**: it tries to start as soon as the invitation loads. Phones (and most browsers) block sound until the visitor touches the page, so it then starts at their **first tap anywhere**, usually "View the celebrations" on the cover. A small round music button sits in the bottom corner (a note when paused, moving bars when playing), and once paused the music stays paused. The track is only downloaded when it actually plays. Set `site.music.autoplay` to `false` in `content.js` to start music only from the Play button.
 
 `public/music/placeholder.mp3` is an original tone generated with ffmpeg, a placeholder only. To use real music:
 
@@ -166,7 +165,7 @@ Music **autoplays**: it tries to start as soon as the invitation loads. Phones (
 ## 8. Privacy and safety
 
 - **No search engines:** `noindex` in a meta tag, in an `X-Robots-Tag` header on every response, and in `robots.txt`.
-- **Venue addresses only.** Never put a home address in `content.js`.
+- **Addresses are per level.** A venue (including a home address such as the Nikkah's) is only sent to guests whose link includes that event. Wrong or mistyped links show nothing.
 - **Levels are protected.** Only server code reads `content.js`. Each page receives only its own events, the wrong-level `.ics` download is refused, and after each build `scripts/check-leaks.mjs` scans the public JavaScript and **fails the build** if any invite code or the password appears in it.
 - **Names from links are safe:** they are shown as plain text (no HTML injection), with invisible direction-override characters removed and length capped at 60 characters. Urdu and other scripts are kept intact.
 - **No referrer:** guests' personal links (with their names) are not passed to Google Maps or WhatsApp.
@@ -174,38 +173,30 @@ Music **autoplays**: it tries to start as soon as the invitation loads. Phones (
 
 ---
 
-## 9. Design, artwork, animation and performance
+## 9. Design, animation and performance
 
-**Look ("Moonlit Lahore").** Maroon velvet night, ivory paper, champagne gold, with a touch of emerald on the Nikkah card. Fonts (all open-licence and self-hosted): **Cormorant Garamond** for names, headings and the dua; **EB Garamond** for reading text; **Jost** in small spaced capitals for labels and buttons; Gulzar Nastaliq and Noto Nastaliq for Urdu; Amiri for the Bismillah.
+**Look ("Emerald & Ivory").** Modern stationery: deep emerald for the cover and the closing, warm ivory paper for the celebrations, fine champagne hairlines, and type doing the work. There are no pictures and no period ornament. The only motif is a small diamond on a hairline, used as a divider, in the favicon and in the preview image. Fonts (all open-licence and self-hosted): **Bodoni Moda** for names, event names, the large date numerals and the dua; **Jost** for reading text, small spaced capitals and buttons; Gulzar Nastaliq and Noto Nastaliq for Urdu; Amiri for the Bismillah.
 
 **The scroll, top to bottom.**
-1. **Cover** (one screen): Bismillah, the full moon inside a carved arch, "Dear {family}", "You are cordially invited", the couple's names in gold, the date, and an "Open the invitation" button that starts the music and glides down. Guests can equally just scroll.
-2. **Invitation wording** on an ivory arch with a fine double gold rule and a jasmine gajra.
-3. **Celebrations**: one arched paper card per event, a painting at the top dissolving into the paper, then date, time, venue, map and calendar.
-4. **Contacts and notes** (shown once filled in), then the **closing**: lit diyas glowing on velvet, the dua and the family's sign-off.
-
-**Artwork.** Nikkah and Walima use public-domain (CC0) Mughal album pages from the Cleveland Museum of Art; see `images/research/SOURCES.md` for credits. The other pictures in `public/art/` are crops of the family's mood-board images. ⚠ Before sharing publicly, replace any picture whose owner is unknown with licensed or commissioned art: swap the file or point `art` / `events.*.image` in `content.js` to a new one.
+1. **Cover** (fits one phone screen, including inside WhatsApp): Bismillah, "Dear {family}", the invitation sentence, the couple's names with "son of / daughter of" their parents, the guest's own dates and the city, and a "View the celebrations" button that starts the music and glides down. Guests can equally just scroll.
+2. **Celebrations**: one ivory card per event with a fine double rule: the event name (and its name in the other language), a date block (weekday | month, day, year | time), extra timings such as Sehra Bandi, the venue, and Map / Add-to-calendar buttons.
+3. **Contacts and notes** (shown once filled in), then the **closing** on emerald: the dua, thanks, the family's sign-off, the couple and the dates.
 
 **Animation.** Everything is calm and nothing blocks the guest: no doors, no overlays, no "skip".
-- The cover rises in over about two seconds (Bismillah, then the arch and moon, then the names), the moon glows softly and the bougainvillea sways.
-- Each section rises gently into place the first time it scrolls into view. On event cards the painting unveils first and the details follow.
-- The diyas' glow breathes; the Walima card has faint fairy lights.
+- The cover fades in over about 1.5 seconds, line by line.
+- Each section rises gently into place the first time it scrolls into view.
 - With "Reduce motion" turned on, everything is simply in place. Without JavaScript, all content is still visible.
-- There is no three.js or GSAP any more, so the page is light and smooth on mid-range Android phones.
 
-**Download sizes.** The first screen needs only the damask, arch, moon and bougainvillea (about 350 KB). Event paintings (150–175 KB each) load lazily as you scroll. The music (about 5 MB) downloads only when it starts playing.
+**Download sizes.** There are no pictures at all: the first screen needs only the HTML, the CSS and two small Latin fonts (about 50 KB of fonts). Urdu fonts load only when Urdu is on screen. The music (about 5 MB) downloads only when it starts playing.
 
-Body text is 18px (never below 16px).
-
+Body text is 17–18px (never below 16px).
 ---
 ## 10. Project structure
 
 ```
 content.js                     ← THE file to edit
 public/music/raga.mp3          ← background music
-public/art/*.webp              ← cover, event and closing pictures
-src/og/moon.png                ← moon used in the WhatsApp preview image
-images/                        ← mood board; images/research/ has sources and shortlists
+images/                        ← old mood board and research (not used by the site)
 scripts/
   prepare.mjs                  validates content + builds subsetted fonts (runs before dev/build)
   check-content.mjs            `npm run check`
@@ -218,9 +209,9 @@ src/app/
   og-image.png/route.tsx       1200×630 preview image (built at deploy)
   robots.ts, layout.tsx, page.tsx, not-found.tsx, globals.css, fonts.ts
 src/components/
-  Invitation.tsx               the whole scroll: cover, wording, events, contacts, closing
+  Invitation.tsx               the whole scroll: cover, events, contacts, closing
   EventCard.tsx, MusicButton.tsx, LanguageToggle.tsx, GenericNotice.tsx
-  art/Art.tsx, art/paths.ts    SVG ornaments (gold flourish, arches)
+  Rule.tsx                     the hairline-and-diamond divider
   send/SendTool.tsx            sender page UI
 src/lib/
   content.server.ts            the only reader of content.js (server-only)
@@ -229,7 +220,7 @@ src/lib/
 tests/core.test.ts             unit tests
 ```
 
-Free and open-source parts used: Next.js and React (MIT), fonts Cormorant Garamond, EB Garamond, Jost, Gulzar, Noto Nastaliq Urdu and Amiri (SIL Open Font License, self-hosted and subsetted with `subset-font`), Vitest (MIT). There are no paid services or tracking.
+Free and open-source parts used: Next.js and React (MIT), fonts Bodoni Moda, Jost, Gulzar, Noto Nastaliq Urdu and Amiri (SIL Open Font License, self-hosted and subsetted with `subset-font`), Vitest (MIT). There are no paid services or tracking.
 
 ---
 
@@ -241,7 +232,7 @@ Run `npm run check` and `npm test` first, deploy, then run `npm run smoke -- htt
 - [ ] Level A link shows **Nikkah, Baraat and Walima**. Level B shows **Baraat and Walima** only. Level C shows **Walima** only.
 - [ ] A mistyped link (e.g. `/i/walima`) shows the generic page with **no** event details.
 - [ ] `?to=Khan+Family` opens with "Dear Khan Family". An Urdu name (`?to=خان+فیملی`) renders correctly. No `to` shows "Dear Family & Friends".
-- [ ] `&from=bride` shows the bride-side wording and contacts (once enabled). Without it, the groom side.
+- [ ] `&from=bride` shows the bride-side sign-off and contacts. Without it, the groom side.
 
 **Send-invites page**
 - [ ] `/send` asks for the password. A wrong password is refused. The right one unlocks.
@@ -249,7 +240,7 @@ Run `npm run check` and `npm test` first, deploy, then run `npm run smoke -- htt
 - [ ] **Copy link** / **Copy message** work, including on an older Android phone.
 
 **WhatsApp preview**
-- [ ] A freshly sent link shows the image, the title "Dear … · You're invited" and the couple's names. (Use a new URL if testing again: WhatsApp caches previews.)
+- [ ] A freshly sent link shows the image, the title "Dear … · You are cordially invited" and the couple's names with the guest's own dates. (Use a new URL if testing again: WhatsApp caches previews.)
 
 **Event details**
 - [ ] Every **Open in Google Maps** button opens the right venue.
@@ -261,7 +252,7 @@ Run `npm run check` and `npm test` first, deploy, then run `npm run smoke -- htt
 - [ ] The English ↔ اردو toggle works everywhere. Urdu is right-to-left, with no clipped or overlapping Nastaliq letters.
 - [ ] Test on an **older Android**, an **iPhone**, and **inside WhatsApp's in-app browser** (tap the link in a chat). The whole cover fits on one screen, sections rise in smoothly as you scroll, buttons are easy to tap, and nothing scrolls sideways.
 - [ ] With "Reduce motion" on (iPhone: Settings → Accessibility → Motion), everything is simply in place with no movement.
-- [ ] Music starts with the first tap (e.g. "Open the invitation"), and the round music button pauses and resumes it.
+- [ ] Music starts with the first tap (e.g. "View the celebrations"), and the round music button pauses and resumes it.
 
 **Final family check**
 - [ ] A native Urdu speaker has reviewed every `⚠ UR-REVIEW` line.

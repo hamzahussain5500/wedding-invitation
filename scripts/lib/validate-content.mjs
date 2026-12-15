@@ -35,7 +35,7 @@ export function validateContent(c, opts = {}) {
   const err = (m) => errors.push(m);
   const warn = (m) => warnings.push(m);
 
-  for (const key of ["site", "art", "couple", "bismillah", "events", "levels", "hosts", "footer", "ui", "calendarWords"]) {
+  for (const key of ["site", "couple", "bismillah", "events", "levels", "hosts", "footer", "ui", "calendarWords"]) {
     if (c[key] === undefined) err(`"export const ${key}" is missing from content.js.`);
   }
   if (errors.length) return { errors, warnings };
@@ -61,13 +61,11 @@ export function validateContent(c, opts = {}) {
     (e.extraTimes ?? []).forEach((x, i) => {
       if (!isTbd(x.time) && !TIME_RE.test(x.time)) err(`${where}.extraTimes[${i}].time "${x.time}" must be "HH:MM" or "TBD".`);
     });
-    if (e.image != null && !String(e.image).startsWith("/")) err(`${where}.image must be a path in public/, like "/art/nikkah.webp", or null.`);
+
     (e.dressColours ?? []).forEach((sw, i) => {
       if (!sw || !HEX_RE.test(sw.hex ?? "")) err(`${where}.dressColours[${i}].hex must be a colour like "#9CAF88".`);
     });
-    for (const f of ["accent", "paper", "tint", "wash", "glow"]) {
-      if (e.colour?.[f] && !HEX_RE.test(e.colour[f])) err(`${where}.colour.${f} must be a colour like "#8E1B2A".`);
-    }
+
   }
 
   // Levels
@@ -84,8 +82,7 @@ export function validateContent(c, opts = {}) {
   for (const side of ["groom", "bride"]) {
     const h = c.hosts[side];
     if (!h) { err(`hosts.${side} is missing.`); continue; }
-    if (side === "bride" && !h.enabled) { warn("hosts.bride.enabled is false: links with &from=bride show the groom-side wording."); continue; }
-    if (!Array.isArray(h.wording?.en) || !Array.isArray(h.wording?.ur)) err(`hosts.${side}.wording needs en: [...] and ur: [...] lists of lines.`);
+    if (side === "bride" && !h.enabled) { warn("hosts.bride.enabled is false: links with &from=bride show the groom side's sign-off and contacts."); continue; }
     if (!h.shareMessage?.en || !h.shareMessage?.ur) err(`hosts.${side}.shareMessage needs both en and ur text.`);
     const contacts = h.contacts ?? [];
     if (contacts.length > 2) warn(`hosts.${side}.contacts has ${contacts.length} entries; only the first two are shown.`);
@@ -110,16 +107,12 @@ export function validateContent(c, opts = {}) {
   const placeholders = collectStrings(c).filter(([, s]) => /\[[^\]]+\]/.test(s));
   if (placeholders.length) warn(`${placeholders.length} text(s) still contain [placeholders], e.g. ${placeholders.slice(0, 3).map(([p]) => p).join(", ")}.`);
 
-  // Pictures and music referenced from content.js must exist in public/
+  // The couple
+  if (isTbd(c.couple.groom) || isTbd(c.couple.bride)) err("couple.groom and couple.bride need names.");
+
+  // Files referenced from content.js (the music) must exist in public/
   if (opts.fileExists) {
     const refs = [];
-    for (const [k, p] of Object.entries(c.art ?? {})) refs.push([`art.${k}`, p]);
-    for (const [id, e] of Object.entries(c.events ?? {})) {
-      if (e.image) refs.push([`events.${id}.image`, e.image]);
-      if (e.sticker) refs.push([`events.${id}.sticker`, e.sticker]);
-      if (e.door) refs.push([`events.${id}.door`, e.door]);
-      if (e.border) refs.push([`events.${id}.border`, e.border]);
-    }
     if (c.site?.music && !isTbd(c.site.music.src)) refs.push(["site.music.src", c.site.music.src]);
     for (const [where, p] of refs) {
       if (typeof p !== "string" || !p.startsWith("/")) err(`${where} must be a path inside public/, like "/art/picture.webp".`);

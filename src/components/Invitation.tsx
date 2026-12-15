@@ -1,26 +1,27 @@
 "use client";
 
 // The whole guest-facing invitation, as one calm scroll:
-//   cover (greeting, moonlit arch, names) → invitation wording → each celebration → contacts → closing dua.
-// No doors, no overlays, nothing to "get through": every section simply rises into view as the guest
-// scrolls. The page receives ONLY this guest's slice of content (their level's events, their side's
-// wording and contacts) from the server.
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+//   cover (the complete invitation: greeting, couple, parents, dates) → the celebrations →
+//   contacts → closing dua.
+// Nothing to "get through": every section simply rises into view as the guest scrolls.
+// The page receives ONLY this guest's slice of content (their level's events, their side's
+// sign-off and contacts) from the server.
+import { useEffect, useRef, useState } from "react";
 
 import type { InviteView } from "@/lib/content.server";
 import { hasArabicScript, type Bi, type Lang } from "@/lib/text";
 
-import { Flourish } from "./art/Art";
 import { EventCard } from "./EventCard";
 import { ChatIcon, ChevronIcon, PhoneIcon } from "./icons";
 import { LanguageToggle } from "./LanguageToggle";
 import { MUSIC_START_EVENT, MusicButton } from "./MusicButton";
+import { Rule } from "./Rule";
 
 export function Invitation({ view, defaultLang }: { view: InviteView; defaultLang: Lang }) {
   const [lang, setLang] = useState<Lang>(view.initialLang);
   const rootRef = useRef<HTMLDivElement>(null);
   const t = (b: Bi) => b[lang];
-  const { ui, art } = view;
+  const { ui, couple } = view;
   const isUr = lang === "ur";
 
   // Keep <html lang> and the address bar's &lang= in sync with the toggle,
@@ -72,73 +73,83 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
           io.unobserve(entry.target);
         }
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.08 },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.06 },
     );
     items.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 
-  const openInvitation = () => {
+  const viewCelebrations = () => {
     if (view.music?.autoplay) window.dispatchEvent(new Event(MUSIC_START_EVENT));
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("invitation")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    document.getElementById("celebrations")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
   };
 
-  const greeting = <Greeting lang={lang} name={view.guestName} template={ui.greeting} fallback={ui.greetingFallback} />;
-  const vars = { "--gold-leaf": `url(${art.goldLeaf})` } as CSSProperties;
+  const inviteAfter = t(ui.inviteAfter).trim();
 
   return (
-    <div ref={rootRef} className="inv" lang={lang} dir={isUr ? "rtl" : "ltr"} style={vars}>
+    <div ref={rootRef} className="inv" lang={lang} dir={isUr ? "rtl" : "ltr"}>
       <LanguageToggle lang={lang} onChange={setLang} label={t(ui.language)} />
 
-      {/* ---------- Cover: the guest's name, a moonlit arch and the couple ---------- */}
-      <header className="cover" style={{ "--bg": `url(${art.heroBackground})` } as CSSProperties}>
-        <img className="cover__bougain cover__bougain--start" src={art.bougainvillea} alt="" aria-hidden="true" />
-        <img className="cover__bougain cover__bougain--end" src={art.bougainvillea} alt="" aria-hidden="true" />
-
+      {/* ---------- Cover: the complete invitation on one screen ---------- */}
+      <header className="cover">
+        <div className="cover__frame" aria-hidden="true" />
         <div className="cover__inner">
           <p className="bismillah" lang="ar" dir="rtl">
             {view.bismillah}
           </p>
-          <div className="cover__arch" aria-hidden="true">
-            <img className="cover__moon" src={art.moon} alt="" fetchPriority="high" />
-            <img className="cover__frame" src={art.archFrame} alt="" fetchPriority="high" />
-          </div>
-          <p className="cover__greeting">{greeting}</p>
-          <p className="cover__invited">{t(ui.youAreInvited)}</p>
-          <h1 className="names gold-text">
-            <span>{t(view.couple.groom)}</span>
-            <span className="amp">{t(ui.and)}</span>
-            <span>{t(view.couple.bride)}</span>
+
+          <p className="cover__greeting">
+            <Greeting lang={lang} name={view.guestName} template={ui.greeting} fallback={ui.greetingFallback} />
+          </p>
+          <p className="cover__lead">{t(ui.inviteBefore)}</p>
+
+          <h1 className="couple">
+            <span className="couple__person">
+              <span className="couple__name">{t(couple.groom)}</span>
+              {couple.groomParents && (
+                <span className="couple__parents">
+                  {t(ui.sonOf)} {t(couple.groomParents)}
+                </span>
+              )}
+            </span>
+            <span className="couple__and">{t(ui.and)}</span>
+            <span className="couple__person">
+              <span className="couple__name">{t(couple.bride)}</span>
+              {couple.brideParents && (
+                <span className="couple__parents">
+                  {t(ui.daughterOf)} {t(couple.brideParents)}
+                </span>
+              )}
+            </span>
           </h1>
-          <p className="cover__date">{t(view.dateLine)}</p>
+
+          {inviteAfter && <p className="cover__lead cover__lead--after">{inviteAfter}</p>}
+
+          <Rule className="cover__rule" />
+          <p className="cover__when">
+            <bdi>{t(view.dates)}</bdi>
+            <span className="dot" aria-hidden="true">
+              ·
+            </span>
+            {t(view.city)}
+          </p>
         </div>
 
-        <button type="button" className="cover__open" onClick={openInvitation}>
-          <span>{t(ui.openInvitation)}</span>
+        <button type="button" className="cover__next" onClick={viewCelebrations}>
+          <span>{t(ui.viewCelebrations)}</span>
           <ChevronIcon />
         </button>
       </header>
 
       <main className="page">
-        {/* ---------- The invitation wording ---------- */}
-        <section id="invitation" className="wording" aria-label={t(ui.youAreInvited)} data-reveal>
-          <Flourish className="wording__flourish" />
-          {view.wording[lang].map((line, i) => (
-            <p key={i} className={line.isName ? "wname" : undefined}>
-              {line.text}
-            </p>
-          ))}
-          <img className="wording__gajra" src={art.gajra} alt="" aria-hidden="true" loading="lazy" decoding="async" />
-        </section>
-
         {/* ---------- The celebrations ---------- */}
-        <section className="events" aria-labelledby="events-title">
+        <section id="celebrations" className="events" aria-labelledby="events-title">
           <header className="section-head" data-reveal>
-            <h2 id="events-title" className="section-title gold-text">
+            <h2 id="events-title" className="section-title">
               {t(ui.celebrations)}
             </h2>
-            <Flourish className="section-head__flourish" />
+            <Rule />
           </header>
           <div className="events__list">
             {view.events.map((ev) => (
@@ -161,9 +172,10 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
         {view.contacts.length > 0 && (
           <section className="contacts-section" aria-labelledby="contacts-title">
             <header className="section-head" data-reveal>
-              <h2 id="contacts-title" className="section-title section-title--small gold-text">
+              <h2 id="contacts-title" className="section-title section-title--small">
                 {t(ui.contactsTitle)}
               </h2>
+              <Rule />
             </header>
             <div className="contacts">
               {view.contacts.map((c) => (
@@ -171,11 +183,11 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
                   <p className="contact__name">{t(c.name)}</p>
                   {c.relation && <p className="contact__relation">{t(c.relation)}</p>}
                   <div className="contact__actions">
-                    <a className="btn btn--solid btn--wa" href={c.href} target="_blank" rel="noopener noreferrer">
+                    <a className="btn btn--solid" href={c.href} target="_blank" rel="noopener noreferrer">
                       <ChatIcon />
                       {t(ui.whatsapp)}
                     </a>
-                    <a className="btn btn--ghost btn--wa" href={c.tel}>
+                    <a className="btn btn--ghost" href={c.tel}>
                       <PhoneIcon />
                       {t(ui.call)}
                     </a>
@@ -187,17 +199,24 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
         )}
       </main>
 
-      {/* ---------- Closing: candlelight and a dua ---------- */}
+      {/* ---------- Closing ---------- */}
       <footer className="closing">
         <div className="closing__inner" data-reveal>
-          <div className="closing__diyas">
-            <img src={art.diyas} alt="" aria-hidden="true" loading="lazy" decoding="async" />
-          </div>
           <p className="dua">{t(view.footer.dua)}</p>
-          <Flourish className="closing__flourish" />
+          <Rule className="closing__rule" />
           <p className="thanks">{t(view.footer.thanks)}</p>
-          {view.signOff && <p className="signoff">{t(view.signOff)}</p>}
-          <p className="closing__date">{t(view.dateLine)}</p>
+          {view.signOff && (
+            <div className="signoff">
+              {view.footer.withLove && <p className="signoff__label">{t(view.footer.withLove)}</p>}
+              <p className="signoff__name">{t(view.signOff)}</p>
+            </div>
+          )}
+          <p className="closing__couple">
+            {t(couple.groom)} <span className="couple__and">{t(ui.and)}</span> {t(couple.bride)}
+          </p>
+          <p className="closing__date">
+            <bdi>{t(view.dates)}</bdi> · {t(view.city)}
+          </p>
           {view.music?.credit && <p className="credit">{view.music.credit}</p>}
         </div>
       </footer>
