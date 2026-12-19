@@ -1,46 +1,49 @@
 /* ==========================================================================
-   "Emerald & Ivory": a modern digital invitation. Deep emerald for the cover and the
-   closing, clean ivory for the celebrations, and type doing the work. No pictures.
-   One recurring device: a hairline eight-point star. It sits in the rules, on round
-   "seam" badges where sections meet (joined by hairlines, so the cards read as one
-   programme), and once, large and faint, drawing itself in behind the couple's names.
-   Colour: champagne/gold only on emerald; on ivory the accents are emerald.
-   Mobile-first (designed at 360–430px wide, checked up to desktop).
-   Type: Bodoni Moda 500 (names, headings, numerals; never italic), Jost 400/500
+   "Shahi Shaadi": a traditional Pakistani wedding invitation, Mughal in spirit.
+   Deep maroon and antique gold for the cover and the closing, warm cream for the
+   celebrations; marigold garlands (genda lari), a jharokha arch, a slowly turning
+   mandala, gold glints and drifting rose and marigold petals. Each event has its own
+   jewel colour inside an arch-topped card: emerald Nikkah, crimson Baraat, sapphire Walima.
+   Every ornament is drawn in code (no pictures). Mobile-first (360–430px wide).
+   Type: Marcellus (names, headings, numerals; upright, regal, never thin), Jost 400/500
          (everything people read), Gulzar (Urdu display), Noto Nastaliq (Urdu body),
          Amiri (Bismillah).
-   Motion: one calm scroll. Sections rise into view; nothing blocks the guest; nothing loops.
+   Motion: lively but gentle. The garland sways, the mandala turns, petals drift,
+   the names catch the light. Nothing blocks the guest; "reduce motion" stills it all.
    ========================================================================== */
 
 :root {
-  --emerald-deep: #0f261f;
-  --emerald-night: #14302a;
-  --emerald: #1d4038;
-  --emerald-soft: #2a5449;
-  --accent: #3a6658; /* emerald labels and motifs on ivory */
-  --paper: #f2efe9;
-  --card: #fdfcf9;
-  --ivory: #f5f0e6;
-  --champagne: #dcc79f;
-  --gold: #b39260;
-  --gold-ink: #85653a;
-  --ink: #1d2b27;
-  --ink-soft: #55615c;
-  --line: rgb(29 64 56 / 0.2);
-  --line-strong: rgb(29 64 56 / 0.34);
-  --line-dark: rgb(220 199 159 / 0.34);
-  --event-gap: 52px;
+  --maroon: #5e1020;
+  --maroon-deep: #3a0812;
+  --maroon-glow: #8c2439;
+  --gold: #c9a14a;
+  --gold-light: #ecd08a;
+  --gold-pale: #f7e8c0;
+  --gold-ink: #8a611c;
+  --paper: #f8eedb;
+  --card: #fffaf0;
+  --ivory: #fbf3e2;
+  --ink: #3b1d16;
+  --ink-soft: #6c4a3f;
+  --line: rgb(201 161 74 / 0.6);
+  --line-dark: rgb(236 208 138 / 0.45);
+  --emerald: #1d5a45;
+  --crimson: #9c1a32;
+  --sapphire: #23477a;
   /* used by the sender page */
-  --burgundy: #1d4038;
-  --cream: #f3eee5;
+  --burgundy: #6a1224;
+  --cream: #fbf3e2;
   --wa: #0d6b5c;
   --radius: 14px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --serif: var(--font-display), "Bodoni Moda", Didot, Georgia, serif;
+  --serif: var(--font-display), "Marcellus", Georgia, serif;
   --sans: var(--font-sans), "Jost", "Helvetica Neue", Arial, sans-serif;
   --text: var(--sans);
   --font-ur: var(--font-urdu), "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
   --font-ur-display: var(--font-urdu-display), var(--font-urdu), "Noto Nastaliq Urdu", serif;
+  /* a faint Mughal ogee trellis, used on the maroon (gold) and on the cream (deeper gold) */
+  --jaali-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='60' viewBox='0 0 44 60'%3E%3Cg fill='none' stroke='%23ecd08a' stroke-width='0.7'%3E%3Cpath d='M22 0C44 15 44 15 22 30C0 45 0 45 22 60M22 0C0 15 0 15 22 30C44 45 44 45 22 60'/%3E%3C/g%3E%3Cg fill='%23ecd08a'%3E%3Ccircle cx='22' cy='30' r='1.6'/%3E%3Ccircle cx='22' cy='0' r='1.6'/%3E%3Ccircle cx='22' cy='60' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --jaali-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='60' viewBox='0 0 44 60'%3E%3Cg fill='none' stroke='%23a67c2e' stroke-width='0.7' stroke-opacity='0.12'%3E%3Cpath d='M22 0C44 15 44 15 22 30C0 45 0 45 22 60M22 0C0 15 0 15 22 30C44 45 44 45 22 60'/%3E%3C/g%3E%3Cg fill='%23a67c2e' fill-opacity='0.16'%3E%3Ccircle cx='22' cy='30' r='1.6'/%3E%3Ccircle cx='22' cy='0' r='1.6'/%3E%3Ccircle cx='22' cy='60' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
   color-scheme: only light;
 }
 
@@ -54,7 +57,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   overflow-x: hidden;
-  background: var(--emerald-night);
+  background: var(--maroon-deep);
 }
 
 body {
@@ -125,97 +128,44 @@ button {
   font-family: var(--serif);
 }
 
-/* ---------- The motif in a rule: hairline · star · hairline ---------- */
+/* ---------- The divider: gold lines, a marigold at the centre ---------- */
 .rule {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  width: 150px;
+  gap: 10px;
+  width: 170px;
   margin: 0 auto;
-  color: var(--accent);
 }
-.rule::before,
-.rule::after {
-  content: "";
+.rule i {
+  position: relative;
   flex: 1;
   height: 1px;
-  background: linear-gradient(to left, currentColor, transparent);
-  opacity: 0.75;
+  background: linear-gradient(to left, var(--gold), transparent);
 }
-.rule::after {
-  background: linear-gradient(to right, currentColor, transparent);
+.rule i:last-child {
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+/* a gold bead near the flower */
+.rule i::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: 6px;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.rule i:last-child::after {
+  right: auto;
+  left: 6px;
 }
 .rule svg {
-  width: 17px;
-  height: 17px;
-  flex: none;
-}
-
-/* ---------- Seam badges: the star in a small circle, set on the line where sections meet ---------- */
-.seam {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  background: var(--paper);
-  color: var(--accent);
-  transform: translate(-50%, -50%);
-}
-.seam svg {
-  width: 19px;
-  height: 19px;
-}
-/* cover → celebrations: the badge on the seam, a hairline leading down to the title */
-.seam--top::after {
-  content: "";
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 50%;
-  width: 1px;
-  height: 34px;
-  background: linear-gradient(var(--line-strong), transparent);
-}
-/* each card wears a smaller badge on its top edge; from the second card on, a hairline
-   runs up from it to the card before, so the three events read as one programme */
-.seam--event {
-  width: 36px;
-  height: 36px;
-  background: var(--card);
-}
-.seam--event svg {
   width: 18px;
   height: 18px;
-}
-.event + .event .seam--event::before {
-  content: "";
-  position: absolute;
-  bottom: calc(100% + 1px);
-  left: 50%;
-  width: 1px;
-  height: calc(var(--event-gap) - 18px);
-  background: var(--line-strong);
-}
-/* celebrations → closing: a hairline coming down into the badge on the emerald */
-.seam--closing {
-  border-color: var(--line-dark);
-  background: var(--emerald-night);
-  color: var(--champagne);
-}
-.seam--closing::before {
-  content: "";
-  position: absolute;
-  bottom: calc(100% + 1px);
-  left: 50%;
-  width: 1px;
-  height: 46px;
-  background: linear-gradient(transparent, var(--line-strong));
+  flex: none;
+  overflow: visible;
 }
 
 /* ---------- Floating controls: small, quiet, out of the way ---------- */
@@ -230,7 +180,7 @@ button {
   padding: 0 2px;
   border: 1px solid var(--line-dark);
   border-radius: 999px;
-  background: rgb(20 48 42 / 0.86);
+  background: rgb(58 8 18 / 0.82);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   direction: ltr;
@@ -241,7 +191,7 @@ button {
   padding: 0 10px;
   border: 0;
   background: none;
-  color: rgb(245 240 230 / 0.55);
+  color: rgb(251 243 226 / 0.55);
   font-family: var(--sans);
   font-size: 0.66rem;
   font-weight: 500;
@@ -256,10 +206,9 @@ button {
   padding-bottom: 4px;
 }
 .lang-toggle button[aria-pressed="true"] {
-  color: var(--champagne);
+  color: var(--gold-light);
 }
 .lang-toggle button::after {
-  /* a comfortable tap area around the small label */
   content: "";
   position: absolute;
   inset: -8px -2px;
@@ -282,10 +231,10 @@ button {
   padding: 0;
   border: 1px solid var(--line-dark);
   border-radius: 50%;
-  background: rgb(20 48 42 / 0.86);
+  background: rgb(58 8 18 / 0.82);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  color: var(--champagne);
+  color: var(--gold-light);
   cursor: pointer;
 }
 .music-btn svg {
@@ -315,90 +264,291 @@ button {
 /* ---------- The invitation ---------- */
 .inv {
   min-height: 100vh;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: var(--jaali-ink);
+  background-size: 44px 60px;
+  background-position: center top;
 }
 
-/* ---------- Cover: the complete invitation on one screen, on deep emerald ---------- */
+/* ---------- Maroon settings: cover, closing, home ---------- */
 .cover,
 .home,
 .closing {
-  background:
-    radial-gradient(120% 60% at 50% 0%, rgb(54 102 88 / 0.5) 0%, transparent 70%),
-    radial-gradient(100% 50% at 50% 100%, rgb(5 20 16 / 0.55) 0%, transparent 80%),
-    var(--emerald-night);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--maroon);
+  background-image:
+    radial-gradient(90% 55% at 50% 38%, rgb(140 36 57 / 0.75) 0%, transparent 70%),
+    radial-gradient(120% 60% at 50% 110%, rgb(20 2 6 / 0.7) 0%, transparent 70%),
+    var(--jaali-gold);
+  background-size:
+    100% 100%,
+    100% 100%,
+    44px 60px;
+  background-position: center top;
   color: var(--ivory);
 }
+/* tone the gold trellis down to a whisper */
+.cover::before,
+.home::before,
+.closing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(94 16 32 / 0.86);
+  pointer-events: none;
+}
+.cover::before {
+  background: radial-gradient(90% 55% at 50% 40%, rgb(122 28 48 / 0.82), rgb(80 12 26 / 0.9) 70%);
+}
+
+/* ---------- Cover: the complete invitation on one screen ---------- */
 .cover {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 76px 30px max(40px, calc(env(safe-area-inset-bottom) + 28px));
+  padding: 92px 30px max(40px, calc(env(safe-area-inset-bottom) + 28px));
   text-align: center;
-}
-/* one fine hairline holding the composition on the screen */
-.cover__frame {
-  position: absolute;
-  inset: 12px;
-  border: 1px solid rgb(220 199 159 / 0.22);
-  pointer-events: none;
-}
-/* the large, faint star behind the names; its lines draw themselves in once */
-.cover__motif {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(122vw, 600px);
-  height: auto;
-  max-width: none;
-  color: var(--champagne);
-  opacity: 0.09;
-  transform: translate(-50%, -52%);
-  pointer-events: none;
-}
-.cover__motif * {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 2.8s cubic-bezier(0.45, 0, 0.2, 1) 0.3s forwards;
-}
-.cover__motif :nth-child(2) {
-  animation-delay: 0.5s;
-}
-.cover__motif :nth-child(n + 3) {
-  animation-delay: 0.75s;
-}
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
 }
 .cover__inner {
   position: relative;
+  z-index: 3;
   width: min(100%, 30rem);
   margin-block: auto;
 }
 
-.bismillah {
-  margin: 0 0 26px;
-  font-family: var(--font-bismillah), "Amiri", serif;
-  font-size: 1.3rem;
-  line-height: 1.8;
-  color: var(--champagne);
+/* the jharokha arch: crown at the top, straight double lines down the sides */
+.arch {
+  position: absolute;
+  top: 62px;
+  bottom: 12px;
+  left: 50%;
+  z-index: 1;
+  width: min(100% - 24px, 600px);
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: arch-open 1.6s var(--ease) 0.1s both;
 }
-/* "Dear" quietly in the sans; the guest's own name set in the display face */
+@keyframes arch-open {
+  from {
+    clip-path: inset(0 50% 0 50%);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(-40px -10px -10px -10px);
+    opacity: 1;
+  }
+}
+.arch__crown {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 132px;
+  max-width: none;
+  overflow: visible;
+}
+.arch__line {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.3;
+  vector-effect: non-scaling-stroke;
+}
+.arch__line--inner {
+  stroke-opacity: 0.55;
+  stroke-width: 1;
+}
+.arch__sides {
+  position: absolute;
+  top: 131px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border: 1.3px solid var(--gold);
+  border-top: 0;
+}
+.arch__sides::before {
+  content: "";
+  position: absolute;
+  inset: 0 7px 7px;
+  border: 1px solid rgb(201 161 74 / 0.55);
+  border-top: 0;
+}
+/* the gold finial on the arch's point */
+.arch__finial,
+.crown__finial {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 0 50% 50% 50%;
+  background: linear-gradient(135deg, var(--gold-pale), var(--gold) 70%);
+  transform: translateX(-50%) rotate(45deg);
+}
+.arch__finial::after,
+.crown__finial::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold-light);
+}
+
+/* the marigold garland across the top; its strings sway */
+.toran {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 4;
+  width: 1560px;
+  height: 112px;
+  transform: translateX(-50%) scale(1.22);
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+.toran svg {
+  display: block;
+  max-width: none;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px rgb(30 2 8 / 0.45));
+  animation: toran-in 1.3s var(--ease) both;
+}
+@keyframes toran-in {
+  from {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}
+.toran__string {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: sway 3.4s ease-in-out var(--d, 0s) infinite alternate;
+}
+@keyframes sway {
+  from {
+    transform: rotate(-3.5deg);
+  }
+  to {
+    transform: rotate(3.5deg);
+  }
+}
+
+/* the mandala turning slowly behind the names */
+.mandala {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  z-index: 2;
+  width: min(128vw, 640px);
+  height: auto;
+  max-width: none;
+  color: var(--gold-light);
+  opacity: 0.13;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation:
+    mandala-in 2.6s ease 0.3s both,
+    spin 160s linear infinite;
+}
+@keyframes mandala-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* gold glints */
+.sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.sparkle {
+  position: absolute;
+  fill: var(--gold-light);
+  opacity: 0;
+  animation: twinkle var(--dur) ease-in-out var(--d) infinite;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+/* rose and marigold petals drifting down the cover */
+.petals {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.petal {
+  position: absolute;
+  top: -30px;
+  opacity: 0;
+  animation: fall var(--dur) linear var(--d) infinite;
+}
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  8% {
+    opacity: 0.9;
+  }
+  30% {
+    transform: translate3d(var(--sway), 30vh, 0) rotate(calc(var(--spin) * 0.3));
+  }
+  60% {
+    transform: translate3d(calc(var(--sway) * -0.7), 62vh, 0) rotate(calc(var(--spin) * 0.6));
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sway), 108vh, 0) rotate(var(--spin));
+  }
+}
+
+.bismillah {
+  margin: 0 0 24px;
+  font-family: var(--font-bismillah), "Amiri", serif;
+  font-size: 1.38rem;
+  line-height: 1.8;
+  color: var(--gold-light);
+}
 .cover__greeting {
   margin: 0 0 10px;
   font-size: 1.05rem;
   line-height: 1.45;
-  color: rgb(245 240 230 / 0.8);
+  color: rgb(251 243 226 / 0.82);
   text-wrap: balance;
 }
 .cover__greeting .name-latin {
   font-family: var(--serif);
-  font-weight: 500;
-  font-size: 1.38rem;
+  font-size: 1.36rem;
   color: var(--ivory);
 }
 .cover__greeting:lang(ur) {
@@ -411,10 +561,10 @@ button {
 }
 .cover__lead {
   max-width: 21rem;
-  margin: 0 auto 30px;
+  margin: 0 auto 28px;
   font-size: 0.98rem;
   line-height: 1.7;
-  color: rgb(245 240 230 / 0.74);
+  color: rgb(251 243 226 / 0.78);
   text-wrap: balance;
 }
 .cover__lead:lang(ur) {
@@ -430,7 +580,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin: 0;
   font-weight: 400;
 }
@@ -442,23 +592,43 @@ button {
 }
 .couple__name {
   font-family: var(--serif);
-  font-size: clamp(2.3rem, 11vw, 3.3rem);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.005em;
-  color: var(--ivory);
+  font-size: clamp(2.15rem, 10.4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--gold-light);
   text-wrap: balance;
+}
+/* the names in gold leaf, catching the light every few seconds */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .couple__name:lang(en) {
+    background-image: linear-gradient(100deg, #d9b260 0%, #f6e3a8 18%, #c99a3c 36%, #e8c877 46%, #fff6d8 50%, #e8c877 54%, #c99a3c 64%, #f3dc9a 82%, #d6ab55 100%);
+    background-size: 240% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 5px rgb(25 2 8 / 0.45));
+    animation: gold-sheen 7s ease-in-out 1.4s infinite;
+  }
+}
+@keyframes gold-sheen {
+  0% {
+    background-position: 100% 0;
+  }
+  38%,
+  100% {
+    background-position: 0 0;
+  }
 }
 .couple__name:lang(ur) {
   font-family: var(--font-ur-display);
   font-size: clamp(2.2rem, 10vw, 3rem);
   line-height: 1.9;
 }
-/* "SON OF  Mr. & Mrs. …": a small spaced label, then the parents' names, upright and clear */
 .couple__parents {
   font-size: 0.98rem;
   line-height: 1.5;
-  color: rgb(245 240 230 / 0.82);
+  color: rgb(251 243 226 / 0.85);
   text-wrap: balance;
 }
 .couple__rel {
@@ -468,7 +638,7 @@ button {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   vertical-align: 0.12em;
-  color: var(--champagne);
+  color: var(--gold-light);
 }
 .couple__parents:lang(ur) {
   font-family: var(--font-ur);
@@ -482,27 +652,25 @@ button {
 }
 .couple__and {
   font-family: var(--serif);
-  font-weight: 500;
-  font-size: 1.7rem;
+  font-size: 1.75rem;
   line-height: 1;
   color: var(--gold);
 }
-/* on the cover the "&" sits between two short hairlines */
 .couple > .couple__and {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-block: 2px;
+  gap: 14px;
+  margin-block: 4px;
 }
 .couple > .couple__and::before,
 .couple > .couple__and::after {
   content: "";
-  width: 34px;
+  width: 40px;
   height: 1px;
-  background: linear-gradient(to left, rgb(179 146 96 / 0.7), transparent);
+  background: linear-gradient(to left, var(--gold), transparent);
 }
 .couple > .couple__and::after {
-  background: linear-gradient(to right, rgb(179 146 96 / 0.7), transparent);
+  background: linear-gradient(to right, var(--gold), transparent);
 }
 .couple__and:lang(ur) {
   font-family: var(--font-ur-display);
@@ -511,18 +679,17 @@ button {
 }
 
 .cover__rule {
-  margin: 34px auto 16px;
-  color: var(--champagne);
+  margin: 28px auto 14px;
 }
 .cover__when {
   margin: 0;
   padding-inline-start: 0.24em;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.24em;
   line-height: 1.8;
   text-transform: uppercase;
-  color: var(--champagne);
+  color: var(--gold-light);
 }
 .cover__when:lang(ur) {
   font-size: 1rem;
@@ -533,31 +700,33 @@ button {
   opacity: 0.7;
 }
 
-/* "View the celebrations": a fine outlined button with a slowly nudging chevron */
+/* "View the celebrations": a gold pill with a fine inner line */
 .cover__next {
   position: relative;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 46px;
-  margin-top: 40px;
-  padding: 0 20px 0 24px;
-  border: 1px solid rgb(220 199 159 / 0.55);
-  border-radius: 2px;
-  background: transparent;
-  color: var(--champagne);
+  min-height: 48px;
+  margin-top: 36px;
+  padding: 0 22px 0 26px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: rgb(58 8 18 / 0.45);
+  box-shadow:
+    inset 0 0 0 3px rgb(58 8 18 / 0.6),
+    inset 0 0 0 4px rgb(236 208 138 / 0.35);
+  color: var(--gold-light);
   font-family: var(--sans);
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   cursor: pointer;
-  transition:
-    background 0.3s ease,
-    color 0.3s ease;
+  transition: background 0.3s ease;
 }
 .cover__next:hover {
-  background: rgb(220 199 159 / 0.1);
+  background: rgb(201 161 74 / 0.18);
 }
 .cover__next:lang(ur) {
   font-family: var(--font-ur);
@@ -567,8 +736,7 @@ button {
 .cover__next svg {
   width: 15px;
   height: 15px;
-  /* a few gentle nudges after the cover arrives, then still */
-  animation: nudge 2.6s ease-in-out 2s 3;
+  animation: nudge 2.6s ease-in-out 2.2s infinite;
 }
 @keyframes nudge {
   0%,
@@ -581,47 +749,33 @@ button {
   }
 }
 
-/* The cover's opening: a calm, staggered fade (about 1.6 s; never blocks scrolling) */
+/* the cover's opening: lines arrive one after another (about 1.6 s; never blocks scrolling) */
 .cover__inner > *,
 .cover__next {
   animation: arrive 1.1s var(--ease) both;
 }
 .cover__inner > :nth-child(1) {
-  animation-delay: 0.05s;
+  animation-delay: 0.35s;
 }
 .cover__inner > :nth-child(2) {
-  animation-delay: 0.2s;
+  animation-delay: 0.5s;
 }
 .cover__inner > :nth-child(3) {
-  animation-delay: 0.32s;
+  animation-delay: 0.62s;
 }
 .cover__inner > :nth-child(4) {
-  animation-delay: 0.48s;
+  animation-delay: 0.78s;
 }
 .cover__inner > :nth-child(n + 5) {
-  animation-delay: 0.7s;
+  animation-delay: 1s;
 }
 .cover__next {
-  animation-delay: 0.95s;
-}
-/* the rule under the names opens outwards from its star */
-.cover__rule::before,
-.cover__rule::after {
-  animation: open-line 1.1s var(--ease) 1s both;
-  transform-origin: right;
-}
-.cover__rule::after {
-  transform-origin: left;
-}
-@keyframes open-line {
-  from {
-    transform: scaleX(0);
-  }
+  animation-delay: 1.2s;
 }
 @keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -637,47 +791,46 @@ button {
 }
 .js-reveal [data-reveal]:not([data-shown]) {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(22px);
 }
 
-/* ---------- The celebrations, on ivory paper ---------- */
+/* ---------- The celebrations, on cream ---------- */
 .page {
   position: relative;
   max-width: 32rem;
   margin: 0 auto;
-  padding: 84px 18px 8px;
+  padding: 76px 18px 8px;
 }
 .section-head {
-  margin-bottom: 34px;
+  margin-bottom: 30px;
   text-align: center;
 }
 .section-title {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(2rem, 9vw, 2.4rem);
+  font-weight: 400;
+  font-size: clamp(2.05rem, 9.4vw, 2.5rem);
   line-height: 1.15;
-  color: var(--ink);
+  color: var(--maroon);
 }
 .section-title:lang(ur) {
   font-family: var(--font-ur-display);
-  font-size: 2rem;
+  font-size: 2.1rem;
   line-height: 2;
 }
 .section-title--small {
   font-size: 1.7rem;
 }
-/* "18 days to go" (filled in by the browser; the line keeps its height so nothing jumps) */
 .countdown {
   min-height: 1.5em;
   margin: 14px 0 0;
   padding-inline-start: 0.26em;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.26em;
   line-height: 1.5;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--crimson);
 }
 .countdown:lang(ur) {
   min-height: 2em;
@@ -685,78 +838,153 @@ button {
   line-height: 2;
 }
 
+/* the cards stand apart, room above each for its arch and the garland string */
 .events__list {
   display: grid;
-  gap: var(--event-gap);
-  padding-top: 18px; /* room for the first card's badge */
+  row-gap: 132px;
+  padding-top: 92px;
 }
 
-/* One event: a clean ivory card with a single fine edge */
+/* One event: a cream card in a gold double line, topped by an arch */
 .event,
 .note,
 .contact {
   position: relative;
-  padding: 44px 26px 34px;
-  border: 1px solid var(--line);
+  padding: 34px 26px 36px;
+  border: 1px solid var(--gold);
   background: var(--card);
   text-align: center;
-  box-shadow: 0 24px 48px -36px rgb(20 48 42 / 0.45);
+  box-shadow:
+    inset 0 0 0 6px var(--card),
+    inset 0 0 0 7px rgb(201 161 74 / 0.5),
+    0 22px 44px -30px rgb(90 16 30 / 0.45);
 }
 .event {
-  padding-top: 46px;
+  --ev: var(--maroon);
+  padding: 30px 24px 54px;
 }
-/* 01 / 02 / 03 in the card's badge */
-.seam--num {
-  width: 36px;
-  height: 36px;
-  padding-inline-start: 0.12em;
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  line-height: 1;
-  font-variant-numeric: lining-nums tabular-nums;
+.event[data-event="nikkah"] {
+  --ev: var(--emerald);
 }
-.seam--num:lang(ur) {
-  font-family: var(--sans);
+.event[data-event="baraat"] {
+  --ev: var(--crimson);
+}
+.event[data-event="walima"] {
+  --ev: var(--sapphire);
+}
+
+/* the arch on top of the card */
+.crown {
+  position: absolute;
+  right: -1px;
+  bottom: 100%;
+  left: -1px;
+  height: 84px;
+  pointer-events: none;
+}
+.crown svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+}
+.crown__fill {
+  fill: var(--card);
+}
+.crown__panel {
+  fill: var(--ev);
+  stroke: rgb(236 208 138 / 0.7);
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+.crown__line {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.crown__line--inner {
+  stroke-opacity: 0.5;
+  stroke-width: 1;
+}
+.crown__finial {
+  top: -8px;
+}
+.crown__label {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  left: 0;
+  color: var(--gold-pale);
+}
+.crown__label :lang(ur) {
+  display: block;
+  font-family: var(--font-ur-display);
+  font-size: 1.5rem;
+  line-height: 1.75;
+}
+.crown__label :lang(en) {
+  display: block;
+  padding-bottom: 10px;
+  padding-inline-start: 0.3em;
+  font-family: var(--serif);
+  font-size: 0.86rem;
+  letter-spacing: 0.3em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* the little marigold string from the card above down to this card's arch */
+.thread {
+  position: absolute;
+  bottom: calc(100% + 86px);
+  left: 50%;
+  width: 16px;
+  height: 46px;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+.event:first-child .thread {
+  display: none;
+}
+
+/* gold paisleys in the lower corners */
+.paisley {
+  position: absolute;
+  bottom: 12px;
+  width: 34px;
+  height: 34px;
+  color: var(--gold);
+}
+.paisley--start {
+  left: 12px;
+  transform: scaleX(-1);
+}
+.paisley--end {
+  right: 12px;
 }
 
 .event__name {
   margin: 0;
   font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(2.3rem, 10.5vw, 2.7rem);
-  line-height: 1.1;
-  color: var(--ink);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 10vw, 2.6rem);
+  line-height: 1.15;
+  color: var(--ev);
 }
 .event__name:lang(ur) {
   font-family: var(--font-ur-display);
   font-size: 2.3rem;
   line-height: 1.8;
 }
-.event__alt {
-  margin: 4px 0 0;
-  font-family: var(--font-ur-display);
-  font-size: 1.2rem;
-  line-height: 1.9;
-  color: var(--accent);
-}
-.event__alt:lang(en) {
-  margin-top: 8px;
-  padding-inline-start: 0.26em;
-  font-family: var(--sans);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.26em;
-  line-height: 1.6;
-  text-transform: uppercase;
-}
 
-/* the stationery date block: WEEKDAY | MONTH · DAY · YEAR | TIME */
+/* the date block: WEEKDAY | MONTH · DAY · YEAR | TIME */
 .when {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  margin: 26px 0 0;
+  margin: 22px 0 0;
 }
 .when__side {
   padding: 11px 2px 10px;
@@ -787,7 +1015,7 @@ button {
   letter-spacing: 0.24em;
   line-height: 1;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--gold-ink);
 }
 .when__month:lang(ur) {
   font-size: 0.95rem;
@@ -796,10 +1024,9 @@ button {
 .when__day {
   margin: 6px 0 5px;
   font-family: var(--serif);
-  font-weight: 500;
-  font-size: 3.5rem;
+  font-size: 3.4rem;
   line-height: 1;
-  color: var(--ink);
+  color: var(--ev);
 }
 .event__date {
   margin: 20px 0 0;
@@ -824,22 +1051,20 @@ button {
 }
 .event__extra li:lang(ur) {
   font-family: var(--font-ur);
-  font-size: 1rem;
 }
 .event__extra-dot {
-  width: 4px;
-  height: 4px;
-  background: var(--accent);
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
   transform: rotate(45deg);
 }
 
 .venue {
-  margin-top: 24px;
+  margin-top: 22px;
 }
 .venue__name {
   margin: 0;
   font-family: var(--serif);
-  font-weight: 500;
   font-size: 1.32rem;
   line-height: 1.3;
   color: var(--ink);
@@ -857,7 +1082,7 @@ button {
   font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--gold-ink);
 }
 .venue__city:lang(ur) {
   font-size: 0.95rem;
@@ -875,7 +1100,7 @@ button {
   font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--gold-ink);
 }
 .dress__text {
   margin: 0;
@@ -909,7 +1134,7 @@ button {
   display: grid;
   gap: 10px;
   max-width: 19rem;
-  margin: 28px auto 0;
+  margin: 26px auto 0;
 }
 .btn {
   display: flex;
@@ -918,7 +1143,7 @@ button {
   gap: 10px;
   min-height: 52px;
   padding: 8px 22px;
-  border: 1px solid var(--emerald);
+  border: 1px solid var(--burgundy);
   border-radius: 999px;
   font-family: var(--sans);
   font-size: 1rem;
@@ -930,12 +1155,13 @@ button {
   transition:
     background 0.25s ease,
     color 0.25s ease,
-    transform 0.15s ease;
+    transform 0.15s ease,
+    filter 0.25s ease;
 }
-/* on the invitation: crisp rectangles, small spaced capitals */
+/* on the invitation: the event's own colour, a fine gold line inside, small spaced capitals */
 .inv .btn {
   min-height: 50px;
-  border-radius: 2px;
+  border-radius: 6px;
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -956,20 +1182,28 @@ button {
   flex: none;
 }
 .btn--solid {
-  background: var(--emerald);
-  color: #f6f1e7;
+  background: var(--burgundy);
+  color: #fff8e8;
+}
+.inv .btn--solid {
+  --b: var(--ev, var(--maroon));
+  border-color: var(--b);
+  background: var(--b);
+  box-shadow:
+    inset 0 0 0 3px var(--b),
+    inset 0 0 0 4px rgb(236 208 138 / 0.55);
 }
 .btn--solid:hover {
-  background: var(--emerald-soft);
+  filter: brightness(1.12);
 }
 .btn--ghost {
   background: transparent;
-  color: var(--emerald);
-  border-color: rgb(29 64 56 / 0.36);
+  color: var(--ev, var(--maroon));
+  border-color: var(--gold);
 }
 .btn--ghost:hover,
 .cal[open] summary {
-  background: rgb(29 64 56 / 0.06);
+  background: rgb(201 161 74 / 0.12);
 }
 .btn--wa {
   background: var(--wa);
@@ -987,6 +1221,7 @@ button {
   margin-top: 8px;
   padding: 10px;
   border: 1px solid var(--line);
+  border-radius: 6px;
   background: var(--paper);
 }
 .hint {
@@ -1004,10 +1239,10 @@ button {
 .note__title {
   margin: 0 0 8px;
   font-family: var(--serif);
-  font-weight: 500;
+  font-weight: 400;
   font-size: 1.5rem;
   line-height: 1.3;
-  color: var(--ink);
+  color: var(--maroon);
 }
 .note__title:lang(ur) {
   font-family: var(--font-ur-display);
@@ -1031,10 +1266,9 @@ button {
 .contact__name {
   margin: 0;
   font-family: var(--serif);
-  font-weight: 500;
   font-size: 1.6rem;
   line-height: 1.2;
-  color: var(--ink);
+  color: var(--maroon);
 }
 .contact__name:lang(ur) {
   font-family: var(--font-ur-display);
@@ -1052,23 +1286,28 @@ button {
   margin: 0 auto;
 }
 
-/* ---------- Closing: back to emerald ---------- */
+/* ---------- Closing: back to maroon, under another garland ---------- */
 .closing {
-  position: relative;
-  margin-top: 80px;
-  padding: 88px 28px max(120px, calc(env(safe-area-inset-bottom) + 96px));
+  margin-top: 84px;
+  padding: 150px 28px max(120px, calc(env(safe-area-inset-bottom) + 96px));
   text-align: center;
 }
 .closing__inner {
+  position: relative;
+  z-index: 3;
   max-width: 26rem;
   margin: 0 auto;
+}
+.closing .mandala {
+  top: 50%;
+  width: min(120vw, 560px);
+  opacity: 0.1;
 }
 .dua {
   margin: 0;
   font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(1.55rem, 6.6vw, 1.9rem);
-  line-height: 1.35;
+  font-size: clamp(1.6rem, 6.8vw, 1.95rem);
+  line-height: 1.4;
   color: var(--ivory);
   text-wrap: balance;
 }
@@ -1078,13 +1317,12 @@ button {
   line-height: 2.3;
 }
 .closing__rule {
-  margin: 30px auto 26px;
-  color: var(--champagne);
+  margin: 28px auto 24px;
 }
 .thanks {
   margin: 0;
   font-size: 1.02rem;
-  color: rgb(245 240 230 / 0.82);
+  color: rgb(251 243 226 / 0.84);
   text-wrap: balance;
 }
 .signoff {
@@ -1097,7 +1335,7 @@ button {
   font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--champagne);
+  color: var(--gold-light);
 }
 .signoff__label:lang(ur) {
   font-size: 1rem;
@@ -1105,9 +1343,8 @@ button {
 .signoff__name {
   margin: 0;
   font-family: var(--serif);
-  font-weight: 500;
-  font-size: 1.15rem;
-  line-height: 1.4;
+  font-size: 1.18rem;
+  line-height: 1.45;
   color: var(--ivory);
   text-wrap: balance;
 }
@@ -1117,12 +1354,11 @@ button {
   line-height: 2.1;
 }
 .closing__couple {
-  margin: 56px 0 0;
+  margin: 52px 0 0;
   font-family: var(--serif);
-  font-weight: 500;
-  font-size: 1.4rem;
+  font-size: 1.45rem;
   line-height: 1.3;
-  color: var(--champagne);
+  color: var(--gold-light);
 }
 .closing__couple:lang(ur) {
   font-family: var(--font-ur-display);
@@ -1136,11 +1372,11 @@ button {
 .closing__date {
   margin: 10px 0 0;
   padding-inline-start: 0.24em;
-  font-size: 0.64rem;
+  font-size: 0.66rem;
   font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgb(220 199 159 / 0.7);
+  color: rgb(236 208 138 / 0.75);
 }
 .closing__date:lang(ur) {
   font-size: 0.95rem;
@@ -1148,38 +1384,40 @@ button {
 .credit {
   margin: 14px 0 0;
   font-size: 0.85rem;
-  color: rgb(245 240 230 / 0.6);
+  color: rgb(251 243 226 / 0.6);
 }
 
-/* ---------- Home page / wrong link: the cover setting, no event details ---------- */
+/* ---------- Home page / wrong link: the arch and garland, no event details ---------- */
 .home {
-  position: relative;
   display: grid;
   place-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 56px 30px;
+  padding: 140px 34px 56px;
   text-align: center;
+}
+.home::before {
+  background: radial-gradient(90% 55% at 50% 45%, rgb(122 28 48 / 0.82), rgb(80 12 26 / 0.9) 70%);
 }
 .home__inner {
   position: relative;
-  width: min(100%, 26rem);
+  z-index: 3;
+  width: min(100%, 24rem);
 }
 .home__title {
   margin: 0;
   font-family: var(--serif);
-  font-weight: 500;
+  font-weight: 400;
   font-size: clamp(2rem, 9vw, 2.6rem);
   line-height: 1.2;
-  color: var(--ivory);
+  color: var(--gold-light);
 }
 .home__rule {
   margin: 20px auto 22px;
-  color: var(--champagne);
 }
 .home__body {
   margin: 0;
-  color: rgb(245 240 230 / 0.82);
+  color: rgb(251 243 226 / 0.84);
 }
 .home__ur {
   margin-top: 26px;
@@ -1193,7 +1431,7 @@ button {
   font-weight: 400;
   font-size: 1.6rem;
   line-height: 2.2;
-  color: var(--champagne);
+  color: var(--gold-light);
 }
 
 /* ---------- Larger screens: a little more room ---------- */
@@ -1201,33 +1439,40 @@ button {
   body {
     font-size: 18px;
   }
-  .cover__frame {
-    inset: 18px;
-  }
   .event {
     padding-inline: 40px;
+  }
+  .crown {
+    height: 96px;
+  }
+  .thread {
+    bottom: calc(100% + 98px);
+  }
+  .events__list {
+    row-gap: 144px;
+    padding-top: 104px;
   }
 }
 
 /* short phones (or landscape): keep the whole cover on one screen where possible */
 @media (max-height: 700px) {
   .cover {
-    padding-top: 62px;
+    padding-top: 84px;
   }
   .bismillah {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .cover__lead {
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
   .couple__name {
-    font-size: clamp(2.1rem, 10vw, 2.8rem);
+    font-size: clamp(2rem, 9.6vw, 2.7rem);
   }
   .cover__rule {
-    margin-top: 26px;
+    margin-top: 22px;
   }
   .cover__next {
-    margin-top: 28px;
+    margin-top: 26px;
   }
 }
 
@@ -1247,7 +1492,7 @@ button {
   }
 }
 
-/* ---------- Reduced motion: everything simply in place ---------- */
+/* ---------- Reduced motion: everything simply in place, nothing drifting ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1257,6 +1502,13 @@ button {
     animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .petals,
+  .sparkles {
+    display: none;
+  }
+  .mandala {
+    transform: translate(-50%, -50%);
   }
 }
 

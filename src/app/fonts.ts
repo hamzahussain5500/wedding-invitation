@@ -1,18 +1,18 @@
 // Self-hosted fonts (copied / subsetted by scripts/prepare.mjs). All SIL Open Font License.
 //
-// The type system, in one sentence: Bodoni Moda at weight 500 (upright only, sturdy enough
-// for phone screens) for the few display moments (names, event names, the big date numerals,
+// The type system, in one sentence: Marcellus, a regal serif cut like a carved inscription
+// (solid strokes, no italic), for the display moments (names, event names, the big date numerals,
 // the dua), and Jost, a clean geometric sans, for everything people read: lines, labels, buttons.
 import localFont from "next/font/local";
 
 // Display: names, event names, numerals, the dua. Deliberately no italic.
 export const display = localFont({
-  src: [{ path: "../fonts/bodoni-500.woff2", weight: "500", style: "normal" }],
+  src: [{ path: "../fonts/marcellus-400.woff2", weight: "400", style: "normal" }],
   variable: "--font-display",
   display: "swap",
-  // (no names starting with a digit here, e.g. "Bodoni 72": next/font writes them unquoted,
+  // (no names starting with a digit here, e.g. "Trajan 3": next/font writes them unquoted,
   // which makes the whole font-family invalid)
-  fallback: ["Didot", "Georgia", "serif"],
+  fallback: ["Georgia", "serif"],
 });
 
 // Reading text, labels and buttons.

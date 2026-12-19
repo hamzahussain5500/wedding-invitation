@@ -1,14 +1,17 @@
 // Shown for the home page and any wrong / mistyped link. Reveals no event details:
-// just the invitation's cover setting and a polite note in both languages.
+// just the invitation's cover setting (the arch and garland) and a polite note in both languages.
 import { getUi } from "@/lib/content.server";
 
 import { Rule } from "./Rule";
+import { ArchFrame, MarigoldDefs, Toran } from "./Shahi";
 
 export function GenericNotice() {
   const ui = getUi();
   return (
     <main className="home">
-      <div className="cover__frame" aria-hidden="true" />
+      <MarigoldDefs />
+      <ArchFrame />
+      <Toran />
       <div className="home__inner">
         <h1 className="home__title">{ui.genericTitle.en}</h1>
         <Rule className="home__rule" />

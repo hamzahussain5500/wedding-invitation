@@ -1,39 +1,34 @@
-// One celebration in the programme: a round badge on its top edge carrying its number (01, 02,
-// 03; the star when the guest has a single event), joined to the card before it by a hairline,
-// then the event's name with its name in the other language
-// beneath, the date block (SUNDAY | JANUARY 3 2027 | 2:00 PM), any extra timings, the venue and
-// two clear buttons. It rises softly into view (data-reveal).
+// One celebration, set like a Mughal doorway: the card's top is a gold-outlined arch holding a
+// panel in the event's own colour (emerald Nikkah, crimson Baraat, sapphire Walima) with the
+// event's name in the other language; a short marigold string hangs from the card before. Below:
+// the event's name, the date block (SUNDAY | JANUARY 3 2027 | 2:00 PM), any extra timings, the
+// venue, two clear buttons, and a gold paisley in each lower corner. It rises softly into view.
 import type { EventView, Ui } from "@/lib/content.server";
 import type { Bi, Lang } from "@/lib/text";
 
 import { CalendarIcon, DownloadIcon, MapPinIcon } from "./icons";
-import { Seam } from "./Rule";
+import { CardCrown, Paisley, Thread } from "./Shahi";
 
 type Props = { event: EventView; lang: Lang; ui: Ui; index: number | null };
-
-export function EventCard({ event, lang, ui, index }: Props) {
+export function EventCard({ event, lang, ui }: Props) {
   const t = (b: Bi) => b[lang];
   const other: Lang = lang === "en" ? "ur" : "en";
   const headingId = `ev-${event.id}`;
   const p = event.parts;
 
   return (
-    <article className="event" aria-labelledby={headingId} data-reveal>
-      {index !== null ? (
-        <span className="seam seam--event seam--num" aria-hidden="true">
-          {String(index).padStart(2, "0")}
+    <article className="event" data-event={event.id} aria-labelledby={headingId} data-reveal>
+      <Thread />
+      <CardCrown>
+        <span lang={other} dir={other === "ur" ? "rtl" : "ltr"}>
+          {event.name[other]}
         </span>
-      ) : (
-        <Seam className="seam--event" />
-      )}
+      </CardCrown>
+      <Paisley className="paisley--start" />
+      <Paisley className="paisley--end" />
       <h3 id={headingId} className="event__name">
         {t(event.name)}
       </h3>
-      {event.name[other] !== event.name[lang] && (
-        <p className="event__alt" lang={other} dir={other === "ur" ? "rtl" : "ltr"} aria-hidden="true">
-          {event.name[other]}
-        </p>
-      )}
 
       {p ? (
         <div className="when" role="group" aria-label={`${t(event.date)}${event.time ? `, ${t(event.time)}` : ""}`}>

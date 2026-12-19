@@ -15,7 +15,8 @@ import { EventCard } from "./EventCard";
 import { ChatIcon, ChevronIcon, PhoneIcon } from "./icons";
 import { LanguageToggle } from "./LanguageToggle";
 import { MUSIC_START_EVENT, MusicButton } from "./MusicButton";
-import { CoverMotif, Rule, Seam } from "./Rule";
+import { Rule } from "./Rule";
+import { ArchFrame, Mandala, MarigoldDefs, PetalShower, Sparkles, Toran } from "./Shahi";
 
 export function Invitation({ view, defaultLang }: { view: InviteView; defaultLang: Lang }) {
   const [lang, setLang] = useState<Lang>(view.initialLang);
@@ -98,12 +99,16 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
 
   return (
     <div ref={rootRef} className="inv" lang={lang} dir={isUr ? "rtl" : "ltr"}>
+      <MarigoldDefs />
       <LanguageToggle lang={lang} onChange={setLang} label={t(ui.language)} />
 
       {/* ---------- Cover: the complete invitation on one screen ---------- */}
       <header className="cover">
-        <div className="cover__frame" aria-hidden="true" />
-        <CoverMotif />
+        <ArchFrame />
+        <Mandala className="cover__mandala" />
+        <Sparkles spots={COVER_GLINTS} />
+        <PetalShower />
+        <Toran />
         <div className="cover__inner">
           <p className="bismillah" lang="ar" dir="rtl">
             {view.bismillah}
@@ -153,10 +158,7 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
       </header>
 
       <main className="page">
-        {/* where the cover meets the page: the star on the seam, a hairline leading down */}
-        <Seam className="seam--top" />
-
-        {/* ---------- The celebrations: one programme, the cards joined by a hairline ---------- */}
+        {/* ---------- The celebrations: arch-topped cards, joined by little garland strings ---------- */}
         <section id="celebrations" className="events" aria-labelledby="events-title">
           <header className="section-head" data-reveal>
             <h2 id="events-title" className="section-title">
@@ -217,7 +219,9 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
 
       {/* ---------- Closing ---------- */}
       <footer className="closing">
-        <Seam className="seam--closing" />
+        <Toran />
+        <Mandala className="closing__mandala" />
+        <Sparkles spots={CLOSING_GLINTS} />
         <div className="closing__inner" data-reveal>
           <p className="dua">{t(view.footer.dua)}</p>
           <Rule className="closing__rule" />
@@ -242,6 +246,15 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
     </div>
   );
 }
+
+// Gold glints: [left %, top %, size px, delay s, duration s]
+const COVER_GLINTS: [number, number, number, number, number][] = [
+  [14, 30, 12, 0, 3.2], [86, 26, 10, 1.4, 3.8], [9, 62, 9, 2.2, 3.4], [91, 58, 12, 0.7, 4.2],
+  [22, 84, 10, 1.9, 3.6], [80, 80, 9, 2.8, 3.1], [50, 21, 8, 3.3, 4],
+];
+const CLOSING_GLINTS: [number, number, number, number, number][] = [
+  [12, 30, 10, 0.4, 3.6], [88, 34, 12, 1.6, 3.2], [18, 76, 9, 2.4, 4], [84, 72, 10, 0.9, 3.4],
+];
 
 /**
  * Whole days from today (in Pakistan) to the first of these dates that is today or later;
