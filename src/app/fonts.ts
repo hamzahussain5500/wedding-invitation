@@ -15,6 +15,15 @@ export const display = localFont({
   fallback: ["Georgia", "serif"],
 });
 
+// The couple's names only: Cinzel Decorative 700, regal capitals with fine flourishes (fancy,
+// but upright and easy to read; no script or calligraphy).
+export const names = localFont({
+  src: [{ path: "../fonts/cinzel-decorative-700.woff2", weight: "700", style: "normal" }],
+  variable: "--font-names",
+  display: "swap",
+  fallback: ["Georgia", "serif"],
+});
+
 // Reading text, labels and buttons.
 export const sans = localFont({
   src: [

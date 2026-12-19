@@ -175,7 +175,7 @@ Music **autoplays**: it tries to start as soon as the invitation loads. Phones (
 
 ## 9. Design, animation and performance
 
-**Look ("Shahi Shaadi").** A traditional Pakistani invitation, Mughal in spirit: deep maroon and antique gold for the cover and the closing, warm cream with a faint ogee trellis (jaali) for the celebrations. A **marigold garland** (genda lari) hangs across the top of the cover and the closing. The cover sits inside a fine gold **jharokha arch**, with a gold **mandala** behind the names. Each event card has an **arched top** holding a panel in the event's own colour (emerald Nikkah, crimson Baraat, sapphire Walima) with its name in the other language, gold paisleys in its lower corners, and a little marigold string hanging down to it from the card above. Every ornament is drawn in code; there are no pictures, so nothing can sit crooked or look blurry. Fonts (all open-licence and self-hosted, never italic, no thin weights): **Marcellus**, a regal inscription serif, for names, event names, the large date numerals and the dua; **Jost 400/500** for reading text, small spaced capitals and buttons; Gulzar Nastaliq and Noto Nastaliq for Urdu; Amiri for the Bismillah.
+**Look ("Shahi Shaadi").** A traditional Pakistani invitation, Mughal in spirit: deep maroon and antique gold for the cover and the closing, warm cream with a faint ogee trellis (jaali) for the celebrations. A **marigold garland** (genda lari) hangs across the top of the cover and the closing. The cover sits inside a fine gold **jharokha arch**, with a gold **mandala** behind the names. Each event card has an **arched top** holding a panel in the event's own colour (emerald Nikkah, crimson Baraat, mehndi-green Walima) with its name in the other language, gold paisleys in its lower corners, and a little marigold string hanging down to it from the card above. Every ornament is drawn in code; there are no pictures, so nothing can sit crooked or look blurry. Fonts (all open-licence and self-hosted, never italic, no thin weights): **Marcellus**, a regal inscription serif, for names, event names, the large date numerals and the dua; **Jost 400/500** for reading text, small spaced capitals and buttons; Gulzar Nastaliq and Noto Nastaliq for Urdu; Amiri for the Bismillah.
 
 **The scroll, top to bottom.**
 1. **Cover** (fits one phone screen, including inside WhatsApp): Bismillah, "Dear {family}", the invitation sentence, the couple's names with "son of / daughter of" their parents, the guest's own dates and the city, and a "View the celebrations" button that starts the music and glides down. Guests can equally just scroll.
@@ -220,7 +220,7 @@ src/lib/
 tests/core.test.ts             unit tests
 ```
 
-Free and open-source parts used: Next.js and React (MIT), fonts Marcellus, Jost, Gulzar, Noto Nastaliq Urdu and Amiri (SIL Open Font License, self-hosted and subsetted with `subset-font`), Vitest (MIT). There are no paid services or tracking.
+Free and open-source parts used: Next.js and React (MIT), fonts Cinzel Decorative (the couple's names), Marcellus, Jost, Gulzar, Noto Nastaliq Urdu and Amiri (SIL Open Font License, self-hosted and subsetted with `subset-font`), Vitest (MIT). There are no paid services or tracking.
 
 ---
 

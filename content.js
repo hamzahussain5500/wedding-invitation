@@ -117,7 +117,7 @@ export const events = {
     date: "2027-01-09",
     time: "19:00",
     endTime: "TBD",
-    venue: { en: "Grand Pavilion (Garrison Halls)", ur: "گرینڈ پویلین (گیریژن ہالز)" }, // ⚠ UR-REVIEW
+    venue: { en: "Grand Pavilion (Garrison Hall #7)", ur: "گرینڈ پویلین (گیریژن ہال نمبر 7)" }, // ⚠ UR-REVIEW
     mapUrl: "https://maps.app.goo.gl/qM2SpjReW3NfuJxJ7?g_st=ac",
     extraTimes: [],
     dressCode: "TBD", // e.g. { en: "Pastels", ur: "ہلکے رنگ" }

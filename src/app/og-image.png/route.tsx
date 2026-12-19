@@ -1,6 +1,6 @@
 // The 1200×630 link-preview image (WhatsApp, Facebook, X…), in the invitation's own look:
 // deep maroon inside a fine double gold frame, the marigold garland across the top, the faint
-// gold mandala behind the couple's names (stacked in Marcellus, in gold), the marigold divider
+// gold mandala behind the couple's names (stacked in Cinzel Decorative, in dark gold foil), the marigold divider
 // and the month in spaced capitals. Everything important sits in the centre, so it still reads
 // when an app crops the preview to a square.
 // Generated once at build time from content.js and served as a static PNG (well under
@@ -35,14 +35,25 @@ export async function GET() {
   const couple = getCouple();
   const dateLine = getDateLine().en.toUpperCase();
   const fontDir = join(process.cwd(), "node_modules/@fontsource");
-  const [marcellus, jost] = await Promise.all([
+  const [marcellus, cinzel, jost] = await Promise.all([
     readFile(join(fontDir, "marcellus/files/marcellus-latin-400-normal.woff")),
+    readFile(join(fontDir, "cinzel-decorative/files/cinzel-decorative-latin-700-normal.woff")),
     readFile(join(fontDir, "jost/files/jost-latin-500-normal.woff")),
   ]);
 
   // Names stacked; shrink gently for long names so they never touch the frame.
   const longest = Math.max(couple.groom.en.length, couple.bride.en.length, 1);
-  const nameSize = Math.max(52, Math.min(80, Math.round(1300 / longest)));
+  const nameSize = Math.max(48, Math.min(76, Math.round(1150 / longest)));
+  // dark, luxurious gold foil, as on the cover
+  const foil = {
+    fontFamily: "Cinzel",
+    fontWeight: 700,
+    fontSize: nameSize,
+    lineHeight: 1.15,
+    color: "transparent",
+    backgroundImage: "linear-gradient(180deg, #f6dc8e 0%, #e0b155 22%, #b07a22 45%, #8a5a14 56%, #b5822b 70%, #e9c46e 88%, #f4d98c 100%)",
+    backgroundClip: "text",
+  } as const;
   const caps = { fontFamily: "Jost", fontSize: 19, letterSpacing: 8, paddingLeft: 8, color: GOLD_LIGHT } as const;
 
   return new ImageResponse(
@@ -68,13 +79,13 @@ export async function GET() {
 
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", marginTop: 96 }}>
           <div style={{ display: "flex", ...caps }}>THE WEDDING OF</div>
-          <div style={{ display: "flex", marginTop: 22, fontFamily: "Marcellus", fontSize: nameSize, lineHeight: 1.1, color: GOLD_LIGHT }}>{couple.groom.en}</div>
+          <div style={{ display: "flex", marginTop: 22, ...foil }}>{couple.groom.en}</div>
           <div style={{ display: "flex", alignItems: "center", margin: "6px 0 4px" }}>
             <img src={line("l", 70)} width={70} height={4} alt="" />
             <div style={{ display: "flex", margin: "0 20px", fontFamily: "Marcellus", fontSize: 42, lineHeight: 1.1, color: GOLD }}>&amp;</div>
             <img src={line("r", 70)} width={70} height={4} alt="" />
           </div>
-          <div style={{ display: "flex", fontFamily: "Marcellus", fontSize: nameSize, lineHeight: 1.1, color: GOLD_LIGHT }}>{couple.bride.en}</div>
+          <div style={{ display: "flex", ...foil }}>{couple.bride.en}</div>
           <div style={{ display: "flex", alignItems: "center", marginTop: 30 }}>
             <img src={line("l", 100)} width={100} height={4} alt="" />
             <img src={flower} width={22} height={22} alt="" style={{ margin: "0 12px" }} />
@@ -89,6 +100,7 @@ export async function GET() {
       height: 630,
       fonts: [
         { name: "Marcellus", data: marcellus, weight: 400, style: "normal" },
+        { name: "Cinzel", data: cinzel, weight: 700, style: "normal" },
         { name: "Jost", data: jost, weight: 500, style: "normal" },
       ],
       headers: { "Cache-Control": "public, max-age=86400" },

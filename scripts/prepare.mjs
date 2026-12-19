@@ -5,7 +5,8 @@
 //       content.js, so any Urdu family name in a link still renders correctly;
 //     - Arabic Bismillah (Amiri): just the Bismillah;
 //     - Urdu display (Gulzar Nastaliq) for names and headings, same character set;
-//     - Latin: Marcellus (display: names, headings, numerals; a regal inscription serif),
+//     - Latin: Marcellus (display: headings, numerals; a regal inscription serif),
+//       Cinzel Decorative 700 (the couple's names),
 //       Jost 400/500 (reading text and labels; no thin weights).
 //  All fonts are SIL Open Font License, self-hosted (no Google requests from guests).
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
@@ -54,6 +55,7 @@ const gulzarKb = await subset(
 const bismillahKb = await subset("@fontsource/amiri/files/amiri-arabic-400-normal.woff2", content.bismillah, "bismillah-amiri.woff2");
 for (const [from, to] of [
   ["@fontsource/marcellus/files/marcellus-latin-400-normal.woff2", "marcellus-400.woff2"],
+  ["@fontsource/cinzel-decorative/files/cinzel-decorative-latin-700-normal.woff2", "cinzel-decorative-700.woff2"],
   ["@fontsource/jost/files/jost-latin-400-normal.woff2", "jost-400.woff2"],
   ["@fontsource/jost/files/jost-latin-500-normal.woff2", "jost-500.woff2"],
 ]) copyFileSync(mod(from), join(out, to));
