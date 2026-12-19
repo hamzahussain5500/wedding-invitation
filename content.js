@@ -92,8 +92,7 @@ export const events = {
     time: "14:00",
     endTime: "TBD",
     venue: { en: "53 A, Model Town", ur: "53 اے، ماڈل ٹاؤن" }, // ⚠ UR-REVIEW
-    // A search for the address. Replace with the exact pin's share link if you have one.
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=53%20A%2C%20Model%20Town%2C%20Lahore",
+    mapUrl: "https://maps.app.goo.gl/Yx4zL2BWdYbu9yXD9", // the exact pin
     extraTimes: [],
     dressCode: "TBD",
     dressColours: [],
