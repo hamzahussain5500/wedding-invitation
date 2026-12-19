@@ -175,7 +175,7 @@ Music **autoplays**: it tries to start as soon as the invitation loads. Phones (
 
 ## 9. Design, animation and performance
 
-**Look ("Emerald & Ivory").** A modern digital invitation: deep emerald for the cover and the closing, clean ivory for the celebrations, and type doing the work. There are no pictures. Champagne and gold appear only on the emerald; on ivory the accents are emerald. One recurring device, a hairline **eight-point star**, appears in the dividers, the favicon and the preview image, and on round "seam" badges where the sections meet. It also appears once, large and faint, behind the couple's names, where it draws itself in as the cover opens. Fonts (all open-licence and self-hosted, never italic, no thin weights): **Bodoni Moda 500** for names, event names, the large date numerals and the dua; **Jost 400/500** for reading text, small spaced capitals and buttons; Gulzar Nastaliq and Noto Nastaliq for Urdu; Amiri for the Bismillah.
+**Look ("Emerald & Ivory").** A modern digital invitation: deep emerald for the cover and the closing, clean ivory for the celebrations, and type doing the work. There are no pictures. Champagne and gold appear only on the emerald; on ivory the accents are emerald. One recurring device, a hairline **eight-point star**, appears in the dividers, the favicon and the preview image, and on round "seam" badges where the sections meet. It also appears once, large and faint, behind the couple's names, where it draws itself in as the cover opens. The one floral touch is **jasmine (motia)**, the flower of the gajra, drawn as fine line art (not pictures): sprigs growing in the corners of the cover and the closing, and small garlands along each card's top edge beside its number. A faint star texture sits on the ivory, and the preview image carries the same jasmine sprigs. Fonts (all open-licence and self-hosted, never italic, no thin weights): **Bodoni Moda 500** for names, event names, the large date numerals and the dua; **Jost 400/500** for reading text, small spaced capitals and buttons; Gulzar Nastaliq and Noto Nastaliq for Urdu; Amiri for the Bismillah.
 
 **The scroll, top to bottom.**
 1. **Cover** (fits one phone screen, including inside WhatsApp): Bismillah, "Dear {family}", the invitation sentence, the couple's names with "son of / daughter of" their parents, the guest's own dates and the city, and a "View the celebrations" button that starts the music and glides down. Guests can equally just scroll.
@@ -183,7 +183,7 @@ Music **autoplays**: it tries to start as soon as the invitation loads. Phones (
 3. **Contacts and notes** (shown once filled in), then the **closing** on emerald: the dua, thanks, the family's sign-off, the couple and the dates.
 
 **Animation.** Everything is calm and nothing blocks the guest: no doors, no overlays, no "skip".
-- The cover fades in over about 1.5 seconds, line by line, while the faint star behind the names draws itself in and the rule under the names opens outwards. The arrow on "View the celebrations" nudges three times, then rests. Nothing loops.
+- The cover fades in over about 1.5 seconds, line by line, while the faint star behind the names draws itself in and the rule under the names opens outwards. The jasmine sprigs grow in (stems first, then leaves and flowers), a soft light passes once across the names, and a few jasmine blossoms drift down the cover once, then are gone. Further down, each card's garland opens and the hairline joining it to the card before draws in as it arrives. The arrow on "View the celebrations" nudges three times, then rests. Nothing loops.
 - Each section rises gently into place the first time it scrolls into view.
 - With "Reduce motion" turned on, everything is simply in place. Without JavaScript, all content is still visible.
 
@@ -212,6 +212,7 @@ src/components/
   Invitation.tsx               the whole scroll: cover, events, contacts, closing
   EventCard.tsx, MusicButton.tsx, LanguageToggle.tsx, GenericNotice.tsx
   Rule.tsx                     the eight-point star motif: divider, seam badges, the cover's large star
+  Jasmine.tsx                  the jasmine line art: corner sprigs, card garlands, the blossom shower
   send/SendTool.tsx            sender page UI
 src/lib/
   content.server.ts            the only reader of content.js (server-only)

@@ -7,6 +7,7 @@ import type { EventView, Ui } from "@/lib/content.server";
 import type { Bi, Lang } from "@/lib/text";
 
 import { CalendarIcon, DownloadIcon, MapPinIcon } from "./icons";
+import { JasmineGarland } from "./Jasmine";
 import { Seam } from "./Rule";
 
 type Props = { event: EventView; lang: Lang; ui: Ui; index: number | null };
@@ -19,6 +20,8 @@ export function EventCard({ event, lang, ui, index }: Props) {
 
   return (
     <article className="event" aria-labelledby={headingId} data-reveal>
+      <JasmineGarland className="jas--card-end" />
+      <JasmineGarland className="jas--card-start" />
       {index !== null ? (
         <span className="seam seam--event seam--num" aria-hidden="true">
           {String(index).padStart(2, "0")}

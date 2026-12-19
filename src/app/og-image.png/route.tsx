@@ -10,6 +10,7 @@ import { join } from "node:path";
 
 import { ImageResponse } from "next/og";
 
+import { jasmineCornerSvg } from "@/components/Jasmine";
 import { getCouple, getDateLine } from "@/lib/content.server";
 
 export const dynamic = "force-static";
@@ -49,6 +50,9 @@ const ampLine = (side: "l" | "r") =>
     `<svg xmlns="http://www.w3.org/2000/svg" width="60" height="4" viewBox="0 0 60 4"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="${side === "l" ? 0 : 60}" x2="${side === "l" ? 60 : 0}" y1="0" y2="0"><stop offset="0" stop-color="${GOLD}" stop-opacity="0"/><stop offset="1" stop-color="${GOLD}"/></linearGradient></defs><path d="M0 2H60" stroke="url(#g)" stroke-width="1.4"/></svg>`,
   );
 
+/** The jasmine sprig from the cover's corners. */
+const jasmine = svgUri(jasmineCornerSvg({ line: CHAMPAGNE, leaf: CHAMPAGNE, bloom: "#FBF7EE", eye: GOLD }));
+
 export async function GET() {
   const couple = getCouple();
   const dateLine = getDateLine().en.toUpperCase();
@@ -80,6 +84,9 @@ export async function GET() {
         {/* one fine frame, and the faint star behind the names */}
         <div style={{ position: "absolute", top: 22, left: 22, right: 22, bottom: 22, display: "flex", border: `1px solid ${CHAMPAGNE}`, opacity: 0.32 }} />
         <img src={bigMotif} width={600} height={600} alt="" style={{ position: "absolute", top: 15, left: 300, opacity: 0.16 }} />
+        {/* jasmine sprigs in two corners, as on the cover */}
+        <img src={jasmine} width={230} height={230} alt="" style={{ position: "absolute", top: 28, left: 28, opacity: 0.92 }} />
+        <img src={jasmine} width={230} height={230} alt="" style={{ position: "absolute", bottom: 28, right: 28, opacity: 0.92, transform: "rotate(180deg)" }} />
 
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
           <div style={{ display: "flex", ...caps }}>THE WEDDING OF</div>

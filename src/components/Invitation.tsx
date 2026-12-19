@@ -15,6 +15,7 @@ import { EventCard } from "./EventCard";
 import { ChatIcon, ChevronIcon, PhoneIcon } from "./icons";
 import { LanguageToggle } from "./LanguageToggle";
 import { MUSIC_START_EVENT, MusicButton } from "./MusicButton";
+import { JasmineCorner, JasmineShower } from "./Jasmine";
 import { CoverMotif, Rule, Seam } from "./Rule";
 
 export function Invitation({ view, defaultLang }: { view: InviteView; defaultLang: Lang }) {
@@ -104,6 +105,9 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
       <header className="cover">
         <div className="cover__frame" aria-hidden="true" />
         <CoverMotif />
+        <JasmineCorner className="jas--tl" />
+        <JasmineCorner className="jas--br" arms="side" />
+        <JasmineShower />
         <div className="cover__inner">
           <p className="bismillah" lang="ar" dir="rtl">
             {view.bismillah}
@@ -218,6 +222,10 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
       {/* ---------- Closing ---------- */}
       <footer className="closing">
         <Seam className="seam--closing" />
+        <div className="closing__sprigs" data-reveal aria-hidden="true">
+          <JasmineCorner className="jas--tl" />
+          <JasmineCorner className="jas--br" />
+        </div>
         <div className="closing__inner" data-reveal>
           <p className="dua">{t(view.footer.dua)}</p>
           <Rule className="closing__rule" />
