@@ -3,7 +3,7 @@
    Deep maroon and antique gold for the cover and the closing, warm cream for the
    celebrations; marigold garlands (genda lari), a jharokha arch, a slowly turning
    mandala, gold glints and drifting rose and marigold petals. Each event has its own
-   jewel colour inside an arch-topped card: emerald Nikkah and Walima, crimson Baraat.
+   jewel colour inside an arch-topped card: crimson Nikkah and Walima, emerald Baraat.
    Every ornament is drawn in code (no pictures). Mobile-first (360–430px wide).
    Type: Pinyon Script (the couple's names, in gold foil), Marcellus (headings,
          numerals; upright, regal, never thin), Jost 400/500
@@ -263,6 +263,7 @@ button {
 
 /* ---------- The invitation ---------- */
 .inv {
+  position: relative; /* holds the page-wide petal layer */
   min-height: 100vh;
   background-color: var(--paper);
   background-image: var(--jaali-ink);
@@ -495,40 +496,42 @@ button {
   }
 }
 
-/* rose and marigold petals drifting down the cover */
+/* Rose and marigold petals falling down the whole invitation and out through the bottom of
+   the last section. The layer covers the entire page; each petal falls its full height
+   (100cqh) at an even pace (--fall is set from the page height by Invitation.tsx) and sways
+   on its own shorter rhythm. Above the cards, below the cover and closing text. */
 .petals {
   position: absolute;
   inset: 0;
   z-index: 2;
   overflow: hidden;
   pointer-events: none;
+  container-type: size;
 }
 .petal {
   position: absolute;
-  top: -30px;
-  opacity: 0;
-  animation: fall var(--dur) linear var(--d) infinite;
+  top: -28px;
+  opacity: 0.88;
+  animation: fall var(--fall, 80s) linear calc(var(--fall, 80s) * var(--p) * -1) infinite;
+}
+.petal svg {
+  display: block;
+  animation: sway var(--sd) ease-in-out infinite alternate;
 }
 @keyframes fall {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) rotate(0);
+  from {
+    transform: translate3d(0, 0, 0);
   }
-  8% {
-    opacity: 0.9;
+  to {
+    transform: translate3d(0, calc(100cqh + 56px), 0);
   }
-  30% {
-    transform: translate3d(var(--sway), 30vh, 0) rotate(calc(var(--spin) * 0.3));
+}
+@keyframes sway {
+  from {
+    transform: translateX(calc(var(--sway) * -1)) rotate(calc(var(--spin) * -0.5));
   }
-  60% {
-    transform: translate3d(calc(var(--sway) * -0.7), 62vh, 0) rotate(calc(var(--spin) * 0.6));
-  }
-  88% {
-    opacity: 0.85;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--sway), 108vh, 0) rotate(var(--spin));
+  to {
+    transform: translateX(var(--sway)) rotate(calc(var(--spin) * 0.5));
   }
 }
 
@@ -592,16 +595,23 @@ button {
 }
 /* The couple's names: Pinyon Script in dark, luxurious gold foil. A metallic band runs
    through each letter (bright edge, deep antique gold, bright again), a fine dark rim and a soft
-   shadow lift it off the maroon, and a sheen passes across every few seconds. The side padding
+   shadow lift it off the maroon, and a sheen passes across every few seconds. Set in capitals and
+   leaned back towards upright (a gentle counter-skew) at the couple's request. The side padding
    keeps the script's swashes inside the gold (text clipped to a background stops at the box). */
 .couple__name {
   font-family: var(--font-names), var(--serif);
-  font-size: clamp(2.6rem, 12.4vw, 3.7rem);
+  font-size: clamp(1.95rem, 8.8vw, 2.8rem);
   font-weight: 400;
   line-height: 1.25;
   padding-inline: 0.3em;
   color: #d3a040;
   text-wrap: balance;
+}
+.couple__name:lang(en),
+.closing__couple:lang(en) {
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  transform: skewX(15deg);
 }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .couple__name:lang(en) {
@@ -881,13 +891,13 @@ button {
   padding: 30px 24px 54px;
 }
 .event[data-event="nikkah"] {
-  --ev: var(--emerald);
-}
-.event[data-event="baraat"] {
   --ev: var(--crimson);
 }
-.event[data-event="walima"] {
+.event[data-event="baraat"] {
   --ev: var(--emerald);
+}
+.event[data-event="walima"] {
+  --ev: var(--crimson);
 }
 
 /* the arch on top of the card */
@@ -1373,7 +1383,7 @@ button {
 .closing__couple {
   margin: 52px 0 0;
   font-family: var(--font-names), var(--serif);
-  font-size: 1.9rem;
+  font-size: 1.45rem;
   font-weight: 400;
   line-height: 1.4;
   color: #d9a748;
@@ -1485,7 +1495,7 @@ button {
     margin-bottom: 20px;
   }
   .couple__name {
-    font-size: clamp(2.5rem, 11.6vw, 3.4rem);
+    font-size: clamp(1.9rem, 8.8vw, 2.7rem);
   }
   .cover__rule {
     margin-top: 22px;

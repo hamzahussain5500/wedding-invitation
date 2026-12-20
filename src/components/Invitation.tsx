@@ -80,6 +80,23 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
     return () => io.disconnect();
   }, []);
 
+  // The petals fall the whole page at an even, gentle pace (about 58 px a second, like a real
+  // petal), so their fall time follows the page height, which changes with language and with
+  // how many events this guest has. Small changes are ignored so the petals don't jump.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || !("ResizeObserver" in window)) return;
+    let current = 0;
+    const ro = new ResizeObserver(() => {
+      const seconds = Math.max(24, root.offsetHeight / 58);
+      if (Math.abs(seconds - current) / seconds < 0.06) return;
+      current = seconds;
+      root.style.setProperty("--fall", `${seconds.toFixed(1)}s`);
+    });
+    ro.observe(root);
+    return () => ro.disconnect();
+  }, []);
+
   // "18 days to go": counted to this guest's next event, in Pakistan time. Worked out in the
   // browser after the page loads (so the cached page never shows a stale number).
   const [daysToGo, setDaysToGo] = useState<number | null>(null);
@@ -100,6 +117,7 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
   return (
     <div ref={rootRef} className="inv" lang={lang} dir={isUr ? "rtl" : "ltr"}>
       <MarigoldDefs />
+      <PetalShower />
       <LanguageToggle lang={lang} onChange={setLang} label={t(ui.language)} />
 
       {/* ---------- Cover: the complete invitation on one screen ---------- */}
@@ -107,7 +125,6 @@ export function Invitation({ view, defaultLang }: { view: InviteView; defaultLan
         <ArchFrame />
         <Mandala className="cover__mandala" />
         <Sparkles spots={COVER_GLINTS} />
-        <PetalShower />
         <Toran />
         <div className="cover__inner">
           <p className="bismillah" lang="ar" dir="rtl">

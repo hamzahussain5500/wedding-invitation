@@ -1,6 +1,6 @@
 // The 1200×630 link-preview image (WhatsApp, Facebook, X…), in the invitation's own look:
 // deep maroon inside a fine double gold frame, the marigold garland across the top, the faint
-// gold mandala behind the couple's names (stacked in Pinyon Script, in dark gold foil), the marigold divider
+// gold mandala behind the couple's names (stacked in Pinyon Script capitals, in dark gold foil), the marigold divider
 // and the month in spaced capitals. Everything important sits in the centre, so it still reads
 // when an app crops the preview to a square.
 // Generated once at build time from content.js and served as a static PNG (well under
@@ -43,7 +43,7 @@ export async function GET() {
 
   // Names stacked; shrink gently for long names so they never touch the frame.
   const longest = Math.max(couple.groom.en.length, couple.bride.en.length, 1);
-  const nameSize = Math.max(64, Math.min(104, Math.round(1500 / longest)));
+  const nameSize = Math.max(52, Math.min(80, Math.round(1050 / longest)));
   // dark, luxurious gold foil, as on the cover
   const foil = {
     fontFamily: "Pinyon",
@@ -53,6 +53,9 @@ export async function GET() {
     color: "transparent",
     backgroundImage: "linear-gradient(180deg, #f8e29c 0%, #e8bf66 24%, #c48e30 46%, #a46f1e 57%, #c99539 71%, #edcb78 89%, #f6de96 100%)",
     backgroundClip: "text",
+    textTransform: "uppercase",
+    letterSpacing: -2,
+    transform: "skewX(15deg)",
     padding: "0 40px", // keeps the script's swashes inside the gold
   } as const;
   const caps = { fontFamily: "Jost", fontSize: 19, letterSpacing: 8, paddingLeft: 8, color: GOLD_LIGHT } as const;

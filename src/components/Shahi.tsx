@@ -5,7 +5,7 @@
 //   <ArchFrame>     a Mughal jharokha arch framing the cover, drawn in fine double gold;
 //   <Mandala>       a gold line mandala turning very slowly behind the names;
 //   <Sparkles>      a few gold glints that twinkle;
-//   <PetalShower>   rose and marigold petals drifting down the cover;
+//   <PetalShower>   rose and marigold petals falling down the whole invitation;
 //   <CardCrown>     the arched top of an event card, with the event's name in the other language;
 //   <Paisley>       a small gold boteh for card corners;
 //   <Thread>        a short garland string joining one card to the next.
@@ -163,33 +163,38 @@ export function Sparkles({ spots }: { spots: [number, number, number, number, nu
 const PETAL_PATH = "M0-7C5-5 5 4 0 7C-5 4-5-5 0-7Z";
 const PETAL_COLOURS = ["#b3123a", "#d6336c", "#ef8a12", "#c9183f", "#f2a93b", "#e05578"];
 
-/** Rose and marigold petals drifting down the cover, a few at a time. */
+const PETAL_COUNT = 40;
+
+/**
+ * Rose and marigold petals falling down the whole invitation: from the top of the cover,
+ * past the celebrations, out through the bottom of the closing. Each petal falls the full
+ * page height at an even pace (the page sets --fall to suit its height) while swaying side
+ * to side; the petals are spread evenly along the fall, so every screen has a few.
+ * Positions come from a fixed sequence (not random), so server and browser agree.
+ */
 export function PetalShower() {
-  // left %, size px, delay s, duration s, sway px, spin deg
-  const petals: [number, number, number, number, number, number][] = [
-    [8, 14, 0.4, 11, 22, 260],
-    [22, 11, 3.6, 13, -18, -300],
-    [36, 13, 1.8, 12, 16, 220],
-    [50, 10, 6.2, 14, -14, -240],
-    [63, 14, 0.9, 11.5, 20, 280],
-    [76, 11, 4.8, 13.5, -20, -220],
-    [90, 13, 2.6, 12, 14, 300],
-    [30, 9, 8.4, 15, 12, 200],
-    [70, 9, 9.6, 14, -12, -260],
-  ];
+  const petals = Array.from({ length: PETAL_COUNT }, (_, i) => {
+    const left = 3 + ((i * 61.8034) % 94); // golden-ratio steps: evenly scattered across
+    const size = 9 + ((i * 5) % 6); // 9–14 px
+    const phase = i / PETAL_COUNT; // how far along the fall it starts
+    const swayTime = 3.6 + ((i * 7) % 5) * 0.55; // 3.6–5.8 s per side-to-side swing
+    const sway = (i % 2 ? -1 : 1) * (10 + ((i * 3) % 4) * 4); // 10–22 px
+    const spin = (i % 2 ? -1 : 1) * (70 + ((i * 11) % 5) * 25); // degrees per swing
+    return { left, size, phase, swayTime, sway, spin };
+  });
   return (
     <div className="petals" aria-hidden="true">
-      {petals.map(([left, size, d, dur, sway, spin], i) => (
-        <svg
-          key={i}
-          className="petal"
-          viewBox="-6 -8 12 16"
-          style={{ left: `${left}%`, width: size, height: size * 1.35, "--d": `${d}s`, "--dur": `${dur}s`, "--sway": `${sway}px`, "--spin": `${spin}deg` } as CSSProperties}
-          focusable="false"
-        >
-          <path d={PETAL_PATH} fill={PETAL_COLOURS[i % PETAL_COLOURS.length]} />
-          <path d="M0-6C1.2-2 1.2 2 0 6" fill="none" stroke="rgb(255 255 255 / 0.35)" strokeWidth="0.6" />
-        </svg>
+      {petals.map(({ left, size, phase, swayTime, sway, spin }, i) => (
+        <span key={i} className="petal" style={{ left: `${left.toFixed(2)}%`, "--p": phase } as CSSProperties}>
+          <svg
+            viewBox="-6 -8 12 16"
+            style={{ width: size, height: size * 1.35, "--sd": `${swayTime}s`, "--sway": `${sway}px`, "--spin": `${spin}deg` } as CSSProperties}
+            focusable="false"
+          >
+            <path d={PETAL_PATH} fill={PETAL_COLOURS[i % PETAL_COLOURS.length]} />
+            <path d="M0-6C1.2-2 1.2 2 0 6" fill="none" stroke="rgb(255 255 255 / 0.35)" strokeWidth="0.6" />
+          </svg>
+        </span>
       ))}
     </div>
   );
