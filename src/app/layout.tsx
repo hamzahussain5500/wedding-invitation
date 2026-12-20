@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import { genericMetadata, siteOrigin } from "@/lib/site.server";
 
-import { bismillah, display, names, sans, urdu, urduDisplay } from "./fonts";
+import { bismillah, display, sans, urdu, urduDisplay } from "./fonts";
 import "./globals.css";
 
 export function generateMetadata(): Metadata {
@@ -32,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${names.variable} ${sans.variable} ${urdu.variable} ${urduDisplay.variable} ${bismillah.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${urdu.variable} ${urduDisplay.variable} ${bismillah.variable}`}>
       <body>{children}</body>
     </html>
   );

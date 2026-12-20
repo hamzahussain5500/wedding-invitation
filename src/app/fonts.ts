@@ -15,15 +15,6 @@ export const display = localFont({
   fallback: ["Georgia", "serif"],
 });
 
-// The couple's names only: Pinyon Script by Nicole Fally, a formal copperplate script
-// (chosen by the couple for the names; everything else stays upright).
-export const names = localFont({
-  src: [{ path: "../fonts/pinyon-script-400.woff2", weight: "400", style: "normal" }],
-  variable: "--font-names",
-  display: "swap",
-  fallback: ["Georgia", "serif"],
-});
-
 // Reading text, labels and buttons.
 export const sans = localFont({
   src: [

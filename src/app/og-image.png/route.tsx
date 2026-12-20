@@ -1,6 +1,6 @@
 // The 1200×630 link-preview image (WhatsApp, Facebook, X…), in the invitation's own look:
 // deep maroon inside a fine double gold frame, the marigold garland across the top, the faint
-// gold mandala behind the couple's names (stacked in Pinyon Script capitals, in dark gold foil), the marigold divider
+// gold mandala behind the couple's names (stacked in Marcellus, in dark gold foil), the marigold divider
 // and the month in spaced capitals. Everything important sits in the centre, so it still reads
 // when an app crops the preview to a square.
 // Generated once at build time from content.js and served as a static PNG (well under
@@ -35,28 +35,22 @@ export async function GET() {
   const couple = getCouple();
   const dateLine = getDateLine().en.toUpperCase();
   const fontDir = join(process.cwd(), "node_modules/@fontsource");
-  const [marcellus, pinyon, jost] = await Promise.all([
+  const [marcellus, jost] = await Promise.all([
     readFile(join(fontDir, "marcellus/files/marcellus-latin-400-normal.woff")),
-    readFile(join(fontDir, "pinyon-script/files/pinyon-script-latin-400-normal.woff")),
     readFile(join(fontDir, "jost/files/jost-latin-500-normal.woff")),
   ]);
 
   // Names stacked; shrink gently for long names so they never touch the frame.
   const longest = Math.max(couple.groom.en.length, couple.bride.en.length, 1);
-  const nameSize = Math.max(52, Math.min(80, Math.round(1050 / longest)));
+  const nameSize = Math.max(52, Math.min(80, Math.round(1300 / longest)));
   // dark, luxurious gold foil, as on the cover
   const foil = {
-    fontFamily: "Pinyon",
-    fontWeight: 400,
+    fontFamily: "Marcellus",
     fontSize: nameSize,
-    lineHeight: 1.15,
+    lineHeight: 1.1,
     color: "transparent",
     backgroundImage: "linear-gradient(180deg, #f8e29c 0%, #e8bf66 24%, #c48e30 46%, #a46f1e 57%, #c99539 71%, #edcb78 89%, #f6de96 100%)",
     backgroundClip: "text",
-    textTransform: "uppercase",
-    letterSpacing: -2,
-    transform: "skewX(15deg)",
-    padding: "0 40px", // keeps the script's swashes inside the gold
   } as const;
   const caps = { fontFamily: "Jost", fontSize: 19, letterSpacing: 8, paddingLeft: 8, color: GOLD_LIGHT } as const;
 
@@ -104,7 +98,6 @@ export async function GET() {
       height: 630,
       fonts: [
         { name: "Marcellus", data: marcellus, weight: 400, style: "normal" },
-        { name: "Pinyon", data: pinyon, weight: 400, style: "normal" },
         { name: "Jost", data: jost, weight: 500, style: "normal" },
       ],
       headers: { "Cache-Control": "public, max-age=86400" },

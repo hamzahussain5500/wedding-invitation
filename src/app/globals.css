@@ -5,8 +5,7 @@
    mandala, gold glints and drifting rose and marigold petals. Each event has its own
    jewel colour inside an arch-topped card: crimson Nikkah and Walima, emerald Baraat.
    Every ornament is drawn in code (no pictures). Mobile-first (360–430px wide).
-   Type: Pinyon Script (the couple's names, in gold foil), Marcellus (headings,
-         numerals; upright, regal, never thin), Jost 400/500
+   Type: Marcellus (names in gold foil, headings, numerals; upright, regal, never thin), Jost 400/500
          (everything people read), Gulzar (Urdu display), Noto Nastaliq (Urdu body),
          Amiri (Bismillah).
    Motion: lively but gentle. The garland sways, the mandala turns, petals drift,
@@ -593,25 +592,16 @@ button {
   align-items: center;
   gap: 8px;
 }
-/* The couple's names: Pinyon Script in dark, luxurious gold foil. A metallic band runs
-   through each letter (bright edge, deep antique gold, bright again), a fine dark rim and a soft
-   shadow lift it off the maroon, and a sheen passes across every few seconds. Set in capitals and
-   leaned back towards upright (a gentle counter-skew) at the couple's request. The side padding
-   keeps the script's swashes inside the gold (text clipped to a background stops at the box). */
+/* The couple's names: Marcellus in dark, luxurious gold foil. A metallic band runs through each
+   letter (bright edge, deep antique gold, bright again), a fine dark rim and a soft shadow lift it
+   off the maroon, and a sheen passes across every few seconds. */
 .couple__name {
-  font-family: var(--font-names), var(--serif);
-  font-size: clamp(1.95rem, 8.8vw, 2.8rem);
+  font-family: var(--serif);
+  font-size: clamp(2.15rem, 10.4vw, 3.1rem);
   font-weight: 400;
-  line-height: 1.25;
-  padding-inline: 0.3em;
+  line-height: 1.12;
   color: #d3a040;
   text-wrap: balance;
-}
-.couple__name:lang(en),
-.closing__couple:lang(en) {
-  text-transform: uppercase;
-  letter-spacing: -0.035em;
-  transform: skewX(15deg);
 }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .couple__name:lang(en) {
@@ -1382,10 +1372,10 @@ button {
 }
 .closing__couple {
   margin: 52px 0 0;
-  font-family: var(--font-names), var(--serif);
+  font-family: var(--serif);
   font-size: 1.45rem;
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.3;
   color: #d9a748;
   text-shadow: 0 1px 0 rgb(58 26 4 / 0.8);
 }
@@ -1495,7 +1485,7 @@ button {
     margin-bottom: 20px;
   }
   .couple__name {
-    font-size: clamp(1.9rem, 8.8vw, 2.7rem);
+    font-size: clamp(2rem, 9.6vw, 2.7rem);
   }
   .cover__rule {
     margin-top: 22px;
