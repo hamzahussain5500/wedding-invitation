@@ -15,10 +15,10 @@ export const display = localFont({
   fallback: ["Georgia", "serif"],
 });
 
-// The couple's names only: Cinzel Decorative 700, regal capitals with fine flourishes (fancy,
-// but upright and easy to read; no script or calligraphy).
+// The couple's names only: Pinyon Script by Nicole Fally, a formal copperplate script
+// (chosen by the couple for the names; everything else stays upright).
 export const names = localFont({
-  src: [{ path: "../fonts/cinzel-decorative-700.woff2", weight: "700", style: "normal" }],
+  src: [{ path: "../fonts/pinyon-script-400.woff2", weight: "400", style: "normal" }],
   variable: "--font-names",
   display: "swap",
   fallback: ["Georgia", "serif"],

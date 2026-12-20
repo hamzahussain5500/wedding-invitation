@@ -3,9 +3,9 @@
    Deep maroon and antique gold for the cover and the closing, warm cream for the
    celebrations; marigold garlands (genda lari), a jharokha arch, a slowly turning
    mandala, gold glints and drifting rose and marigold petals. Each event has its own
-   jewel colour inside an arch-topped card: emerald Nikkah, crimson Baraat, mehndi-green Walima.
+   jewel colour inside an arch-topped card: emerald Nikkah and Walima, crimson Baraat.
    Every ornament is drawn in code (no pictures). Mobile-first (360–430px wide).
-   Type: Cinzel Decorative 700 (the couple's names, in gold foil), Marcellus (headings,
+   Type: Pinyon Script (the couple's names, in gold foil), Marcellus (headings,
          numerals; upright, regal, never thin), Jost 400/500
          (everything people read), Gulzar (Urdu display), Noto Nastaliq (Urdu body),
          Amiri (Bismillah).
@@ -30,7 +30,6 @@
   --line-dark: rgb(236 208 138 / 0.45);
   --emerald: #1d5a45;
   --crimson: #9c1a32;
-  --mehndi: #567a1c; /* mehndi (henna-leaf) green */
   /* used by the sender page */
   --burgundy: #6a1224;
   --cream: #fbf3e2;
@@ -591,15 +590,16 @@ button {
   align-items: center;
   gap: 8px;
 }
-/* The couple's names: Cinzel Decorative in dark, luxurious gold foil. A metallic band runs
+/* The couple's names: Pinyon Script in dark, luxurious gold foil. A metallic band runs
    through each letter (bright edge, deep antique gold, bright again), a fine dark rim and a soft
-   shadow lift it off the maroon, and a sheen passes across every few seconds. */
+   shadow lift it off the maroon, and a sheen passes across every few seconds. The side padding
+   keeps the script's swashes inside the gold (text clipped to a background stops at the box). */
 .couple__name {
   font-family: var(--font-names), var(--serif);
-  font-size: clamp(1.85rem, 8.5vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: 0.01em;
+  font-size: clamp(2.6rem, 12.4vw, 3.7rem);
+  font-weight: 400;
+  line-height: 1.25;
+  padding-inline: 0.3em;
   color: #d3a040;
   text-wrap: balance;
 }
@@ -607,7 +607,7 @@ button {
   .couple__name:lang(en) {
     background-image:
       linear-gradient(100deg, transparent 40%, rgb(255 244 210 / 0.95) 50%, transparent 60%),
-      linear-gradient(180deg, #f6dc8e 0%, #e0b155 22%, #b07a22 45%, #8a5a14 56%, #b5822b 70%, #e9c46e 88%, #f4d98c 100%);
+      linear-gradient(180deg, #f8e29c 0%, #e8bf66 24%, #c48e30 46%, #a46f1e 57%, #c99539 71%, #edcb78 89%, #f6de96 100%);
     background-size:
       260% 100%,
       100% 100%;
@@ -887,7 +887,7 @@ button {
   --ev: var(--crimson);
 }
 .event[data-event="walima"] {
-  --ev: var(--mehndi);
+  --ev: var(--emerald);
 }
 
 /* the arch on top of the card */
@@ -1373,8 +1373,8 @@ button {
 .closing__couple {
   margin: 52px 0 0;
   font-family: var(--font-names), var(--serif);
-  font-size: 1.3rem;
-  font-weight: 700;
+  font-size: 1.9rem;
+  font-weight: 400;
   line-height: 1.4;
   color: #d9a748;
   text-shadow: 0 1px 0 rgb(58 26 4 / 0.8);
@@ -1485,7 +1485,7 @@ button {
     margin-bottom: 20px;
   }
   .couple__name {
-    font-size: clamp(1.85rem, 8.8vw, 2.6rem);
+    font-size: clamp(2.5rem, 11.6vw, 3.4rem);
   }
   .cover__rule {
     margin-top: 22px;

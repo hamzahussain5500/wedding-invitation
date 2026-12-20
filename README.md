@@ -220,7 +220,7 @@ src/lib/
 tests/core.test.ts             unit tests
 ```
 
-Free and open-source parts used: Next.js and React (MIT), fonts Cinzel Decorative (the couple's names), Marcellus, Jost, Gulzar, Noto Nastaliq Urdu and Amiri (SIL Open Font License, self-hosted and subsetted with `subset-font`), Vitest (MIT). There are no paid services or tracking.
+Free and open-source parts used: Next.js and React (MIT), fonts Pinyon Script by Nicole Fally (the couple's names), Marcellus, Jost, Gulzar, Noto Nastaliq Urdu and Amiri (SIL Open Font License, self-hosted and subsetted with `subset-font`), Vitest (MIT). There are no paid services or tracking.
 
 ---
 
