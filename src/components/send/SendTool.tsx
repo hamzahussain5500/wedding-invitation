@@ -64,7 +64,7 @@ export function SendTool({ options, siteUrl }: { options: SenderOptions; siteUrl
   const [name, setName] = useState("");
   const [bulkNames, setBulkNames] = useState("");
   const [openLang, setOpenLang] = useState<Lang>(options.defaultLang);
-  const [msgLangs, setMsgLangs] = useState<MessageLanguages>("both");
+  const [msgLangs, setMsgLangs] = useState<MessageLanguages>("en"); // English only unless the sender picks otherwise
   const [edited, setEdited] = useState<string | null>(null);
   const [toast, setToast] = useState("");
   const [justSent, setJustSent] = useState<string | null>(null);
@@ -267,8 +267,8 @@ export function SendTool({ options, siteUrl }: { options: SenderOptions; siteUrl
               WhatsApp message language
             </label>
             <select id="msglang" className="send__select" value={msgLangs} onChange={(e) => change(setMsgLangs)(e.target.value as MessageLanguages)}>
-              <option value="both">English + Urdu</option>
               <option value="en">English only</option>
+              <option value="both">English + Urdu</option>
               <option value="ur">Urdu only</option>
             </select>
           </div>
