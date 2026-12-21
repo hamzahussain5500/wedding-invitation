@@ -1,6 +1,6 @@
 # Wedding invitation website
 
-**Stack: Next.js (App Router).** It gives the password check, `.ics` calendar files and per-guest WhatsApp previews their own small server routes on Vercel's free plan, with no separate backend or database.
+**Stack: Next.js (App Router).** It gives the `.ics` calendar files and per-guest WhatsApp previews their own small server routes on Vercel's free plan, with no separate backend or database.
 
 A bilingual (English / اردو) invitation for sharing on WhatsApp, designed as one scroll in a traditional Pakistani look (maroon and gold, marigold garlands, a Mughal arch): a cover that is the complete invitation (the guest's name, the couple, their parents and the dates), one card per celebration, and a closing dua. Each guest sees only the events their link allows. There is no RSVP and no database.
 
@@ -16,7 +16,7 @@ A bilingual (English / اردو) invitation for sharing on WhatsApp, designed as
 | Hosting | Vercel project `wedding-invitation` (account hamzahussain5500) |
 
 Every push to the `main` branch on GitHub redeploys the live site automatically (about one minute).
-The sender password is the `SENDER_PASSWORD` environment variable in Vercel → Project → Settings → Environment Variables.
+The send page has no password: anyone with its address can open it (it is hidden from search engines, so share the address only with family).
 
 ## 1. The one file you edit: `content.js`
 
@@ -26,7 +26,7 @@ Every name, date, time, venue, wording, contact number, link and on-screen label
 |---|---|
 | Couple names, "son of / daughter of" parents | `couple` |
 | Event time, venue, map link, dress code | `events.nikkah / baraat / walima` |
-| Extra timings such as "Sehra Bandi · 4:00 pm" | `events.*.extraTimes` |
+| Extra timings such as "Sehra Bandi · 4:00 pm" or "Baraat departure · 5:30 pm" | `events.*.extraTimes` |
 | Dress-code colour swatches | `events.*.dressColours` |
 | Invitation sentence on the cover | `ui.inviteBefore` / `ui.inviteAfter` |
 | Sign-off at the end (groom side / bride side) | `hosts.groom.signOff` / `hosts.bride.signOff` |
@@ -55,7 +55,6 @@ You need [Node.js 20.9+](https://nodejs.org/) (LTS).
 
 ```bash
 npm install
-cp .env.example .env.local      # then change SENDER_PASSWORD in .env.local
 npm run dev                     # http://localhost:3000
 ```
 
@@ -98,7 +97,7 @@ The codes are random so nobody can guess another level's link. Changing a code i
 
 ### The easy way: the "Send invites" page
 
-Family members open **`https://<your-site>/send`**, enter the shared password, then:
+Family members open **`https://<your-site>/send`** (no password needed), then:
 
 1. choose **Groom's side / Bride's side**,
 2. choose the **invitation level** (A / B / C),
@@ -120,8 +119,7 @@ The message can be edited in the box before sending. Its default wording comes f
    gh repo create wedding-invitation --private --source=. --push
    ```
 2. At [vercel.com/new](https://vercel.com/new), import the repo. The defaults are correct (Framework: Next.js, Build: `npm run build`).
-3. **Set the sender password** before the first deploy, or redeploy after setting it: Project → **Settings → Environment Variables** → add `SENDER_PASSWORD` (at least 6 characters, something long) for Production and Preview. Share it with family privately. To change it later, update the variable and redeploy; everyone is logged out.
-4. Deploy. Every `git push` redeploys automatically, so a content change is: edit `content.js` → `npm run check` → commit → push.
+3. Deploy. Every `git push` redeploys automatically, so a content change is: edit `content.js` → `npm run check` → commit → push.
 
 `vercel.json` runs the server code in Mumbai (`bom1`), the closest Vercel region to Lahore. Static files are served from Vercel's global CDN.
 
@@ -166,10 +164,10 @@ Music **autoplays**: it tries to start as soon as the invitation loads. Phones (
 
 - **No search engines:** `noindex` in a meta tag, in an `X-Robots-Tag` header on every response, and in `robots.txt`.
 - **Addresses are per level.** A venue (including a home address such as the Nikkah's) is only sent to guests whose link includes that event. Wrong or mistyped links show nothing.
-- **Levels are protected.** Only server code reads `content.js`. Each page receives only its own events, the wrong-level `.ics` download is refused, and after each build `scripts/check-leaks.mjs` scans the public JavaScript and **fails the build** if any invite code or the password appears in it.
+- **Levels are protected.** Only server code reads `content.js`. Each page receives only its own events, the wrong-level `.ics` download is refused, and after each build `scripts/check-leaks.mjs` scans the public JavaScript and **fails the build** if any invite code appears in it.
 - **Names from links are safe:** they are shown as plain text (no HTML injection), with invisible direction-override characters removed and length capped at 60 characters. Urdu and other scripts are kept intact.
 - **No referrer:** guests' personal links (with their names) are not passed to Google Maps or WhatsApp.
-- **Sender password** lives only in the `SENDER_PASSWORD` environment variable. The page receives only an HttpOnly cookie after a correct entry.
+- **Send page** has no password, so sending is never held up. It is unlisted and hidden from search engines, but anyone who has its address can make an invitation link for any level: share it only with family.
 
 ---
 
@@ -200,11 +198,11 @@ images/                        ← old mood board and research (not used by the 
 scripts/
   prepare.mjs                  validates content + builds subsetted fonts (runs before dev/build)
   check-content.mjs            `npm run check`
-  check-leaks.mjs              post-build: no codes/password in public JS
+  check-leaks.mjs              post-build: no invite codes in public JS
   new-code.mjs                 `npm run new-code`
 src/app/
   i/[code]/page.tsx            a guest's invitation
-  send/                        password-protected link generator
+  send/                        link generator for family (no password)
   api/calendar/[code]/[event]  .ics download
   og-image.png/route.tsx       1200×630 preview image (built at deploy)
   robots.ts, layout.tsx, page.tsx, not-found.tsx, globals.css, fonts.ts
@@ -235,7 +233,7 @@ Run `npm run check` and `npm test` first, deploy, then run `npm run smoke -- htt
 - [ ] `&from=bride` shows the bride-side sign-off and contacts. Without it, the groom side.
 
 **Send-invites page**
-- [ ] `/send` asks for the password. A wrong password is refused. The right one unlocks.
+- [ ] `/send` opens straight away, with no password.
 - [ ] For each side × level, **Send on WhatsApp** opens WhatsApp with the correct message and link. Send one to yourself and open it.
 - [ ] **Copy link** / **Copy message** work, including on an older Android phone.
 

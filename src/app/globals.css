@@ -1549,10 +1549,6 @@ button {
   margin: 0 auto;
   padding: 28px 16px 80px;
 }
-.send--login {
-  max-width: 26rem;
-  padding-top: 18vh;
-}
 .send__head {
   display: flex;
   align-items: center;
@@ -1565,7 +1561,6 @@ button {
   line-height: 1.2;
   color: var(--burgundy);
 }
-.send__logout,
 .send__link {
   min-height: 44px;
   padding: 0 14px;

@@ -61,7 +61,7 @@ ok(og.status === 200 && /image\/png/.test(og.headers.get("content-type") ?? ""),
 ok(ogSize > 0 && ogSize < 300 * 1024, `preview image is under 300 KB (${Math.round(ogSize / 1024)} KB)`);
 const send = await get("/send");
 const sendHtml = await send.text();
-ok(send.status === 200 && !Object.keys(levels).some((c) => sendHtml.includes(c)), "/send is locked and reveals no invite codes");
+ok(send.status === 200 && /Send invites/.test(sendHtml) && !/type="password"/.test(sendHtml), "/send opens straight away (no password)");
 
 console.log(failures ? `\n✖ ${failures} check(s) failed.` : "\n✔ All smoke checks passed.");
 process.exit(failures ? 1 : 0);

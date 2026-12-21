@@ -107,6 +107,7 @@ export const events = {
     mapUrl: "https://maps.app.goo.gl/ibVZSRdaj3mV3Gfh9?g_st=ac",
     extraTimes: [
       { label: { en: "Sehra Bandi", ur: "سہرا بندی" }, time: "16:00" }, // ⚠ UR-REVIEW
+      { label: { en: "Baraat departure", ur: "بارات کی روانگی" }, time: "17:30" }, // ⚠ UR-REVIEW
     ],
     dressCode: "TBD", // e.g. { en: "Formal · shades of red welcome", ur: "…" }
     dressColours: [],

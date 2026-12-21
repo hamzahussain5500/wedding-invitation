@@ -1,19 +1,20 @@
-// "Send invites": unlisted, password-protected helper page for family members.
-// Pick side + level, type the family name, then send on WhatsApp or copy the link.
+// "Send invites": unlisted helper page for family members (no password, so nothing stands in
+// the way of sending). Pick side + level, type the family name, then send on WhatsApp or copy
+// the link. It is hidden from search engines; only people given the address will find it.
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 
-import { LoginForm } from "@/components/send/LoginForm";
 import { SendTool } from "@/components/send/SendTool";
 import { getSenderOptions } from "@/lib/content.server";
-import { isSender, passwordConfigured } from "@/lib/sender-auth.server";
-
-import { logout } from "./actions";
 
 export const metadata: Metadata = {
   title: "Send invites",
   robots: { index: false, follow: false, nocache: true },
 };
+
+// Built on each visit (never saved as a static page), so the address it links to is always
+// the one the sender opened.
+export const dynamic = "force-dynamic";
 
 async function requestOrigin(): Promise<string> {
   const h = await headers();
@@ -23,20 +24,6 @@ async function requestOrigin(): Promise<string> {
 }
 
 export default async function SendPage() {
-  if (!passwordConfigured()) {
-    return (
-      <main className="send">
-        <h1 className="display send__title">Send invites</h1>
-        <p className="send__note">
-          This page is locked until a password is set. In Vercel, open <b>Project → Settings → Environment Variables</b>,
-          add <code>SENDER_PASSWORD</code> (at least 6 characters), then redeploy.
-        </p>
-      </main>
-    );
-  }
-
-  if (!(await isSender())) return <LoginForm />;
-
   const options = getSenderOptions();
   const siteUrl = options.configuredUrl ?? (await requestOrigin());
 
@@ -44,11 +31,6 @@ export default async function SendPage() {
     <main className="send">
       <div className="send__head">
         <h1 className="display send__title">Send invites</h1>
-        <form action={logout}>
-          <button type="submit" className="send__logout">
-            Log out
-          </button>
-        </form>
       </div>
       {!options.configuredUrl && (
         <p className="send__warn">
