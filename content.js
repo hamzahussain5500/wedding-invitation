@@ -89,7 +89,7 @@ export const events = {
   nikkah: {
     name: { en: "Nikkah", ur: "نکاح" }, // ⚠ UR-REVIEW
     date: "2027-01-03",
-    time: "14:00",
+    time: "13:30",
     endTime: "TBD",
     venue: { en: "53 A, Model Town", ur: "53 اے، ماڈل ٹاؤن" }, // ⚠ UR-REVIEW
     mapUrl: "https://maps.app.goo.gl/Yx4zL2BWdYbu9yXD9", // the exact pin

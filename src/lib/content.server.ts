@@ -142,6 +142,17 @@ function ok(v: string | undefined): v is string {
   return typeof v === "string" && !isTbd(v);
 }
 
+/** Extra timings as calendar lines, e.g. "Sehra Bandi: 4:00 pm" (English, as calendar apps show it). */
+function extraTimeLines(e: (typeof C.events)[string]): string[] {
+  return (e.extraTimes ?? [])
+    .filter((x) => ok(x.time))
+    .map((x) => {
+      const when = formatTime(x.time as string, C.calendarWords);
+      return when ? `${toBi(x.label).en}: ${when.en}` : null;
+    })
+    .filter((s): s is string => s !== null);
+}
+
 function buildEvent(id: string, code: string): EventView | null {
   const e = C.events[id];
   if (!e) return null;
@@ -163,7 +174,7 @@ function buildEvent(id: string, code: string): EventView | null {
         start: window.start,
         end: window.end,
         location,
-        description: mapUrl ? `Map: ${mapUrl}` : "",
+        description: [...extraTimeLines(e), mapUrl ? `Map: ${mapUrl}` : ""].filter(Boolean).join("\n"),
       }),
       ics: `/api/calendar/${code}/${id}`,
     };
@@ -246,7 +257,7 @@ export function getCalendarEvent(code: string, eventId: string) {
     start: window.start,
     end: window.end,
     location: venue ? `${venue.en}, ${city.en}` : city.en,
-    description: [`${name.en} (${couple.groom.en} & ${couple.bride.en})`, mapUrl ? `Map: ${mapUrl}` : ""].filter(Boolean).join("\n"),
+    description: [`${name.en} (${couple.groom.en} & ${couple.bride.en})`, ...extraTimeLines(e), mapUrl ? `Map: ${mapUrl}` : ""].filter(Boolean).join("\n"),
     url: mapUrl,
     filename: `${eventId}.ics`,
   };

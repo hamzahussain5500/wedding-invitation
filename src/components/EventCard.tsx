@@ -1,7 +1,7 @@
 // One celebration, set like a Mughal doorway: the card's top is a gold-outlined arch holding a
 // panel in the event's own colour (crimson Nikkah and Walima, emerald Baraat) with the
 // event's name in the other language; a short marigold string hangs from the card before. Below:
-// the event's name, the date block (SUNDAY | JANUARY 3 2027 | 2:00 PM), any extra timings, the
+// the event's name, the date block (SUNDAY | JANUARY 3 2027 | 1:30 PM), any extra timings, the
 // venue, two clear buttons, and a gold paisley in each lower corner. It rises softly into view.
 import type { EventView, Ui } from "@/lib/content.server";
 import type { Bi, Lang } from "@/lib/text";
